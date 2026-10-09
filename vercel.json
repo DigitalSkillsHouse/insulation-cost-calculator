@@ -59,12 +59,28 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/wall-insulation-calculator",
+      "destination": "/wall-insulation-calculator/index.html"
+    },
+    {
+      "source": "/wall-insulation-calculator/",
+      "destination": "/wall-insulation-calculator/index.html"
+    },
+    {
       "source": "/blog/attic-insulation-cost",
       "destination": "/blog/attic-insulation-cost/index.html"
     },
     {
       "source": "/blog/attic-insulation-cost/",
       "destination": "/blog/attic-insulation-cost/index.html"
+    },
+    {
+      "source": "/blog/wall-insulation-cost",
+      "destination": "/blog/wall-insulation-cost/index.html"
+    },
+    {
+      "source": "/blog/wall-insulation-cost/",
+      "destination": "/blog/wall-insulation-cost/index.html"
     },
     {
       "source": "/blog",

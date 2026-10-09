@@ -1,0 +1,17 @@
+node_modules
+.git
+.github
+.vscode
+data/leads_store.json
+data/contractors_store.json
+data/phone_clicks_store.json
+data/messages_store.json
+*.xlsx
+insulation calculator app/
+insulation calculator extension/
+playstore screenshots/
+assets/images/play_store_icon_512.png
+audit-output/
+.chrome_temp/
+CALCULATOR_USAGE_GUIDE.md
+site content/
