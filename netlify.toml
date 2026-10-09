@@ -1,0 +1,88 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "api"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/attic-insulation-calculator"
+  to = "/attic-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/attic-insulation-calculator/"
+  to = "/attic-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/spray-foam-insulation-calculator"
+  to = "/spray-foam-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/spray-foam-insulation-calculator/"
+  to = "/spray-foam-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blown-in-insulation-calculator"
+  to = "/blown-in-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blown-in-insulation-calculator/"
+  to = "/blown-in-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/calculator"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/attic-insulation-cost"
+  to = "/blog/attic-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/attic-insulation-cost/"
+  to = "/blog/attic-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301

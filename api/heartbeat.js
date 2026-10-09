@@ -1,0 +1,153 @@
+/**
+ * Supabase Keep-Alive Heartbeat Function
+ * Prevents Supabase project from automatically pausing due to inactivity.
+ */
+require('dotenv').config();
+const https = require('https');
+const { createClient } = require('@supabase/supabase-js');
+
+// SECURITY FIX 2: Pull credentials strictly from process.env — NO hardcoded fallbacks
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_KEY = process.env.SUPABASE_KEY;
+
+async function pingSupabase() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    console.error('[heartbeat.js] ERROR: SUPABASE_URL or SUPABASE_KEY environment variables missing.');
+    return {
+      success: false,
+      heartbeat: 'OFFLINE',
+      message: 'Database environment variables are not configured.',
+      details: { timestamp: new Date().toISOString(), error: 'Missing SUPABASE_URL or SUPABASE_KEY' }
+    };
+  }
+  const results = {
+    timestamp: new Date().toISOString(),
+    restApi: null,
+    authApi: null,
+    dbQuery: null
+  };
+
+  // 1. Ping Auth API
+  try {
+    const authStatus = await new Promise((resolve) => {
+      https.get(`${SUPABASE_URL}/auth/v1/health`, {
+        headers: { 'apikey': SUPABASE_KEY }
+      }, (res) => {
+        resolve({ status: res.statusCode, ok: res.statusCode === 200 });
+      }).on('error', (err) => resolve({ ok: false, error: err.message }));
+    });
+    results.authApi = authStatus;
+  } catch (e) {
+    results.authApi = { ok: false, error: e.message };
+  }
+
+  // 2. Ping PostgREST API
+  try {
+    const restStatus = await new Promise((resolve) => {
+      https.get(`${SUPABASE_URL}/rest/v1/`, {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        }
+      }, (res) => {
+        resolve({ status: res.statusCode, ok: res.statusCode < 500 });
+      }).on('error', (err) => resolve({ ok: false, error: err.message }));
+    });
+    results.restApi = restStatus;
+  } catch (e) {
+    results.restApi = { ok: false, error: e.message };
+  }
+
+  // 3. Perform a lightweight database query via Supabase Client
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: false }
+    });
+    const { data, error } = await supabase.from('leads').select('id', { count: 'exact', head: true });
+    results.dbQuery = {
+      ok: !error || error.code !== 'PGRST301',
+      code: error ? error.code : '200',
+      message: error ? error.message : 'Database touched successfully'
+    };
+  } catch (e) {
+    results.dbQuery = { ok: false, error: e.message };
+  }
+
+  const isAlive = (results.authApi && results.authApi.ok) || (results.restApi && results.restApi.ok) || (results.dbQuery && results.dbQuery.ok);
+
+  return {
+    success: true,
+    heartbeat: isAlive ? 'ALIVE' : 'DEGRADED',
+    message: 'Supabase heartbeat sent successfully. Project activity registered.',
+    details: results
+  };
+}
+
+async function mainHandler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Content-Type', 'application/json');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  try {
+    const report = await pingSupabase();
+    console.log(`[Supabase Heartbeat] Heartbeat fired at ${report.details.timestamp} - Status: ${report.heartbeat}`);
+    return res.status(200).json(report);
+  } catch (err) {
+    console.error('[Supabase Heartbeat Error]', err);
+    return res.status(500).json({ success: false, error: err.message });
+  }
+}
+
+// Dual export for Netlify Functions (event, context) + Node/Express (req, res)
+module.exports = mainHandler;
+module.exports.handler = async function(event, context) {
+  if (event && (event.httpMethod || event.path)) {
+    const req = {
+      method: event.httpMethod || 'GET',
+      headers: event.headers || {},
+      url: event.path || '/api/heartbeat',
+      body: event.body
+    };
+
+    let statusCode = 200;
+    let responseHeaders = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Content-Type': 'application/json'
+    };
+    let responseBody = '';
+
+    const res = {
+      setHeader(k, v) { responseHeaders[k] = v; },
+      status(code) { statusCode = code; return res; },
+      json(obj) {
+        responseHeaders['Content-Type'] = 'application/json';
+        responseBody = JSON.stringify(obj);
+        return res;
+      },
+      send(data) {
+        responseBody = data;
+        return res;
+      },
+      end() { return res; }
+    };
+
+    await mainHandler(req, res);
+
+    return {
+      statusCode,
+      headers: responseHeaders,
+      body: responseBody
+    };
+  }
+
+  return mainHandler(event, context);
+};
+
+module.exports.pingSupabase = pingSupabase;

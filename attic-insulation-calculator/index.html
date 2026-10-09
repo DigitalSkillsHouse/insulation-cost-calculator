@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-S9PR0V0GSL');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="5J9Hf6UAXJfd-K5_trjZI22Bj0cdoX3yuXxl6zTCmfI">
+  <meta name="p:domain_verify" content="072b7b532f7ba9aea23f1e0619ae115b"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="canonical" href="https://insulationcostcalculator.com/attic-insulation-calculator">
+  <meta name="description" content="Fiberglass batt, blown fiberglass, or cellulose? This calculator picks the right R-value for your climate zone and shows the cost difference between materials for your attic's square footage.">
+  <title>Attic Insulation Calculator 2026 — Cost, Bags &amp; R-Value by Climate Zone</title>
+  <meta property="og:title" content="Attic Insulation Calculator 2026 — Cost, Bags &amp; R-Value by Climate Zone">
+  <meta property="og:description" content="Fiberglass batt, blown fiberglass, or cellulose? This calculator picks the right R-value for your climate zone and shows the cost difference between materials for your attic's square footage.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://insulationcostcalculator.com/attic-insulation-calculator">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Attic Insulation Calculator 2026 — Cost, Bags &amp; R-Value by Climate Zone">
+  <meta name="twitter:description" content="Fiberglass batt, blown fiberglass, or cellulose? This calculator picks the right R-value for your climate zone and shows the cost difference between materials for your attic's square footage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/attic-insulation-calculator/attic-calculator.css">
+  <style>
+    .site-footer a:hover { color: var(--accent); }
+    /* ── Related Calculators Cards ── */
+    .calc-cards-section { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px 22px; margin: 40px 20px 0; }
+    .calc-cards-heading { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 0 0 5px; }
+    .calc-cards-lead { font-size: 13.5px; color: var(--text-faint); margin: 0 0 20px; line-height: 1.5; }
+    .calc-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .calc-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 18px 16px; display: flex; flex-direction: column; gap: 7px; text-decoration: none; color: inherit; transition: box-shadow 0.18s, transform 0.18s, border-color 0.18s; }
+    .calc-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.09); transform: translateY(-2px); border-color: var(--accent); text-decoration: none; }
+    .calc-card-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-bottom: 2px; }
+    .calc-icon-attic { background: var(--accent-soft); color: var(--accent); }
+    .calc-icon-blown { background: var(--accent-cool-soft); color: var(--accent-cool); }
+    .calc-icon-spray { background: #f0fdf4; color: #16a34a; }
+    .calc-card-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .calc-card-desc { font-size: 12.5px; color: var(--text-faint); line-height: 1.5; flex: 1; margin: 0; }
+    .calc-card-cta { font-size: 12.5px; font-weight: 700; color: var(--accent); text-decoration: none; margin-top: 4px; display: inline-flex; align-items: center; gap: 3px; }
+  </style>
+
+  <!-- FAQPage Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate attic insulation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply your attic's square footage by the cost per square foot for your material. Add any add-ons, like air sealing or radiant barrier, separately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you put too much insulation in an attic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, but it's rare. Adding insulation beyond your climate zone's recommended R-value gives diminishing returns. Extra insulation past R-60 adds cost without meaningful energy savings in most homes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I remove old attic insulation before adding new insulation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only if it's wet, moldy, or compressed. Clean, dry insulation can stay in place, and you can add new material on top. Contaminated insulation should come out first, or it will reduce the effectiveness of the new layer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I use an attic insulation calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your attic's square footage, pick your insulation type, and select your target R-value. The calculator returns your estimated cost, material quantity, and R-value achieved."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate blown-in attic insulation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply your square footage by the cost per square foot for blown fiberglass or blown cellulose. The total also depends on your target R-value."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What R-value do I need for my attic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on your climate zone. Most homes need between R-30 and R-60. Enter your ZIP code in the calculator above to get your recommended R-value."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a roof insulation calculator the same as an attic insulation calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, for most homes. Roof insulation usually refers to the same attic floor space, unless you're insulating the roof deck itself for a conditioned attic, which uses different material and coverage math."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="/" class="brand" title="Insulation Calculator">
+      <img src="/assets/images/logo_horizontal.png" alt="Insulation Calculator Logo" style="height: 56px; width: auto; object-fit: contain;" />
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="/">Home</a>
+      <div class="nav-dropdown" id="calcDropdown">
+        <button type="button" class="nav-dropdown-toggle" id="calcDropdownToggle" aria-expanded="false" aria-haspopup="true">
+          <span>Calculators</span>
+          <svg class="dropdown-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul class="nav-dropdown-menu" id="calcDropdownMenu">
+          <li><a href="/attic-insulation-calculator">Attic Insulation Calculator</a></li>
+          <li><a href="/wall-insulation-calculator">Wall Insulation Calculator</a></li>
+          <li><a href="/spray-foam-insulation-calculator">Spray Foam Insulation Calculator</a></li>
+          <li><a href="/blown-in-insulation-calculator">Blown-In Insulation Calculator</a></li>
+        </ul>
+      </div>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact Us</a>
+      <a href="/privacy">Privacy Policy</a>
+    </nav>
+    <div class="header-cta" style="margin-left: 12px;">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero-section">
+    <div class="hero-compact">
+      <h1 class="hero-compact-title">Attic Insulation Calculator</h1>
+      <p class="hero-compact-sub">Enter your attic's square footage, insulation type, and ZIP code to get an instant cost, material, and R-value estimate.</p>
+
+    </div>
+  </section>
+
+  <!-- Interactive Estimator Widget -->
+  <div class="calculator-grid" id="estimator">
+    <!-- Left Sidebar -->
+    <div class="calc-sidebar">
+      <div class="sidebar-step active" id="lbl0">
+        <div class="side-circ">1</div>
+        <div class="side-text">
+          <div class="side-title">Material</div>
+          <div class="side-sub">Material choice</div>
+        </div>
+        <div class="side-pointer"></div>
+      </div>
+      <div class="sidebar-step" id="lbl1">
+        <div class="side-circ">2</div>
+        <div class="side-text">
+          <div class="side-title">Attic Size</div>
+          <div class="side-sub">Square footage</div>
+        </div>
+        <div class="side-pointer"></div>
+      </div>
+      <div class="sidebar-step" id="lbl2">
+        <div class="side-circ">3</div>
+        <div class="side-text">
+          <div class="side-title">Goals</div>
+          <div class="side-sub">Target &amp; Add-ons</div>
+        </div>
+        <div class="side-pointer"></div>
+      </div>
+      <div class="sidebar-step" id="lbl4">
+        <div class="side-circ">4</div>
+        <div class="side-text">
+          <div class="side-title">Estimate</div>
+          <div class="side-sub">Instant results</div>
+        </div>
+        <div class="side-pointer"></div>
+      </div>
+
+      <!-- Advisor Card — visible only on Step 5 (estimate results) -->
+      <div class="sidebar-advisor-card" id="sidebarAdvisorCard" style="display: none;">
+        <div class="sidebar-advisor-inner">
+          <div class="sidebar-advisor-avatars">
+            <img src="../assets/images/advisor_mike.jpg" alt="Mike R.">
+            <img src="../assets/images/advisor_sarah.jpg" alt="Sarah L.">
+            <img src="../assets/images/advisor_jason.jpg" alt="Jason K.">
+          </div>
+          <div class="sidebar-advisor-headline">Need Help Understanding Your Estimate?</div>
+          <p class="sidebar-advisor-sub">Our certified advisors can walk you through your options and help you save — completely free.</p>
+          <a href="tel:4093169957" onclick="trackPhoneClick('4093169957', window.location.pathname, 'Sidebar Advisor CTA')" class="sidebar-advisor-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Talk to an Advisor - It's Free
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: The Content -->
+    <div class="calculator-col">
+      <!-- Form Progress Header Card -->
+      <div class="top-progress-card" style="background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 12px 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+        <div class="top-progress-text" id="top-progress-text" style="font-size: 13px; font-weight: 700; color: var(--accent-cool); font-family: 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em;">Step 1 of 4</div>
+        <div class="top-progress-wrapper" style="flex: 1; max-width: 300px;">
+          <div class="top-progress" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
+            <div style="position: absolute; top: 50%; left: 14px; right: 14px; height: 2px; background: #e5e7eb; z-index: 0; transform: translateY(-50%);"></div>
+            <div class="top-circle active" id="top-circ-0">1</div>
+            <div class="top-circle" id="top-circ-1">2</div>
+            <div class="top-circle" id="top-circ-2">3</div>
+            <div class="top-circle" id="top-circ-3">4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- STEP 0: Attic Material Selection -->
+        <div class="step active" data-step="0">
+          <span class="step-title">Select your attic insulation material</span>
+          <p class="step-sub">Choose from standard residential attic insulation materials.</p>
+          <div class="option-grid" id="materialOptions">
+            <button class="opt" data-material="batt" data-low="0.90" data-high="1.80">
+              <svg class="opt-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>
+              <span class="opt-title">Fiberglass Batt</span>
+              <span class="opt-desc">Standard framing insulation panels.</span>
+            </button>
+            <button class="opt" data-material="fiberglass" data-low="1.00" data-high="1.90">
+              <svg class="opt-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12a3 3 0 1 0 0-6 4 4 0 0 0-7 1"/><path d="M4 16h16a3 3 0 1 1 0 6H8"/></svg>
+              <span class="opt-title">Blown Fiberglass</span>
+              <span class="opt-desc">Budget-friendly blown fiber.</span>
+            </button>
+            <button class="opt" data-material="cellulose" data-low="1.10" data-high="2.00">
+              <svg class="opt-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 6-6 8-6 14a6 6 0 0 0 12 0c0-6-6-8-6-14z"/></svg>
+              <span class="opt-title">Blown Cellulose</span>
+              <span class="opt-desc">Recycled dense paper fiber.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 1: Attic details -->
+        <div class="step" data-step="1">
+          <span class="step-title">What is the size of your attic?</span>
+          <p class="step-sub">Enter the total square footage of the area you want insulated.</p>
+
+          <div class="attic-illustration">
+            <svg viewBox="0 0 400 250" height="250" fill="none" stroke="#9ca3af" stroke-width="1.5" style="width: 100%; max-width: 320px; display: block; margin: 0 auto 20px;">
+              <path d="M200 20L40 120v80l160 30 160-30v-80L200 20z" stroke="#6b7280"/>
+              <path d="M200 20v210" stroke="#d1d5db"/>
+              <path d="M40 120l160 30 160-30" stroke="#d1d5db"/>
+              <path d="M70 102v92M100 84v100M130 65v108M170 40v124M230 40v124M270 65v108M300 84v100M330 102v92" stroke="#e5e7eb"/>
+            </svg>
+          </div>
+
+          <div class="field">
+            <div class="num-input sqft-main-input">
+              <input type="number" id="sqft" placeholder="e.g. 1500" min="100" max="10000" inputmode="numeric">
+              <span class="suffix">sq ft</span>
+            </div>
+            
+            <div class="sub-calc-row">
+              <div class="sub-calc-text">Not sure? Measure the length and width.</div>
+              <div class="sub-calc-inputs">
+                <div class="sub-input-group">
+                  <label>Length (ft)</label>
+                  <input type="number" id="calcLength" placeholder="50">
+                </div>
+                <span class="times">×</span>
+                <div class="sub-input-group">
+                  <label>Width (ft)</label>
+                  <input type="number" id="calcWidth" placeholder="30">
+                </div>
+                <div class="sub-calc-result">= <span id="calcResult">0</span> <span style="font-size:13px; font-weight:600;">sq ft</span></div>
+              </div>
+              <div class="sub-calc-tip">
+                <span style="color:#f59e0b;"><svg style="display:inline-block;vertical-align:-2px;margin-right:4px;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>Tip:</span> Measure the area you plan to insulate for the most accurate estimate.
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Current attic insulation</label>
+            <div class="option-grid" id="currentOptions">
+              <button class="opt" data-current="none">
+                <span class="opt-title">None / Bare</span>
+                <span class="opt-desc">No insulation or floor visible.</span>
+              </button>
+              <button class="opt" data-current="topup">
+                <span class="opt-title">Some — Top Up</span>
+                <span class="opt-desc">Needs additional depth.</span>
+              </button>
+              <button class="opt" data-current="replace">
+                <span class="opt-title">Old — Replace</span>
+                <span class="opt-desc">Dirty, compressed, or wet.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label>Attic access</label>
+            <div class="option-grid two" id="accessOptions">
+              <button class="opt" data-access="easy">
+                <span class="opt-title">Easy to walk</span>
+                <span class="opt-desc">Standard stairs or hatches.</span>
+              </button>
+              <button class="opt" data-access="tight">
+                <span class="opt-title">Tight / hard to reach</span>
+                <span class="opt-desc">Low roof pitch or knee walls.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Goals + add-ons -->
+        <div class="step" data-step="2">
+          <span class="step-title">Set your target and add-ons</span>
+          <p class="step-sub">Enter your ZIP code — we'll detect your IECC climate zone and show the right R-value targets.</p>
+
+          <div class="field">
+            <label for="zipLookup">Your ZIP code</label>
+            <div class="zip-lookup-row">
+              <div class="zip-input-row">
+                <input type="text" id="zipLookup" maxlength="5" placeholder="e.g. 77001" inputmode="numeric" autocomplete="postal-code">
+                <button type="button" id="zipDetectBtn" class="zip-detect-btn" aria-label="Detect climate zone">
+                  <span id="zipBtnInner" class="zip-btn-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </span>
+                </button>
+              </div>
+              <div id="zipStatus" class="zip-status"></div>
+            </div>
+          </div>
+
+          <div id="zoneCard"></div>
+
+          <div id="zoneField" class="field" style="display: none; margin-top: 14px;">
+            <label for="climateZoneSelect">Not your zone? Select from list:</label>
+            <select id="climateZoneSelect" class="zone-select">
+              <option value="">— Select your zone —</option>
+              <option value="1">Zone 1 — Very Hot (Hawaii, Puerto Rico)</option>
+              <option value="2">Zone 2 — Hot-Humid (Houston, Miami, Phoenix)</option>
+              <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
+              <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
+              <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
+              <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
+              <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
+              <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+            </select>
+          </div>
+
+          <div class="field" id="rvalueField" style="display:none;">
+            <label>Insulation target</label>
+            <div class="option-grid" id="rvalueOptions"></div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label>Add-ons (optional)</label>
+            <div class="addon-list">
+              <label class="addon" id="addon-removal">
+                <input type="checkbox" data-addon="removal" data-low="1.20" data-high="2.20">
+                <div>
+                  <div class="addon-title">Old insulation removal</div>
+                  <div class="addon-desc">Safe extraction of moldy, dirty, or compressed material.</div>
+                </div>
+                <div class="addon-cost">+$1.20–2.20/sqft</div>
+              </label>
+              <label class="addon" id="addon-airseal">
+                <input type="checkbox" data-addon="airseal" data-low="0.35" data-high="0.75">
+                <div>
+                  <div class="addon-title">Air sealing</div>
+                  <div class="addon-desc">Seals bypasses and gaps prior to insulation blow.</div>
+                </div>
+                <div class="addon-cost">+$0.35–0.75/sqft</div>
+              </label>
+              <label class="addon" id="addon-radiant">
+                <input type="checkbox" data-addon="radiant" data-low="0.75" data-high="1.25">
+                <div>
+                  <div class="addon-title">Radiant barrier</div>
+                  <div class="addon-desc">Reflective backing sheets to repel attic solar heat.</div>
+                </div>
+                <div class="addon-cost">+$0.75–1.25/sqft</div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Advisor Consultation -->
+        <div class="step" data-step="3">
+          <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
+          <p class="step-sub">Connect directly with certified insulation experts for free guidance, or skip to view your estimate.</p>
+
+          <div style="text-align: center; margin: 28px 0 20px;">
+            <div class="advisor-avatars" style="display: flex; justify-content: center; align-items: center; margin-bottom: 12px;">
+              <div class="advisor-avatar" style="width: 64px; height: 64px; border-radius: 50%; border: 3.5px solid #fff; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow: visible;">
+                <img src="../assets/images/advisor_mike.jpg" alt="Mike R." style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;">
+                <div class="advisor-online" style="position: absolute; bottom: 2px; right: 2px; width: 14px; height: 14px; background: #22c55e; border-radius: 50%; border: 2.5px solid #fff; z-index: 2;"></div>
+              </div>
+              <div class="advisor-avatar" style="width: 64px; height: 64px; border-radius: 50%; border: 3.5px solid #fff; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin-left: -14px; overflow: visible;">
+                <img src="../assets/images/advisor_sarah.jpg" alt="Sarah L." style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;">
+                <div class="advisor-online" style="position: absolute; bottom: 2px; right: 2px; width: 14px; height: 14px; background: #22c55e; border-radius: 50%; border: 2.5px solid #fff; z-index: 2;"></div>
+              </div>
+              <div class="advisor-avatar" style="width: 64px; height: 64px; border-radius: 50%; border: 3.5px solid #fff; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin-left: -14px; overflow: visible;">
+                <img src="../assets/images/advisor_jason.jpg" alt="Jason K." style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;">
+                <div class="advisor-online" style="position: absolute; bottom: 2px; right: 2px; width: 14px; height: 14px; background: #22c55e; border-radius: 50%; border: 2.5px solid #fff; z-index: 2;"></div>
+              </div>
+            </div>
+
+            <div class="advisor-names" style="display: flex; justify-content: center; gap: 36px; font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 28px;">
+              <span>Mike R.</span>
+              <span>Sarah L.</span>
+              <span>Jason K.</span>
+            </div>
+
+            <div style="max-width: 320px; margin: 0 auto;">
+              <a href="tel:4093169957" onclick="trackPhoneClick('4093169957', window.location.pathname, 'Advisor Call Button')" class="advisor-call-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; border: none; border-radius: 6px; padding: 12px 24px; text-decoration: none; width: 100%;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Call (409) 316-9957
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3-LOADING: Perceived Effort State -->
+        <div class="step" data-step="3-loading">
+          <div class="loader-container">
+            <div class="loader-visual">
+              <div class="loader-pulse"></div>
+              <div class="loader-ring"></div>
+              <svg class="loader-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </div>
+            <div class="loading-status-text" id="loadingStatusText">Analyzing attic size &amp; specifications...</div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Contact Form -->
+        <div class="step" data-step="4">
+          <div class="contact-form-wrap">
+            <span class="step-title">Where should we send your estimate?</span>
+            <p class="step-sub">Enter your details below to view your personalized attic insulation estimate.</p>
+
+            <div class="contact-field">
+              <label for="leadName">Full Name</label>
+              <input type="text" id="leadName" placeholder="e.g. John Smith" autocomplete="name">
+              <div class="field-error" id="err-leadName">Please enter your full name (at least 2 characters).</div>
+            </div>
+
+            <div class="contact-field">
+              <label for="leadPhone">Phone Number</label>
+              <input type="tel" id="leadPhone" placeholder="(555) 000-0000" autocomplete="tel">
+              <div class="field-error" id="err-leadPhone">Please enter a valid phone number.</div>
+            </div>
+
+            <div class="contact-field">
+              <label for="leadEmail">Email Address</label>
+              <input type="email" id="leadEmail" placeholder="john@example.com" autocomplete="email">
+              <div class="field-error" id="err-leadEmail">Please enter a valid email address.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Results -->
+        <div class="step" data-step="5">
+          <div class="result-hero">
+            <div class="result-eyebrow">ESTIMATED ATTIC INSULATION COST</div>
+            <div class="result-range" id="resultRange">$0 – $0</div>
+            <div class="result-typical">Typical cost for your selections: <strong id="resultTypical">$0</strong></div>
+          </div>
+
+          <div class="breakdown" id="breakdown"></div>
+
+          <div class="result-divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9622B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="divider-line"></div>
+          </div>
+
+          <!-- Inline Contractor Finder Search Box -->
+          <div class="contractor-finder">
+            <div class="cf-header">
+              <h3 class="cf-title">Find Local Verified Contractors Near You</h3>
+              <p class="cf-sub">Enter your ZIP code to get matched with pre-screened insulation contractors in your area.</p>
+            </div>
+            <div class="cf-search-row">
+              <div class="cf-input-wrap">
+                <svg class="cf-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <input type="text" id="contractorZipInput" maxlength="5" placeholder="Enter ZIP code..." inputmode="numeric">
+              </div>
+              <button type="button" id="contractorSearchBtn" class="cf-search-btn">
+                <span>Find Pros</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6: Full-width contractor directory / unserved ZIP lead card -->
+        <div class="step" data-step="6">
+          <div id="contractorServedView" style="display: none;">
+            <div class="cf-step-header">
+              <button type="button" onclick="goToStep(5)" class="cf-back-btn">&larr; Back to My Estimate</button>
+              <span class="cf-live-badge">&bull; Live Local Partners</span>
+            </div>
+
+            <h2 class="cf-results-title">Insulation Contractors Serving <span id="cfCityName">Your Area</span> (<span id="cfZipCode">77001</span>)</h2>
+            <p class="cf-results-sub">Comparing 5 local insulation pros near you. Request a free on-site bid or call directly.</p>
+
+            <div class="business-grid" id="step6BusinessGrid"></div>
+          </div>
+
+          <div id="unservedZipLeadCard" style="display: none;">
+            <div class="cf-step-header">
+              <button type="button" onclick="goToStep(5)" class="cf-back-btn">&larr; Back to My Estimate</button>
+              <span class="cf-custom-badge">&bull; Custom Estimate Dispatch</span>
+            </div>
+
+            <div class="unserved-card">
+              <h2 class="unserved-headline">We're Expanding Coverage to ZIP <span id="unservedZipSpan"></span></h2>
+              <p class="unserved-sub">We don't have instant directory listings for your exact ZIP code yet, but our network can match you with verified regional installers for a custom quote.</p>
+
+              <form id="unservedLeadForm" class="unserved-form">
+                <input type="hidden" id="unservedZip" name="zip">
+
+                <div class="unserved-form-row">
+                  <div class="unserved-field">
+                    <label for="unservedName">Full Name</label>
+                    <input type="text" id="unservedName" placeholder="Your name" required>
+                  </div>
+                  <div class="unserved-field">
+                    <label for="unservedPhone">Phone Number</label>
+                    <input type="tel" id="unservedPhone" placeholder="(555) 000-0000" required>
+                  </div>
+                </div>
+
+                <div class="unserved-field">
+                  <label for="unservedEmail">Email Address</label>
+                  <input type="email" id="unservedEmail" placeholder="your@email.com" required>
+                  <div class="field-error" id="err-unservedEmail">Please enter a valid email address.</div>
+                </div>
+
+                <div class="unserved-summary">
+                  <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
+                  <div>Material: <strong id="unservedServiceText">Attic Insulation</strong></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary unserved-submit">Request Local Bids &rarr;</button>
+              </form>
+
+              <div id="unservedSuccessMsg" class="unserved-success" style="display: none; margin-top: 16px;">
+                ✓ Request submitted! A regional insulation coordinator will contact you shortly with custom quotes.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-row" id="navRow">
+          <button class="btn btn-ghost" id="backBtn" style="visibility: hidden;">Back</button>
+          <button class="btn btn-primary" id="nextBtn" disabled>Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Content Sections Below Calculator -->
+  <div class="content-section">
+    <h2>How to Use This Attic Insulation Calculator</h2>
+    <p>This calculator gives you a cost estimate in four steps. Each step takes less than a minute.</p>
+      <h3>Select Your Insulation Type</h3>
+      <p>Choose between fiberglass batt, blown fiberglass, or blown cellulose. Each material has a different price per square foot and covers your attic differently. Pricing adjusts automatically based on the type you pick.</p>
+      <h3>Enter Your Attic Square Footage</h3>
+      <p>Type in your attic's square footage, or use the length-by-width calculator if you don't know the exact number. You can also tell the calculator about your current insulation status and how easy your attic is to access. Both affect labor cost.</p>
+      <h3>Choose Your Target R-Value</h3>
+      <p>Enter your ZIP code and the calculator detects your climate zone. It then shows you R-value options built for your zone, from code minimum to maximum efficiency.</p>
+      <h3>Get Your Instant Estimate</h3>
+      <p>The calculator returns a cost range, the amount of material needed, and the R-value you'll reach. You'll also see optional add-ons like air sealing, old insulation removal, and radiant barrier, each priced separately.</p>
+
+    <h2>How Much Does Attic Insulation Cost?</h2>
+    <p>Most attic insulation projects cost between $1,500 and $3,500. Square footage sets the baseline. Material choice and your attic's condition move the number up or down.</p>
+      <div class="comparison-table-wrapper">
+        <h3>Attic Insulation Cost Comparison Table</h3>
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>Cost per Sq Ft</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fiberglass Batt</td>
+              <td>$0.90 – $1.80</td>
+            </tr>
+            <tr>
+              <td>Blown Fiberglass</td>
+              <td>$1.00 – $1.90</td>
+            </tr>
+            <tr>
+              <td>Blown Cellulose</td>
+              <td>$1.10 – $2.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>What Affects Attic Insulation Cost</h3>
+      <p>Several factors change your final price beyond the base material rate:</p>
+      <ul>
+        <li><strong>Current condition.</strong> Adding insulation on top of clean, existing material costs about 25% less than starting from bare joists. Old or contaminated insulation needs removal first, which adds cost.</li>
+        <li><strong>Access difficulty.</strong> Attics with low pitch, knee walls, or tight crawl space add about 15% to labor cost.</li>
+        <li><strong>Target R-value.</strong> Higher R-value targets need more material. Your exact increase depends on your climate zone.</li>
+        <li><strong>Add-ons.</strong> Old insulation removal costs $1.20 to $2.20 per square foot. Air sealing costs $0.35 to $0.75 per square foot. Radiant barrier costs $0.75 to $1.25 per square foot. All are optional.</li>
+        <li><strong>Project minimum.</strong> Most contractors charge a minimum of $650 per project to cover mobilization and labor, regardless of size.</li>
+      </ul>
+
+    <h2>Choosing the Right Attic Insulation Material</h2>
+    <p>Attic insulation comes in four main types. Each suits a different budget, skill level, and attic condition. Use the table below to compare them side by side, then pick the one that fits your project.</p>
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>R-Value per Inch</th>
+              <th>Installed Cost / sq ft</th>
+              <th>DIY-Friendly</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Blown Fiberglass</strong></td>
+              <td>R-2.2 – 2.7</td>
+              <td>$1.00 – $2.00</td>
+              <td>Yes</td>
+              <td>Open attic floors, top-ups</td>
+            </tr>
+            <tr>
+              <td><strong>Blown Cellulose</strong></td>
+              <td>R-3.2 – 3.8</td>
+              <td>$1.20 – $2.50</td>
+              <td>Moderate</td>
+              <td>Shallow joists, settled attics</td>
+            </tr>
+            <tr>
+              <td><strong>Fiberglass Batts</strong></td>
+              <td>R-3.0 – 3.8</td>
+              <td>$0.50 – $1.50</td>
+              <td>Yes</td>
+              <td>New framing, exposed joists</td>
+            </tr>
+            <tr>
+              <td><strong>Spray Foam</strong></td>
+              <td>R-3.5 – 7.0</td>
+              <td>$2.00 – $5.00</td>
+              <td>No</td>
+              <td>Air sealing + insulation combined</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If you've already decided on blown-in, our <a href="/blown-in-insulation-calculator">blown-in insulation calculator</a> gives you an exact bag count, brand coverage rates, and cost breakdown by climate zone.</p>
+
+    <h2>What R-Value Do You Need for Your Attic?</h2>
+    <p>R-value measures how well insulation resists heat flow. A higher number means better insulation. The right number depends on your climate zone.</p>
+      <h3>Recommended R-Value by Climate Zone</h3>
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>Climate Zone</th>
+              <th>Attic R-Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Zone 1</strong></td>
+              <td>R-30 – R-49</td>
+            </tr>
+            <tr>
+              <td><strong>Zone 2</strong></td>
+              <td>R-38 – R-60</td>
+            </tr>
+            <tr>
+              <td><strong>Zone 3</strong></td>
+              <td>R-38 – R-60</td>
+            </tr>
+            <tr>
+              <td><strong>Zone 4</strong></td>
+              <td>R-38 – R-60</td>
+            </tr>
+            <tr>
+              <td><strong>Zone 5–6</strong></td>
+              <td>R-49 – R-70</td>
+            </tr>
+            <tr>
+              <td><strong>Zone 7–8</strong></td>
+              <td>R-60 – R-80</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.85em;color:#666;margin-top:6px;">* Minimums reflect IECC 2021. Check your local jurisdiction for any amendments.</p>
+      </div>
+      <p>Not sure which zone you're in? Enter your ZIP code in the calculator above. It sets your zone automatically.</p>
+      <h3>How to Calculate R-Value</h3>
+      <p>Add up the R-value of each layer of insulation in your attic. For blown-in and batt insulation, R-value depends on depth. Thicker insulation means a higher R-value.</p>
+
+    <h2>How Do You Calculate Attic Insulation?</h2>
+    <p>Calculating attic insulation comes down to three numbers: your square footage, your target R-value, and your material's coverage rate.</p>
+      <h3>Step-by-Step Calculation</h3>
+      <ol>
+        <li>Measure your attic's square footage, or use length times width.</li>
+        <li>Pick your target R-value based on your climate zone.</li>
+        <li>Check your material's coverage chart for bags needed per square foot at that R-value.</li>
+        <li>Multiply your square footage by the bags-per-square-foot rate to get your total bag count.</li>
+      </ol>
+      <h3>Common Mistakes When Estimating Attic Insulation</h3>
+      <ul>
+        <li><strong>Skipping the depth check.</strong> Existing insulation compresses over time. Measuring only the label's stated depth, not the actual depth, gives an inaccurate starting point.</li>
+        <li><strong>Ignoring obstructions.</strong> HVAC equipment, recessed lights, and framing take up space. Not accounting for them leads to buying too much material.</li>
+        <li><strong>Guessing square footage.</strong> Rough estimates lead to rough costs. Measuring the actual attic floor gives a more accurate number.</li>
+      </ul>
+
+    <h2>Attic Insulation Cost by Square Footage</h2>
+    <p>Don't know your exact square footage yet? Use this table as a starting point. It shows typical attic insulation cost by home size, based on blown fiberglass at standard R-38.</p>
+      <h3>Estimated Cost by Attic Size</h3>
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>Attic Size</th>
+              <th>Estimated Cost Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>800 sq ft</td>
+              <td>$800 – $1,520</td>
+            </tr>
+            <tr>
+              <td>1,000 sq ft</td>
+              <td>$1,000 – $1,900</td>
+            </tr>
+            <tr>
+              <td>1,500 sq ft</td>
+              <td>$1,500 – $2,850</td>
+            </tr>
+            <tr>
+              <td>2,000 sq ft</td>
+              <td>$2,000 – $3,800</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>This calculator adjusts these baseline numbers for your exact square footage, material, and target R-value. Enter your details above for a precise estimate.</p>
+
+    <h2>DIY vs Hiring a Professional for Attic Insulation</h2>
+    <p>Batts and topping up old insulation are easy. You can do these in an afternoon with basic tools. Blowing in new insulation or removing old insulation is harder. These jobs need a machine or special safety gear.</p>
+      <h3>Good for DIY</h3>
+      <ul>
+        <li>Fiberglass batts in an open, easy-to-walk attic — cut to fit and lay between joists</li>
+        <li>Topping up existing blown-in insulation with more of the same material</li>
+        <li>Small gaps around attic hatches and rim joists</li>
+      </ul>
+      <h3>Hire a Professional</h3>
+      <ul>
+        <li>Blowing in fresh insulation across a full attic — needs a rental machine and experience directing it evenly</li>
+        <li>Tight attics with low pitch or knee walls, where movement is limited</li>
+        <li>Removing old insulation, especially in homes built before 1980, where asbestos-containing materials may be present</li>
+        <li>Any insulation work near exposed wiring or HVAC ducts</li>
+      </ul>
+      <h3>DIY Safety Tips</h3>
+      <p>Wear long sleeves, gloves, safety goggles, and a dust mask or N95 respirator. Fiberglass can irritate skin and lungs. Walk only on joists or laid-down boards, never on the drywall between them. If you're using a rental blower machine, have a second person feed bags into the hopper while you direct the hose.</p>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="accordion-wrap">
+        <div class="accordion-item open">
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-title" aria-expanded="true">
+              <span>How do you calculate attic insulation?</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div class="accordion-content">
+            <p>Multiply your attic's square footage by the cost per square foot for your material. Add any add-ons, like air sealing or radiant barrier, separately.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-title" aria-expanded="false">
+              <span>Can you put too much insulation in an attic?</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div class="accordion-content">
+            <p>Yes, but it's rare. Adding insulation beyond your climate zone's recommended R-value gives diminishing returns. Extra insulation past R-60 adds cost without meaningful energy savings in most homes.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-title" aria-expanded="false">
+              <span>Should I remove old attic insulation before adding new insulation?</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div class="accordion-content">
+            <p>Only if it's wet, moldy, or compressed. Clean, dry insulation can stay in place, and you can add new material on top. Contaminated insulation should come out first, or it will reduce the effectiveness of the new layer.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-title" aria-expanded="false">
+              <span>How do I use an attic insulation calculator?</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div class="accordion-content">
+            <p>Enter your attic's square footage, pick your insulation type, and select your target R-value. The calculator returns your estimated cost, material quantity, and R-value achieved.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-title" aria-expanded="false">
+              <span>How do you calculate blown-in attic insulation?</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div class="accordion-content">
+            <p>Multiply your square footage by the cost per square foot for blown fiberglass or blown cellulose. The total also depends on your target R-value.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-title" aria-expanded="false">
+              <span>What R-value do I need for my attic?</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div class="accordion-content">
+            <p>It depends on your climate zone. Most homes need between R-30 and R-60. Enter your ZIP code in the calculator above to get your recommended R-value.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-heading">
+            <button type="button" class="accordion-title" aria-expanded="false">
+              <span>Is a roof insulation calculator the same as an attic insulation calculator?</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+          </h3>
+          <div class="accordion-content">
+            <p>Yes, for most homes. Roof insulation usually refers to the same attic floor space, unless you're insulating the roof deck itself for a conditioned attic, which uses different material and coverage math.</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- end accordion -->
+
+    <div class="calc-cards-section">
+      <div class="calc-cards-heading">Related Calculators</div>
+      <p class="calc-cards-lead">Need a different material or job type? These calculators give you a precise estimate for your specific project.</p>
+      <div class="calc-cards-grid">
+
+        <a href="/blown-in-insulation-calculator" class="calc-card">
+          <div class="calc-card-icon calc-icon-blown">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg>
+          </div>
+          <div class="calc-card-title">Blown-In Insulation Calculator</div>
+          <p class="calc-card-desc">Exact bag count for fiberglass or cellulose at any R-value target.</p>
+          <span class="calc-card-cta">Calculate now →</span>
+        </a>
+
+        <a href="/spray-foam-insulation-calculator" class="calc-card">
+          <div class="calc-card-icon calc-icon-spray">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+          </div>
+          <div class="calc-card-title">Spray Foam Insulation Calculator</div>
+          <p class="calc-card-desc">Open-cell vs closed-cell cost and foam thickness by climate zone.</p>
+          <span class="calc-card-cta">Calculate now →</span>
+        </a>
+
+        <a href="/blog/attic-insulation-cost" class="calc-card">
+          <div class="calc-card-icon calc-icon-attic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          </div>
+          <div class="calc-card-title">Attic Insulation Cost Guide</div>
+          <p class="calc-card-desc">Full breakdown of cost by material, attic size, and whether you're adding or replacing.</p>
+          <span class="calc-card-cta">Read guide →</span>
+        </a>
+
+      
+        <a href="/wall-insulation-calculator" class="calc-card">
+          <div class="calc-card-icon" style="background:#f5f0ff; color:#7c3aed;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+          </div>
+          <div class="calc-card-title">Wall Insulation Calculator</div>
+          <p class="calc-card-desc">Cost per sq ft for fiberglass batt, mineral wool, spray foam, and blown-in retrofit by wall type.</p>
+          <span class="calc-card-cta">Calculate now →</span>
+        </a>
+</div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer" style="background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); padding: 48px 20px 32px; font-size: 14px; margin-top: 60px;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;">
+    <a href="/" style="text-decoration: none;">
+      <img src="/assets/images/logo_horizontal.png" alt="Insulation Cost Advisor Logo" style="height: 52px; width: auto;" />
+    </a>
+    <p style="max-width: 600px; color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin: 0;">Free insulation calculator. Enter your area, climate zone, and material to get the exact R-value, insulation quantity, and estimated cost — instantly.</p>
+    <div style="display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; font-weight: 600; font-size: 14px;">
+      <a href="/" style="text-decoration: none;">Home</a>
+      <a href="/about" style="text-decoration: none;">About Us</a>
+      <a href="/contact" style="text-decoration: none;">Contact Us</a>
+      <a href="/privacy" style="text-decoration: none;">Privacy Policy</a>
+    </div>
+    <div style="border-top: 1px solid var(--border-subtle); width: 100%; max-width: 800px; margin-top: 8px; padding-top: 20px;"></div>
+    <p style="font-size: 12.5px; color: var(--text-faint); margin: 0;">&copy; 2026 Insulation Cost Advisor. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/layout.js"></script>
+<script src="/attic-insulation-calculator/attic-calculator.js"></script>
+</body>
+</html>

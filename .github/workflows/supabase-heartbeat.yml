@@ -1,0 +1,31 @@
+name: Supabase Keep-Alive Heartbeat
+
+on:
+  schedule:
+    # Runs daily at 06:00 UTC (keeps Supabase project permanently active)
+    - cron: '0 6 * * *'
+  workflow_dispatch: # Allows manual trigger anytime from GitHub Actions tab
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Keep-Alive Heartbeat to Supabase
+        run: |
+          echo "Sending heartbeat to Supabase project..."
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_KEY || 'sb_publishable_0OK-SUsWqTHvsvCJJXZKCA_-tGG7idw' }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_KEY || 'sb_publishable_0OK-SUsWqTHvsvCJJXZKCA_-tGG7idw' }}" \
+            "https://lvrtjmabwgjaqbgddtay.supabase.co/rest/v1/")
+          echo "Supabase REST API Response Code: $STATUS"
+          
+          AUTH_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_KEY || 'sb_publishable_0OK-SUsWqTHvsvCJJXZKCA_-tGG7idw' }}" \
+            "https://lvrtjmabwgjaqbgddtay.supabase.co/auth/v1/health")
+          echo "Supabase Auth Health Response Code: $AUTH_STATUS"
+          
+          if [ "$AUTH_STATUS" -eq 200 ] || [ "$STATUS" -lt 500 ]; then
+            echo "Heartbeat successful. Supabase inactivity timer reset!"
+          else
+            echo "Warning: Heartbeat check received unexpected code."
+          fi

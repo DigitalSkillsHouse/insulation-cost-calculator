@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Insulation Cost Advisor Lead Telemetry &amp; Admin Dashboard.">
+  <title>Insulation Cost Advisor — Admin Dashboard</title>
+  
+  <!-- Early Theme Init to prevent Flash of Unstyled Content (FOUC) -->
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('admin_theme') || 'dark';
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.classList.add('light-mode');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.classList.remove('light-mode');
+        }
+      } catch(e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              950: '#0B1120',
+              900: '#0F172A',
+              850: '#131C2E',
+              800: '#172338',
+              750: '#1C2B44',
+              700: '#233552',
+            },
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       Design Tokens — Dark Mode (Default)
+       ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --page-bg: #0B1120;
+      --card-bg: #131C2E;
+      --surface: #172338;
+      --surface-hover: #1E2D47;
+      --border: #233552;
+      --border-light: #2D4366;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #94A3B8; /* FIX 4: Changed from #64748B to #94A3B8 for 6.8:1 WCAG AA contrast against #0B1120 */
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-purple: #818CF8;
+      --accent-green: #10B981;
+      --table-head-bg: #0F172A;
+      --table-row-hover: rgba(30, 45, 71, 0.45);
+      --input-bg: #0F172A;
+      --input-border: #233552;
+      --pill-bg: #17243B;
+      --pill-border: #253959;
+      --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+      --shadow-popover: 0 16px 36px rgba(0, 0, 0, 0.55);
+      --sidebar-w: 64px;
+      --sidebar-w-exp: 210px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Design Tokens — Light Mode (White Theme)
+       ═══════════════════════════════════════════════════════════════ */
+    html[data-theme="light"], body.light-mode {
+      --page-bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --surface: #F1F5F9;
+      --surface-hover: #E2E8F0;
+      --border: #E2E8F0;
+      --border-light: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --text-dim: #475569; /* FIX 4: Changed from #94A3B8 to #475569 for 7.0:1 WCAG AA contrast against #FFFFFF */
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-purple: #6366F1;
+      --accent-green: #059669;
+      --table-head-bg: #F8FAFC;
+      --table-row-hover: #F1F5F9;
+      --input-bg: #FFFFFF;
+      --input-border: #CBD5E1;
+      --pill-bg: #F1F5F9;
+      --pill-border: #E2E8F0;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-popover: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--page-bg) !important;
+      color: var(--text-primary) !important;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .glass-card {
+      background: var(--card-bg) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      box-shadow: var(--shadow-card) !important;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--page-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── Tabular Numbers ── */
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .font-mono-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Sidebar
+       ═══════════════════════════════════════════════════════════════ */
+    .admin-sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: width 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+    .admin-sidebar.expanded {
+      width: var(--sidebar-w-exp);
+      align-items: stretch;
+    }
+    .sidebar-brand {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease;
+    }
+    .admin-sidebar.expanded .sidebar-brand { justify-content: flex-start; }
+    .sidebar-brand-badge {
+      background: #4F46E5;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      border-radius: 8px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.3;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .sidebar-brand-text {
+      display: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .admin-sidebar.expanded .sidebar-brand-text { display: block; }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      align-items: center;
+      padding: 16px 8px;
+    }
+    .admin-sidebar.expanded .sidebar-nav { align-items: stretch; padding: 16px 12px; }
+
+    .sidebar-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      padding: 0;
+      font-family: inherit;
+    }
+    .sidebar-icon svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .admin-sidebar.expanded .sidebar-icon {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 0 12px;
+    }
+    .sidebar-icon:hover { background: var(--surface); color: var(--text-primary); }
+    .sidebar-icon.active {
+      background: var(--surface-hover);
+      color: #60A5FA;
+      box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.3);
+    }
+
+    .sidebar-label {
+      display: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      color: inherit;
+    }
+    .admin-sidebar.expanded .sidebar-label { display: inline; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Main Wrapper
+       ═══════════════════════════════════════════════════════════════ */
+    .main-wrapper {
+      margin-left: var(--sidebar-w);
+      transition: margin-left 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-sidebar.expanded ~ .main-wrapper {
+      margin-left: var(--sidebar-w-exp);
+    }
+
+    /* ── Not Logged In ── */
+    body.not-logged-in .admin-sidebar { display: none; }
+    body.not-logged-in .top-bar { display: none; }
+    body.not-logged-in .main-wrapper { margin-left: 0 !important; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Top Bar
+       ═══════════════════════════════════════════════════════════════ */
+    .top-bar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      height: 58px;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .top-toggle-btn:hover {
+      color: var(--text-primary);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    .top-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .top-search-icon {
+      position: absolute;
+      left: 14px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-dim);
+      pointer-events: none;
+      transition: color 0.15s ease;
+    }
+    .top-search-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 7px 18px 7px 38px;
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      width: 240px;
+      max-width: 100%;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .top-search-pill:focus {
+      border-color: var(--accent);
+      background: var(--card-bg);
+      width: 280px;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    /* FIX 5: Mobile Responsiveness for 375px viewports */
+    @media (max-width: 640px) {
+      .top-bar { padding: 0 12px; gap: 8px; }
+      .top-bar-left, .top-bar-right { gap: 6px; }
+      .top-date-text { display: none; }
+      .top-search-pill { width: 130px; }
+      .top-search-pill:focus { width: 160px; }
+    }
+    .top-search-wrap:focus-within .top-search-icon {
+      color: var(--accent);
+    }
+    .top-search-pill::placeholder {
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-date-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      user-select: none;
+      margin-right: 4px;
+    }
+    .top-sun-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .top-sun-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-light);
+      background: var(--surface-hover);
+    }
+
+    .top-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 3px 12px 3px 4px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .top-profile-pill:hover {
+      border-color: var(--border-light);
+      background: var(--surface-hover);
+    }
+    .profile-avatar-box {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #2563EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+    .profile-avatar-box svg {
+      width: 17px;
+      height: 17px;
+      color: white;
+    }
+    .profile-online-dot {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #22C55E;
+      border: 2px solid var(--surface);
+    }
+    .top-profile-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .profile-dropdown-card {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 250px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-popover);
+      z-index: 50;
+      overflow: hidden;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       5 Stat Cards on Top
+       ═══════════════════════════════════════════════════════════════ */
+    .stat-card-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.2s ease;
+    }
+    .stat-card-item:hover {
+      border-color: var(--border-light);
+      transform: translateY(-1px);
+    }
+    .stat-icon-wrapper {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .stat-val-text {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .stat-label-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Ranked Source Panels (Top Pages)
+       ═══════════════════════════════════════════════════════════════ */
+    .ranked-panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .ranked-panel-header {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .ranked-item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    .ranked-item-row:last-child {
+      border-bottom: none;
+    }
+    .rank-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .rank-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .rank-page-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rank-page-url {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: monospace;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rank-bar-bg {
+      width: 120px;
+      height: 4px;
+      background: var(--surface);
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 0 12px;
+      flex-shrink: 0;
+    }
+    .rank-bar-fill-purple {
+      height: 100%;
+      background: #818CF8;
+      border-radius: 2px;
+    }
+    .rank-bar-fill-green {
+      height: 100%;
+      background: #10B981;
+      border-radius: 2px;
+    }
+    .rank-count-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      width: 28px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Pills, Filters & Controls
+       ═══════════════════════════════════════════════════════════════ */
+    .filter-input-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 9999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      outline: none;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .filter-input-pill:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .filter-select-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 9999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .filter-select-pill:focus {
+      border-color: var(--accent);
+    }
+
+    .table-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: #93C5FD;
+    }
+
+    .status-badge-blue {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60A5FA;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .status-badge-amber {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #FBBF24;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .status-badge-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34D399;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .status-badge-slate {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94A3B8;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Table Styling
+       ═══════════════════════════════════════════════════════════════ */
+    .admin-table-row {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+    .admin-table-row:hover {
+      background-color: var(--table-row-hover);
+    }
+    .table-primary-text {
+      color: var(--text-primary);
+    }
+
+    .action-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .action-icon-btn:hover {
+      color: var(--text-primary);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    .action-del-btn:hover {
+      color: #EF4444 !important;
+      background: rgba(239, 68, 68, 0.1) !important;
+      border-color: rgba(239, 68, 68, 0.2) !important;
+    }
+    .action-restore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #10B981;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .action-restore-btn:hover {
+      background: rgba(16, 185, 129, 0.22);
+      color: #34D399;
+      border-color: #10B981;
+    }
+    .action-perm-delete-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #EF4444;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .action-perm-delete-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #F87171;
+      border-color: #EF4444;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Modals
+       ═══════════════════════════════════════════════════════════════ */
+    .admin-modal-backdrop {
+      background: rgba(11, 17, 32, 0.8);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .admin-modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-popover);
+    }
+    .admin-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-primary);
+    }
+    .admin-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       Toast
+       ═══════════════════════════════════════════════════════════════ */
+    #toastNotification {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    #toastNotification.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen not-logged-in">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside id="adminSidebar" class="admin-sidebar">
+    <!-- Brand Badge -->
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-badge">USA</div>
+      <span class="sidebar-brand-text">Insulation Admin</span>
+    </div>
+
+    <!-- Navigation Icons -->
+    <nav class="sidebar-nav">
+      <!-- 1. Dashboard -->
+      <button class="sidebar-icon active" data-nav="dashboard"
+        onclick="navigateTo('dashboard'); activateSidebarBtn(this)" title="Dashboard">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="sidebar-label">Dashboard</span>
+      </button>
+
+      <!-- 2. Form Leads -->
+      <button class="sidebar-icon" data-nav="leads"
+        onclick="navigateTo('leads'); activateSidebarBtn(this)" title="Form Leads">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        <span class="sidebar-label">Form Leads</span>
+      </button>
+
+      <!-- 3. Phone Clicks -->
+      <button class="sidebar-icon" data-nav="phone-clicks"
+        onclick="navigateTo('phone-clicks'); activateSidebarBtn(this)" title="Phone Clicks">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+        </svg>
+        <span class="sidebar-label">Phone Clicks</span>
+      </button>
+
+      <!-- 4. Contractors Directory -->
+      <button class="sidebar-icon" data-nav="contractors"
+        onclick="navigateTo('contractors'); activateSidebarBtn(this)" title="Contractors">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+        </svg>
+        <span class="sidebar-label">Contractors</span>
+      </button>
+
+      <!-- 5. Deleted Leads (Trash Bin) -->
+      <button class="sidebar-icon" data-nav="deleted"
+        onclick="navigateTo('deleted'); activateSidebarBtn(this)" title="Deleted Leads (Trash)">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        <span class="sidebar-label">Deleted Leads</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <div id="mainWrapper" class="main-wrapper">
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="top-bar">
+      <!-- Left: Hamburger Toggle + Search Pill -->
+      <div class="top-bar-left">
+        <button id="sidebarToggleBtn" onclick="toggleSidebar()" class="top-toggle-btn" title="Toggle Sidebar">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <div class="top-search-wrap">
+          <svg class="top-search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch(this.value)" placeholder="Search all leads..." class="top-search-pill" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Right: Date + Theme Button + Profile Pill Dropdown -->
+      <div class="top-bar-right">
+        <!-- FIX 7: Default date placeholder before JavaScript sets live date -->
+        <span id="currentDate" class="top-date-text">&mdash;</span>
+
+        <!-- Theme / Display Mode Button (Dark / Light toggle) -->
+        <button id="themeToggleBtn" type="button" class="top-sun-btn" title="Switch to Light Mode" onclick="toggleDisplayTheme()">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <!-- Admin Profile Pill & Dropdown -->
+        <div class="relative">
+          <button id="profileDropdownBtn" onclick="toggleProfileDropdown(event)" type="button" class="top-profile-pill" title="Admin Account">
+            <div class="profile-avatar-box">
+              <svg viewBox="0 0 40 40" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="20" fill="#2563EB"/>
+                <path d="M7 36C7 29.5 12.5 25 20 25C27.5 25 33 29.5 33 36" fill="#1E293B"/>
+                <path d="M16 25L20 31L24 25H16Z" fill="#38BDF8"/>
+                <path d="M19 28L20 36L21 28L20.5 26.5H19.5L19 28Z" fill="#2563EB"/>
+                <rect x="17.5" y="21" width="5" height="5" fill="#FBBF24" rx="1"/>
+                <ellipse cx="20" cy="16.5" rx="6.5" ry="7" fill="#FCD34D"/>
+                <path d="M13.5 15.5C13.5 11 16.5 9 20 9C23.5 9 26.5 11 26.5 15.5C26.5 13 25.5 10.5 22 10.5C18.5 10.5 17 12 14.5 12C13.8 12 13.5 13.5 13.5 15.5Z" fill="#0F172A"/>
+                <circle cx="17.8" cy="16" r="1" fill="#0F172A"/>
+                <circle cx="22.2" cy="16" r="1" fill="#0F172A"/>
+                <path d="M18.5 18.8C19 19.5 21 19.5 21.5 18.8" stroke="#D97706" stroke-width="0.9" stroke-linecap="round"/>
+              </svg>
+              <span class="profile-online-dot"></span>
+            </div>
+            <span class="top-profile-name">Admin</span>
+            <svg id="profileChevron" class="w-3.5 h-3.5 transition-transform duration-200" style="color:var(--text-muted);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <!-- Profile Dropdown Popover Card -->
+          <div id="profileDropdownMenu" class="profile-dropdown-card hidden">
+            <div class="p-4 flex items-center gap-3.5" style="border-bottom: 1px solid var(--border);">
+              <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 shadow-inner">
+                <svg viewBox="0 0 40 40" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="20" cy="20" r="20" fill="#2563EB"/>
+                  <path d="M7 36C7 29.5 12.5 25 20 25C27.5 25 33 29.5 33 36" fill="#1E293B"/>
+                  <path d="M16 25L20 31L24 25H16Z" fill="#38BDF8"/>
+                  <path d="M19 28L20 36L21 28L20.5 26.5H19.5L19 28Z" fill="#2563EB"/>
+                  <rect x="17.5" y="21" width="5" height="5" fill="#FBBF24" rx="1"/>
+                  <ellipse cx="20" cy="16.5" rx="6.5" ry="7" fill="#FCD34D"/>
+                  <path d="M13.5 15.5C13.5 11 16.5 9 20 9C23.5 9 26.5 11 26.5 15.5C26.5 13 25.5 10.5 22 10.5C18.5 10.5 17 12 14.5 12C13.8 12 13.5 13.5 13.5 15.5Z" fill="#0F172A"/>
+                  <circle cx="17.8" cy="16" r="1" fill="#0F172A"/>
+                  <circle cx="22.2" cy="16" r="1" fill="#0F172A"/>
+                  <path d="M18.5 18.8C19 19.5 21 19.5 21.5 18.8" stroke="#D97706" stroke-width="0.9" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold tracking-tight leading-tight" style="color:var(--text-primary);">Administrator</div>
+                <div class="text-xs truncate mt-0.5" style="color:var(--text-muted);">admin@usainsulation.com</div>
+              </div>
+            </div>
+            <div class="p-2 space-y-1">
+              <a href="/" target="_blank" class="w-full px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2.5 transition-all" style="color:var(--text-secondary);">
+                <svg class="w-4 h-4" style="color:var(--text-muted);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+                View Live Site
+              </a>
+              <button id="logoutBtn" onclick="logout()" class="w-full px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2.5 transition-all text-left" style="color:#EF4444;">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                Log Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT BODY ===== -->
+    <main class="flex-grow w-full px-6 py-8">
+
+      <!-- FIX 1: Database Disconnected Fallback Banner -->
+      <div id="dbFallbackBanner" class="hidden p-3.5 mb-6 rounded-lg text-xs font-semibold flex items-center gap-2.5 shadow-sm" style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); color:#FBBF24;">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <span>⚠️ Database disconnected &mdash; showing local backup data. Some actions may not save permanently.</span>
+      </div>
+
+      <!-- ================================================================
+           LOGIN VIEW
+           ================================================================ -->
+      <div id="loginView" class="max-w-md mx-auto my-16">
+        <div class="p-8 relative overflow-hidden" style="background:var(--card-bg); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-card);">
+          <div class="absolute top-0 left-0 right-0 h-1" style="background:#2563EB;"></div>
+          <div class="text-center space-y-2 mb-8">
+            <h2 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary);">Admin Sign In</h2>
+            <p style="color:var(--text-muted); font-size:14px;">Access captured leads &amp; geolocation telemetry</p>
+          </div>
+          <div id="loginError" class="hidden p-4 rounded-lg text-sm mb-6" style="background:rgba(220,38,38,0.1); border:1px solid rgba(220,38,38,0.2); color:#FCA5A5;">
+            <span id="loginErrorMsg">Invalid credentials. Please try again.</span>
+          </div>
+          <form id="loginForm" onsubmit="handleLogin(event); return false;" class="space-y-5">
+            <div>
+              <label for="user" class="text-xs font-bold uppercase tracking-wider block mb-1.5" style="color:var(--text-muted);">Username</label>
+              <input type="text" id="user" required value="admin" autocomplete="username"
+                class="w-full rounded-lg px-4 py-3 text-sm outline-none transition-all admin-input">
+            </div>
+            <div>
+              <label for="pass" class="text-xs font-bold uppercase tracking-wider block mb-1.5" style="color:var(--text-muted);">Password</label>
+              <input type="password" id="pass" required placeholder="Enter password" autocomplete="current-password"
+                class="w-full rounded-lg px-4 py-3 text-sm outline-none transition-all admin-input">
+            </div>
+            <button type="submit" id="loginSubmitBtn"
+              class="w-full text-white font-bold py-3 px-4 text-sm flex items-center justify-center gap-2 transition-all duration-200"
+              style="background:#2563EB; border-radius:8px; cursor:pointer;">
+              Sign In to Dashboard &rarr;
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           VIEW 1: DASHBOARD (Overview with 5 Cards + Ranked Panels)
+           ================================================================ -->
+      <div id="viewDashboard" class="hidden space-y-6">
+
+        <!-- 5 Top Metric Stat Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <!-- 1. Total Activity -->
+          <div class="stat-card-item cursor-pointer" onclick="navigateTo('leads')">
+            <div class="stat-icon-wrapper" style="color:#3B82F6;">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div id="dashStatTotalActivity" class="stat-val-text stat-number">0</div>
+              <div class="stat-label-text">Total Activity</div>
+            </div>
+          </div>
+
+          <!-- 2. Form Leads -->
+          <div class="stat-card-item cursor-pointer" onclick="navigateTo('leads')">
+            <div class="stat-icon-wrapper" style="color:#818CF8;">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div id="dashStatFormLeads" class="stat-val-text stat-number">0</div>
+              <div class="stat-label-text">Form Leads</div>
+            </div>
+          </div>
+
+          <!-- 3. Phone Clicks -->
+          <div class="stat-card-item cursor-pointer" onclick="navigateTo('phone-clicks')">
+            <div class="stat-icon-wrapper" style="color:#06B6D4;">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </div>
+            <div>
+              <div id="dashStatPhoneClicks" class="stat-val-text stat-number">0</div>
+              <div class="stat-label-text">Phone Clicks</div>
+            </div>
+          </div>
+
+          <!-- 4. Pending Leads -->
+          <div class="stat-card-item cursor-pointer" onclick="navigateTo('leads'); setLeadsStatusFilter('New');">
+            <div class="stat-icon-wrapper" style="color:#F59E0B;">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <div>
+              <div id="dashStatPendingLeads" class="stat-val-text stat-number">0</div>
+              <div class="stat-label-text">Pending Leads</div>
+            </div>
+          </div>
+
+          <!-- 5. Today (both) -->
+          <div class="stat-card-item">
+            <div class="stat-icon-wrapper" style="color:#10B981;">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <div id="dashStatTodayBoth" class="stat-val-text stat-number">0</div>
+              <div class="stat-label-text">Today (both)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Side-by-Side Ranked Panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          
+          <!-- LEFT PANEL: TOP PAGES (FORM CONVERSIONS) -->
+          <div class="ranked-panel-card">
+            <div class="ranked-panel-header">TOP PAGES (FORM CONVERSIONS)</div>
+            <div id="topFormPagesList" class="space-y-1">
+              <!-- Rendered dynamically by renderDashboardTelemetry() -->
+            </div>
+          </div>
+
+          <!-- RIGHT PANEL: TOP PAGES (PHONE CLICKS) -->
+          <div class="ranked-panel-card">
+            <div class="ranked-panel-header">TOP PAGES (PHONE CLICKS)</div>
+            <div id="topPhonePagesList" class="space-y-1">
+              <!-- Rendered dynamically by renderDashboardTelemetry() -->
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- /viewDashboard -->
+
+
+      <!-- ================================================================
+           VIEW 2: FORM LEADS
+           ================================================================ -->
+      <div id="viewLeads" class="hidden space-y-6">
+
+        <!-- Page Header -->
+        <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary);">Form Leads</h1>
+
+        <!-- Filter Row -->
+        <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+          <div class="flex items-center gap-3 flex-wrap">
+            <!-- Search Box -->
+            <div class="relative">
+              <input type="text" id="leadsSearchInput" onkeyup="filterLeadsTable()" placeholder="Search forms..."
+                class="filter-input-pill pl-9 w-60">
+              <svg class="w-4 h-4 absolute left-3 top-2.5 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+
+            <!-- Status Dropdown -->
+            <select id="leadsStatusSelect" onchange="setLeadsStatusFilter(this.value)" class="filter-select-pill">
+              <option value="all">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Closed">Closed</option>
+            </select>
+
+            <!-- Time Filter -->
+            <select id="leadsTimeSelect" onchange="filterLeadsTable()" class="filter-select-pill">
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="leadsCountText" class="text-xs font-semibold" style="color:var(--text-muted);">Showing all 0 leads</span>
+            <button onclick="exportCSV()" class="font-bold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-all"
+              style="background:var(--surface); border:1px solid var(--border); color:var(--text-primary); cursor:pointer;">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="glass-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead style="background:var(--table-head-bg); border-bottom:1px solid var(--border);">
+                <tr class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">
+                  <th class="py-4 px-6">STATUS</th>
+                  <th class="py-4 px-6">DATE &amp; TIME</th>
+                  <th class="py-4 px-6">CUSTOMER</th>
+                  <th class="py-4 px-6">SERVICE</th>
+                  <th class="py-4 px-6">SOURCE PAGE</th>
+                  <th class="py-4 px-6 text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody" class="divide-y" style="border-color:var(--border);">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /viewLeads -->
+
+
+      <!-- ================================================================
+           VIEW 3: PHONE CLICKS
+           ================================================================ -->
+      <div id="viewPhoneClicks" class="hidden space-y-6">
+
+        <!-- Page Header -->
+        <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary);">Phone Clicks</h1>
+
+        <!-- Filter Row -->
+        <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+          <div class="flex items-center gap-3 flex-wrap">
+            <!-- Search Box -->
+            <div class="relative">
+              <input type="text" id="phoneClicksSearchInput" onkeyup="filterPhoneClicksTable()" placeholder="Search phone clicks..."
+                class="filter-input-pill pl-9 w-64">
+              <svg class="w-4 h-4 absolute left-3 top-2.5 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+
+            <!-- Time Filter -->
+            <select id="phoneClicksTimeSelect" onchange="filterPhoneClicksTable()" class="filter-select-pill">
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+            </select>
+          </div>
+
+          <div>
+            <span id="phoneClicksCountText" class="text-xs font-semibold" style="color:var(--text-muted);">Showing all 0 clicks</span>
+          </div>
+        </div>
+
+        <!-- Phone Clicks Table -->
+        <div class="glass-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead style="background:var(--table-head-bg); border-bottom:1px solid var(--border);">
+                <tr class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">
+                  <th class="py-4 px-6">DATE &amp; TIME</th>
+                  <th class="py-4 px-6">BUTTON CLICKED</th>
+                  <th class="py-4 px-6">VISITOR LOCATION</th>
+                  <th class="py-4 px-6">SOURCE PAGE</th>
+                  <th class="py-4 px-6 text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="phoneClicksTableBody" class="divide-y" style="border-color:var(--border);">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /viewPhoneClicks -->
+
+
+      <!-- ================================================================
+           VIEW 4: CONTRACTORS DIRECTORY
+           ================================================================ -->
+      <div id="viewContractors" class="hidden space-y-6">
+
+        <!-- Page Header & Add Button -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary);">Contractors Directory</h1>
+            <p class="text-xs mt-1" style="color:var(--text-muted);">Verified Contractor Partners for ZIP and City matching.</p>
+          </div>
+          <button onclick="openContractorModal()" class="font-bold px-4 py-2.5 rounded-lg text-xs transition-all flex items-center gap-2"
+            style="background:#2563EB; color:white; border:none; cursor:pointer;">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Add New Contractor
+          </button>
+        </div>
+
+        <!-- Contractors Table -->
+        <div class="glass-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead style="background:var(--table-head-bg); border-bottom:1px solid var(--border);">
+                <tr class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">
+                  <th class="py-4 px-6">COMPANY NAME &amp; BADGE</th>
+                  <th class="py-4 px-6">CITY &amp; ZIPS SERVED</th>
+                  <th class="py-4 px-6">RATING &amp; REVIEWS</th>
+                  <th class="py-4 px-6">DESCRIPTION</th>
+                  <th class="py-4 px-6 text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="contractorsTableBody" class="divide-y" style="border-color:var(--border);">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /viewContractors -->
+
+
+      <!-- ================================================================
+           VIEW 5: DELETED LEADS (TRASH BIN)
+           ================================================================ -->
+      <div id="viewDeleted" class="hidden space-y-6">
+
+        <!-- Page Header -->
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary);">Deleted Leads</h1>
+          <p class="text-xs mt-1" style="color:var(--text-muted);">Review soft-deleted form leads and phone clicks. Restore them back to active lists or purge permanently.</p>
+        </div>
+
+        <!-- Filter Sub-Tabs -->
+        <div class="flex items-center justify-between flex-wrap gap-4 border-b pb-3" style="border-color:var(--border);">
+          <div class="flex items-center gap-2">
+            <button onclick="setDeletedFilter('all')" id="delTab-all" class="filter-select-pill font-bold" style="background:var(--surface-hover); color:#60A5FA;">All (<span id="delCountAll">0</span>)</button>
+            <button onclick="setDeletedFilter('lead')" id="delTab-lead" class="filter-select-pill">Form Leads (<span id="delCountLeads">0</span>)</button>
+            <button onclick="setDeletedFilter('phone_click')" id="delTab-phone_click" class="filter-select-pill">Phone Clicks (<span id="delCountClicks">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Deleted Items Table -->
+        <div class="glass-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead style="background:var(--table-head-bg); border-bottom:1px solid var(--border);">
+                <tr class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted);">
+                  <th class="py-4 px-6">TYPE</th>
+                  <th class="py-4 px-6">DELETED DATE</th>
+                  <th class="py-4 px-6">DETAILS / CUSTOMER</th>
+                  <th class="py-4 px-6">SOURCE PAGE</th>
+                  <th class="py-4 px-6 text-right">RESTORE &amp; PURGE</th>
+                </tr>
+              </thead>
+              <tbody id="deletedTableBody" class="divide-y" style="border-color:var(--border);">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /viewDeleted -->
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="py-6 px-6 text-center text-xs mt-12" style="border-top:1px solid var(--border); color:var(--text-dim);">
+      Insulation Cost Advisor &mdash; Admin Telemetry &amp; Lead Management System &copy; 2026
+    </footer>
+
+  </div><!-- /mainWrapper -->
+
+
+  <!-- ================================================================
+       MODAL 1: ITEM / LEAD DETAILS INSPECT MODAL
+       ================================================================ -->
+  <div id="detailsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 admin-modal-backdrop">
+    <div class="max-w-xl w-full p-6 admin-modal-card">
+      <div class="flex justify-between items-center pb-4 mb-4" style="border-bottom: 1px solid var(--border);">
+        <div class="flex items-center gap-3">
+          <div id="modalTypeBadge" class="table-badge-pill">Lead Details</div>
+          <h3 id="modalTitle" class="text-lg font-bold" style="color:var(--text-primary);">Record #101</h3>
+        </div>
+        <button onclick="closeDetailsModal()" class="action-icon-btn text-lg leading-none" title="Close Modal">&times;</button>
+      </div>
+
+      <div id="modalContentBody" class="space-y-4 text-xs">
+        <!-- Rendered dynamically based on lead / click data -->
+      </div>
+
+      <div class="mt-6 pt-4 flex justify-between items-center" style="border-top:1px solid var(--border);">
+        <div id="modalStatusControl" class="flex items-center gap-2">
+          <!-- Status select if lead -->
+        </div>
+        <button onclick="closeDetailsModal()" class="font-bold px-4 py-2 rounded-lg text-xs"
+          style="background:var(--surface); border:1px solid var(--border); color:var(--text-primary); cursor:pointer;">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================
+       MODAL 2: ADD CONTRACTOR MODAL
+       ================================================================ -->
+  <div id="contractorModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 admin-modal-backdrop">
+    <div class="max-w-lg w-full p-6 admin-modal-card">
+      <div class="flex justify-between items-center mb-5">
+        <div>
+          <h3 id="contractorModalTitle" class="text-lg font-bold" style="color:var(--text-primary);">Add New Contractor Partner</h3>
+          <p class="text-xs" style="color:var(--text-muted);">Saved to Supabase &amp; local fallback store.</p>
+        </div>
+        <button onclick="closeContractorModal()" class="action-icon-btn text-lg leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveContractorForm(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="cId" value="">
+        <div>
+          <label class="block font-bold mb-1" style="color:var(--text-muted);">Company Name *</label>
+          <input type="text" id="cName" required placeholder="e.g. Houston Thermal Masters"
+            class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1" style="color:var(--text-muted);">City *</label>
+            <input type="text" id="cCity" required placeholder="e.g. Houston"
+              class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input">
+          </div>
+          <div>
+            <label class="block font-bold mb-1" style="color:var(--text-muted);">Badge Tag</label>
+            <input type="text" id="cBadge" placeholder="&#x2713; Verified Partner"
+              class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1" style="color:var(--text-muted);">ZIP Codes Served (comma separated) *</label>
+          <input type="text" id="cZips" required placeholder="77001, 77002, 77005"
+            class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input">
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold mb-1" style="color:var(--text-muted);">Rating (1-5)</label>
+            <input type="number" step="0.1" id="cStars" value="4.8"
+              class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input">
+          </div>
+          <div>
+            <label class="block font-bold mb-1" style="color:var(--text-muted);">Review Count</label>
+            <input type="number" id="cReviews" value="120"
+              class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input">
+          </div>
+          <div>
+            <label class="block font-bold mb-1" style="color:var(--text-muted);">Phone</label>
+            <input type="text" id="cPhone" value="(409) 316-9957"
+              class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1" style="color:var(--text-muted);">Description</label>
+          <textarea id="cDesc" rows="2" placeholder="Specializing in blown-in insulation and attic air sealing..."
+            class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input"></textarea>
+        </div>
+        <button type="submit" class="w-full font-bold py-2.5 rounded-lg transition-all mt-2"
+          style="background:#2563EB; color:white; border:none; cursor:pointer;">Save Contractor to Database</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div id="toastNotification" class="px-4 py-3 rounded-lg text-xs font-semibold flex items-center gap-2.5 shadow-2xl"
+    style="background:var(--card-bg); border:1px solid var(--border); color:var(--text-primary);">
+    <span id="toastIcon" style="color:#10B981;">✓</span>
+    <span id="toastMsg">Action completed successfully</span>
+  </div>
+
+
+  <!-- ================================================================
+       JAVASCRIPT LOGIC & STATE ENGINE
+       ================================================================ -->
+  <script>
+    'use strict';
+
+    // Application State
+    let currentPass = '';
+    let currentView = 'dashboard';
+    let allLeads = [];
+    let allPhoneClicks = [];
+    let allContractors = [];
+    let allDeletedItems = [];
+    let dashboardTelemetry = null;
+
+    let leadsStatusFilter = 'all';
+    let deletedFilter = 'all';
+
+    // ── Theme Manager ────────────────────────────────────────────────────────
+    function getPreferredTheme() {
+      return localStorage.getItem('admin_theme') || 'dark';
+    }
+
+    function applyTheme(theme) {
+      var btn = document.getElementById('themeToggleBtn');
+      var isLight = theme === 'light';
+      if (isLight) {
+        document.body.classList.add('light-mode');
+        document.documentElement.setAttribute('data-theme', 'light');
+        if (btn) {
+          btn.setAttribute('title', 'Switch to Dark Mode');
+          btn.innerHTML = '<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>';
+        }
+      } else {
+        document.body.classList.remove('light-mode');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        if (btn) {
+          btn.setAttribute('title', 'Switch to Light Mode');
+          btn.innerHTML = '<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14l-1.41 1.41"/></svg>';
+        }
+      }
+    }
+
+    function toggleDisplayTheme() {
+      var current = (document.documentElement.getAttribute('data-theme') === 'light' || document.body.classList.contains('light-mode')) ? 'light' : 'dark';
+      var next = current === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('admin_theme', next); } catch(e) {}
+      applyTheme(next);
+      var btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.style.transform = 'scale(0.88)';
+        setTimeout(function() { btn.style.transform = 'scale(1)'; }, 150);
+      }
+    }
+
+    // ── Toast Helper (FIX 2) ─────────────────────────────────────────────────
+    function showToast(message, isSuccess = true) {
+      const t = document.getElementById('toastNotification');
+      const msg = document.getElementById('toastMsg');
+      const icon = document.getElementById('toastIcon');
+      if (!t || !msg) return;
+
+      const isErr = (isSuccess === false || isSuccess === 'error');
+      msg.textContent = message;
+      icon.textContent = isErr ? '⚠️' : '✓';
+      icon.style.color = isErr ? '#EF4444' : '#10B981';
+      t.style.borderColor = isErr ? 'rgba(239, 68, 68, 0.4)' : 'var(--border)';
+
+      t.classList.add('show');
+      setTimeout(() => {
+        t.classList.remove('show');
+      }, 3500);
+    }
+
+    // ── DB Fallback Status Indicator Helper (FIX 1) ──────────────────────────
+    function checkFallbackStatus(data) {
+      const banner = document.getElementById('dbFallbackBanner');
+      if (!banner) return;
+      if (data && (data.source === 'fallback' || (data.dbStatus && data.dbStatus.connected === false))) {
+        banner.classList.remove('hidden');
+      } else if (data && (data.source === 'supabase' || (data.dbStatus && data.dbStatus.connected === true))) {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // ── Navigation Router ────────────────────────────────────────────────────
+    function navigateTo(viewName) {
+      currentView = viewName;
+
+      // Hide all views
+      ['viewDashboard', 'viewLeads', 'viewPhoneClicks', 'viewContractors', 'viewDeleted'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
+      // Update sidebar active button
+      document.querySelectorAll('.sidebar-icon').forEach(btn => {
+        if (btn.getAttribute('data-nav') === viewName) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Show requested view
+      if (viewName === 'dashboard') {
+        document.getElementById('viewDashboard').classList.remove('hidden');
+        loadDashboardTelemetry();
+      } else if (viewName === 'leads') {
+        document.getElementById('viewLeads').classList.remove('hidden');
+        loadLeads();
+      } else if (viewName === 'phone-clicks') {
+        document.getElementById('viewPhoneClicks').classList.remove('hidden');
+        loadPhoneClicks();
+      } else if (viewName === 'contractors') {
+        document.getElementById('viewContractors').classList.remove('hidden');
+        loadContractors();
+      } else if (viewName === 'deleted') {
+        document.getElementById('viewDeleted').classList.remove('hidden');
+        loadDeletedItems();
+      }
+    }
+
+    function activateSidebarBtn(el) {
+      document.querySelectorAll('.sidebar-icon').forEach(function(b) { b.classList.remove('active'); });
+      if (el) el.classList.add('active');
+    }
+
+    // ── Auto-Login & Init (SECURITY FIX 3, FIX 6 & FIX 7) ────────────────────
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(getPreferredTheme());
+
+      // FIX 6: Restore sidebar expanded state from localStorage
+      try {
+        if (localStorage.getItem('admin_sidebar_expanded') === 'true') {
+          const s = document.getElementById('adminSidebar');
+          if (s) s.classList.add('expanded');
+        }
+      } catch(e) {}
+
+      // SECURITY FIX 3: Clean up legacy plaintext password storage if present
+      sessionStorage.removeItem('insulation_admin_pass');
+
+      const savedToken = sessionStorage.getItem('insulation_admin_token');
+      if (savedToken) {
+        currentPass = savedToken;
+        document.body.classList.remove('not-logged-in');
+        document.getElementById('loginView').classList.add('hidden');
+        navigateTo('dashboard');
+      }
+
+      // FIX 7: Dynamic currentDate init
+      const dateEl = document.getElementById('currentDate');
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+    });
+    function loadDashboardTelemetry() {
+      if (!currentPass) return;
+      fetch('/api/leads?action=get_telemetry&pass=' + encodeURIComponent(currentPass))
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          if (data && data.success) {
+            checkFallbackStatus(data);
+            dashboardTelemetry = data;
+            renderDashboardTelemetry(data);
+          } else {
+            showToast(data.error || 'Failed to load telemetry data.', 'error');
+          }
+        })
+        .catch(err => {
+          console.error('[Dashboard Telemetry Error]', err);
+          showToast('Failed to load telemetry data. ' + err.message, 'error');
+        });
+    }
+
+    function renderDashboardTelemetry(data) {
+      const stats = data.stats || {};
+      
+      // Update top 5 stat numbers
+      document.getElementById('dashStatTotalActivity').textContent = stats.totalActivity || 0;
+      document.getElementById('dashStatFormLeads').textContent = stats.formLeads || 0;
+      document.getElementById('dashStatPhoneClicks').textContent = stats.phoneClicks || 0;
+      document.getElementById('dashStatPendingLeads').textContent = stats.pendingLeads || 0;
+      document.getElementById('dashStatTodayBoth').textContent = stats.todayBoth || 0;
+
+      // Render Top Form Pages List
+      const formPagesContainer = document.getElementById('topFormPagesList');
+      const formCounts = data.formPageCounts || {};
+      const sortedFormPages = Object.entries(formCounts).sort((a, b) => b[1] - a[1]);
+      const maxFormCount = sortedFormPages[0] ? sortedFormPages[0][1] : 1;
+
+      if (sortedFormPages.length === 0) {
+        formPagesContainer.innerHTML = '<div class="text-xs py-4 text-center" style="color:var(--text-dim);">No form conversion data yet.</div>';
+      } else {
+        formPagesContainer.innerHTML = sortedFormPages.map(([page, count], idx) => {
+          const pct = Math.round((count / maxFormCount) * 100);
+          const pageTitle = page === '/' ? 'Homepage' : (page.startsWith('/') ? page.substring(1).replace(/-/g, ' ') : page);
+          return `
+            <div class="ranked-item-row">
+              <div class="rank-box">${idx + 1}</div>
+              <div class="rank-meta">
+                <div class="rank-page-title">${capitalizeWords(pageTitle)}</div>
+                <div class="rank-page-url">${page}</div>
+              </div>
+              <div class="rank-bar-bg">
+                <div class="rank-bar-fill-purple" style="width:${pct}%;"></div>
+              </div>
+              <div class="rank-count-num">${count}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Top Phone Click Pages List
+      const phonePagesContainer = document.getElementById('topPhonePagesList');
+      const phoneCounts = data.phonePageCounts || {};
+      const sortedPhonePages = Object.entries(phoneCounts).sort((a, b) => b[1] - a[1]);
+      const maxPhoneCount = sortedPhonePages[0] ? sortedPhonePages[0][1] : 1;
+
+      if (sortedPhonePages.length === 0) {
+        phonePagesContainer.innerHTML = '<div class="text-xs py-4 text-center" style="color:var(--text-dim);">No phone click data yet.</div>';
+      } else {
+        phonePagesContainer.innerHTML = sortedPhonePages.map(([page, count], idx) => {
+          const pct = Math.round((count / maxPhoneCount) * 100);
+          const pageTitle = page === '/' ? 'Homepage' : (page.startsWith('/') ? page.substring(1).replace(/-/g, ' ') : page);
+          return `
+            <div class="ranked-item-row">
+              <div class="rank-box">${idx + 1}</div>
+              <div class="rank-meta">
+                <div class="rank-page-title">${capitalizeWords(pageTitle)}</div>
+                <div class="rank-page-url">${page}</div>
+              </div>
+              <div class="rank-bar-bg">
+                <div class="rank-bar-fill-green" style="width:${pct}%;"></div>
+              </div>
+              <div class="rank-count-num">${count}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function capitalizeWords(str) {
+      return str.replace(/\b\w/g, l => l.toUpperCase());
+    }
+
+    // ── FORM LEADS DATA & RENDERING ──────────────────────────────────────────
+    function loadLeads() {
+      if (!currentPass) return;
+      fetch('/api/leads?action=get_leads&pass=' + encodeURIComponent(currentPass))
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          if (data && data.success) {
+            checkFallbackStatus(data);
+            allLeads = data.leads || [];
+            filterLeadsTable();
+          } else {
+            showToast(data.error || 'Failed to load form leads.', 'error');
+          }
+        })
+        .catch(err => {
+          console.error('[Load Leads Error]', err);
+          showToast('Failed to load form leads. ' + err.message, 'error');
+        });
+    }
+
+    function setLeadsStatusFilter(status) {
+      leadsStatusFilter = status;
+      const select = document.getElementById('leadsStatusSelect');
+      if (select) select.value = status;
+      filterLeadsTable();
+    }
+
+    function filterLeadsTable() {
+      const q = (document.getElementById('leadsSearchInput')?.value || '').toLowerCase();
+      const status = leadsStatusFilter;
+      const timeFilter = document.getElementById('leadsTimeSelect')?.value || 'all';
+
+      const now = new Date();
+      const todayStr = now.toISOString().substring(0, 10);
+
+      const filtered = allLeads.filter(l => {
+        if (status !== 'all' && l.status !== status) return false;
+
+        if (timeFilter === 'today' && !(l.timestamp || '').startsWith(todayStr)) return false;
+        if (timeFilter === 'week') {
+          const leadDate = new Date(l.timestamp);
+          const diffDays = (now - leadDate) / (1000 * 60 * 60 * 24);
+          if (diffDays > 7) return false;
+        }
+        if (timeFilter === 'month') {
+          const leadDate = new Date(l.timestamp);
+          const diffDays = (now - leadDate) / (1000 * 60 * 60 * 24);
+          if (diffDays > 30) return false;
+        }
+
+        if (q) {
+          const match = 
+            (l.name && l.name.toLowerCase().includes(q)) ||
+            (l.phone && l.phone.toLowerCase().includes(q)) ||
+            (l.email && l.email.toLowerCase().includes(q)) ||
+            (l.service && l.service.toLowerCase().includes(q)) ||
+            (l.source_page && l.source_page.toLowerCase().includes(q)) ||
+            (l.city && l.city.toLowerCase().includes(q)) ||
+            (l.zip && l.zip.toLowerCase().includes(q));
+          if (!match) return false;
+        }
+
+        return true;
+      });
+
+      renderLeadsTable(filtered);
+    }
+
+    function renderLeadsTable(leads) {
+      const tbody = document.getElementById('leadsTableBody');
+      const countEl = document.getElementById('leadsCountText');
+      if (countEl) countEl.textContent = `Showing all ${leads.length} leads`;
+      if (!tbody) return;
+
+      tbody.innerHTML = '';
+      if (leads.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-12 text-center font-medium" style="color:var(--text-dim);">No form leads found matching criteria.</td></tr>';
+        return;
+      }
+
+      leads.forEach(l => {
+        const tr = document.createElement('tr');
+        tr.className = 'admin-table-row';
+
+        let statusBadge = `<span class="status-badge-blue">${l.status || 'Contacted'}</span>`;
+        if (l.status === 'New') statusBadge = `<span class="status-badge-amber">New</span>`;
+        if (l.status === 'Closed') statusBadge = `<span class="status-badge-slate">Closed</span>`;
+
+        const dateStr = formatDateTime(l.timestamp);
+        const serviceName = l.service || 'Attic Insulation';
+        const serviceSub = l.material ? `${l.material} · ${l.rval || 'R-38'}` : (l.sqft ? `${l.sqft} sq ft` : 'Standard');
+        const sourcePageText = l.source_page || 'Homepage';
+
+        tr.innerHTML = `
+          <td class="py-4 px-6 whitespace-nowrap">${statusBadge}</td>
+          <td class="py-4 px-6 whitespace-nowrap text-xs font-medium" style="color:var(--text-secondary);">${dateStr}</td>
+          <td class="py-4 px-6 whitespace-nowrap">
+            <div class="font-bold table-primary-text text-sm">${escapeHtml(l.name || 'Anonymous')}</div>
+            <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">${escapeHtml(l.phone || '')} &middot; <span style="color:var(--text-dim);">${escapeHtml(l.email || '')}</span></div>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap">
+            <div class="font-bold table-primary-text">${escapeHtml(serviceName)}</div>
+            <div class="text-[11px] mt-0.5" style="color:var(--text-dim);">${escapeHtml(serviceSub)}</div>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap">
+            <span class="table-badge-pill">${escapeHtml(sourcePageText)}</span>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap text-right space-x-1">
+            <button onclick="inspectItem('lead', ${l.id})" title="View Details" class="action-icon-btn">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
+            <button onclick="deleteLeadSoft(${l.id})" title="Move to Trash" class="action-icon-btn action-del-btn">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteLeadSoft(id) {
+      fetch('/api/leads?action=delete_lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pass: currentPass, id: id, permanent: false })
+      })
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        if (data && data.success) {
+          allLeads = allLeads.filter(l => String(l.id) !== String(id));
+          filterLeadsTable();
+          showToast('Lead moved to Trash Bin');
+        } else {
+          showToast(data.error || 'Failed to delete lead. Please try again.', 'error');
+        }
+      })
+      .catch(err => {
+        showToast('Failed to delete lead: ' + err.message, 'error');
+      });
+    }
+
+    // ── PHONE CLICKS DATA & RENDERING ────────────────────────────────────────
+    function loadPhoneClicks() {
+      if (!currentPass) return;
+      fetch('/api/leads?action=get_phone_clicks&pass=' + encodeURIComponent(currentPass))
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          if (data && data.success) {
+            checkFallbackStatus(data);
+            allPhoneClicks = data.clicks || [];
+            filterPhoneClicksTable();
+          } else {
+            showToast(data.error || 'Failed to load phone clicks.', 'error');
+          }
+        })
+        .catch(err => {
+          console.error('[Load Phone Clicks Error]', err);
+          showToast('Failed to load phone clicks: ' + err.message, 'error');
+        });
+    }
+
+    function filterPhoneClicksTable() {
+      const q = (document.getElementById('phoneClicksSearchInput')?.value || '').toLowerCase();
+      const timeFilter = document.getElementById('phoneClicksTimeSelect')?.value || 'all';
+
+      const now = new Date();
+      const todayStr = now.toISOString().substring(0, 10);
+
+      const filtered = allPhoneClicks.filter(c => {
+        if (timeFilter === 'today' && !(c.timestamp || '').startsWith(todayStr)) return false;
+        if (timeFilter === 'week') {
+          const d = new Date(c.timestamp);
+          if ((now - d) / (1000 * 60 * 60 * 24) > 7) return false;
+        }
+        if (timeFilter === 'month') {
+          const d = new Date(c.timestamp);
+          if ((now - d) / (1000 * 60 * 60 * 24) > 30) return false;
+        }
+
+        if (q) {
+          const match = 
+            (c.button && c.button.toLowerCase().includes(q)) ||
+            (c.dialed && c.dialed.toLowerCase().includes(q)) ||
+            (c.city && c.city.toLowerCase().includes(q)) ||
+            (c.region && c.region.toLowerCase().includes(q)) ||
+            (c.source_page && c.source_page.toLowerCase().includes(q)) ||
+            (c.ip && c.ip.toLowerCase().includes(q));
+          if (!match) return false;
+        }
+
+        return true;
+      });
+
+      renderPhoneClicksTable(filtered);
+    }
+
+    function renderPhoneClicksTable(clicks) {
+      const tbody = document.getElementById('phoneClicksTableBody');
+      const countEl = document.getElementById('phoneClicksCountText');
+      if (countEl) countEl.textContent = `Showing all ${clicks.length} clicks`;
+      if (!tbody) return;
+
+      tbody.innerHTML = '';
+      if (clicks.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-12 text-center font-medium" style="color:var(--text-dim);">No phone clicks recorded.</td></tr>';
+        return;
+      }
+
+      clicks.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.className = 'admin-table-row';
+
+        const dateStr = formatDateTime(c.timestamp);
+        const locationText = `${c.city || 'Houston'}, ${c.region || 'Texas'}, ${c.country || 'United States'}`;
+        const ipText = c.ip ? `(IP: ${c.ip})` : '';
+        const coordsText = (c.lat && c.lng) ? `${parseFloat(c.lat).toFixed(4)}, ${parseFloat(c.lng).toFixed(4)}` : '';
+
+        tr.innerHTML = `
+          <td class="py-4 px-6 whitespace-nowrap text-xs font-medium" style="color:var(--text-secondary);">${dateStr}</td>
+          <td class="py-4 px-6 whitespace-nowrap">
+            <div class="flex items-center gap-1.5 font-bold table-primary-text">
+              <svg class="w-3.5 h-3.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              ${escapeHtml(c.button || 'Call Now')}
+            </div>
+            <div class="text-[11px] mt-0.5" style="color:var(--text-dim);">Dialed: ${escapeHtml(c.dialed || '+1 409-316-9957')}</div>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap">
+            <div class="font-semibold" style="color:var(--text-secondary);">${escapeHtml(locationText)} <span style="color:var(--text-dim);">${escapeHtml(ipText)}</span></div>
+            ${coordsText ? `<div class="text-[11px] font-mono mt-0.5" style="color:var(--text-dim);">${coordsText}</div>` : ''}
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap">
+            <span class="table-badge-pill">${escapeHtml(c.source_page || 'Homepage')}</span>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap text-right space-x-1">
+            <button onclick="inspectItem('phone_click', '${c.id}')" title="View Details" class="action-icon-btn">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+            </button>
+            <button onclick="deletePhoneClickSoft('${c.id}')" title="Move to Trash" class="action-icon-btn action-del-btn">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deletePhoneClickSoft(id) {
+      fetch('/api/leads?action=delete_phone_click', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pass: currentPass, id: id, permanent: false })
+      })
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        if (data && data.success) {
+          allPhoneClicks = allPhoneClicks.filter(c => String(c.id) !== String(id));
+          filterPhoneClicksTable();
+          showToast('Phone click moved to Trash Bin');
+        } else {
+          showToast(data.error || 'Failed to delete phone click.', 'error');
+        }
+      })
+      .catch(err => {
+        showToast('Failed to delete phone click: ' + err.message, 'error');
+      });
+    }
+
+    // ── CONTRACTORS DATA & RENDERING (FIX 3) ─────────────────────────────────
+    function loadContractors() {
+      if (!currentPass) return;
+      fetch('/api/leads?action=get_all_contractors&pass=' + encodeURIComponent(currentPass))
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          if (data && data.contractors) {
+            checkFallbackStatus(data);
+            allContractors = data.contractors || [];
+            renderContractorsTable(allContractors);
+          } else {
+            showToast(data.error || 'Failed to load contractors directory.', 'error');
+          }
+        })
+        .catch(err => {
+          console.error('[Load Contractors Error]', err);
+          showToast('Failed to load contractors: ' + err.message, 'error');
+        });
+    }
+
+    function renderContractorsTable(contractors) {
+      const tbody = document.getElementById('contractorsTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (!contractors.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center font-medium" style="color:var(--text-dim);">No contractors found in directory.</td></tr>';
+        return;
+      }
+
+      contractors.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.className = 'admin-table-row';
+        tr.innerHTML = `
+          <td class="py-4 px-6 whitespace-nowrap">
+            <div class="font-bold table-primary-text">${escapeHtml(c.name || '')}</div>
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] mt-1 font-semibold" style="background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.3); color:#60A5FA;">${escapeHtml(c.badge || '✓ Verified Partner')}</span>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap">
+            <div class="font-semibold" style="color:var(--text-secondary);">${escapeHtml(c.city || '')}</div>
+            <div class="text-[11px] font-mono mt-0.5 truncate max-w-xs" style="color:var(--text-dim);" title="${escapeHtml(c.zip_codes || '')}">${escapeHtml(c.zip_codes || '')}</div>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap font-mono font-semibold" style="color:#F59E0B;">
+            ★ ${c.stars || 4.8} <span class="font-normal" style="color:var(--text-dim);">(${c.reviews || 0} reviews)</span>
+          </td>
+          <td class="py-4 px-6 max-w-sm" style="color:var(--text-muted);">
+            <p class="line-clamp-2 text-[11px]">${escapeHtml(c.desc || '')}</p>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap text-right space-x-1">
+            <!-- FIX 3: Edit Contractor Action Button -->
+            <button onclick="editContractorAdmin(${c.id})" title="Edit Contractor Details" class="action-icon-btn">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+            </button>
+            <button onclick="deleteContractorAdmin(${c.id})" title="Delete Contractor" class="action-icon-btn action-del-btn">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteContractorAdmin(id) {
+      if (!confirm('Delete this contractor partner? This cannot be undone.')) return;
+      fetch('/api/leads?action=delete_contractor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pass: currentPass, id: id })
+      })
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        if (data && data.success) {
+          loadContractors();
+          showToast('Contractor deleted');
+        } else {
+          showToast(data.error || 'Failed to delete contractor.', 'error');
+        }
+      })
+      .catch(err => {
+        showToast('Failed to delete contractor: ' + err.message, 'error');
+      });
+    }
+
+    // FIX 3: Contractor Modal Open / Pre-fill / Edit Functions
+    function openContractorModal() {
+      const titleEl = document.getElementById('contractorModalTitle');
+      if (titleEl) titleEl.textContent = 'Add New Contractor Partner';
+      document.getElementById('cId').value = '';
+      document.getElementById('cName').value = '';
+      document.getElementById('cCity').value = '';
+      document.getElementById('cBadge').value = '';
+      document.getElementById('cZips').value = '';
+      document.getElementById('cStars').value = '4.8';
+      document.getElementById('cReviews').value = '100';
+      document.getElementById('cPhone').value = '(409) 316-9957';
+      document.getElementById('cDesc').value = '';
+      document.getElementById('contractorModal').classList.remove('hidden');
+    }
+
+    function editContractorAdmin(id) {
+      const contractor = allContractors.find(c => String(c.id) === String(id));
+      if (!contractor) return;
+
+      const titleEl = document.getElementById('contractorModalTitle');
+      if (titleEl) titleEl.textContent = 'Edit Contractor Partner #' + id;
+
+      document.getElementById('cId').value = contractor.id;
+      document.getElementById('cName').value = contractor.name || '';
+      document.getElementById('cCity').value = contractor.city || '';
+      document.getElementById('cBadge').value = contractor.badge || '';
+      document.getElementById('cZips').value = contractor.zip_codes || '';
+      document.getElementById('cStars').value = contractor.stars || 4.8;
+      document.getElementById('cReviews').value = contractor.reviews || 100;
+      document.getElementById('cPhone').value = contractor.phone || '';
+      document.getElementById('cDesc').value = contractor.desc || '';
+      document.getElementById('contractorModal').classList.remove('hidden');
+    }
+
+    function closeContractorModal() { document.getElementById('contractorModal').classList.add('hidden'); }
+
+    function saveContractorForm(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('cId').value;
+      const payload = {
+        pass: currentPass,
+        id: existingId ? parseInt(existingId) : undefined,
+        name: document.getElementById('cName').value.trim(),
+        city: document.getElementById('cCity').value.trim(),
+        badge: document.getElementById('cBadge').value.trim() || '✓ Verified Partner',
+        zip_codes: document.getElementById('cZips').value.trim(),
+        stars: parseFloat(document.getElementById('cStars').value) || 4.8,
+        reviews: parseInt(document.getElementById('cReviews').value) || 100,
+        phone: document.getElementById('cPhone').value.trim() || '(409) 316-9957',
+        desc: document.getElementById('cDesc').value.trim()
+      };
+
+      fetch('/api/leads?action=save_contractor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        if (data && data.success) {
+          closeContractorModal();
+          loadContractors();
+          showToast(existingId ? 'Contractor details updated' : 'Contractor added successfully');
+        } else {
+          showToast(data.error || 'Failed to save contractor.', 'error');
+        }
+      })
+      .catch(err => {
+        showToast('Failed to save contractor: ' + err.message, 'error');
+      });
+    }
+
+    // ── DELETED ITEMS (TRASH BIN) DATA & RENDERING ───────────────────────────
+    function loadDeletedItems() {
+      if (!currentPass) return;
+      fetch('/api/leads?action=get_deleted&pass=' + encodeURIComponent(currentPass))
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          if (data && data.success) {
+            checkFallbackStatus(data);
+            allDeletedItems = data.deletedItems || [];
+            updateDeletedCounts();
+            renderDeletedTable();
+          } else {
+            showToast(data.error || 'Failed to load deleted items.', 'error');
+          }
+        })
+        .catch(err => {
+          console.error('[Load Deleted Error]', err);
+          showToast('Failed to load trash bin: ' + err.message, 'error');
+        });
+    }
+
+    function updateDeletedCounts() {
+      const all = allDeletedItems.length;
+      const leads = allDeletedItems.filter(i => i.item_type === 'lead').length;
+      const clicks = allDeletedItems.filter(i => i.item_type === 'phone_click').length;
+
+      document.getElementById('delCountAll').textContent = all;
+      document.getElementById('delCountLeads').textContent = leads;
+      document.getElementById('delCountClicks').textContent = clicks;
+    }
+
+    function setDeletedFilter(filter) {
+      deletedFilter = filter;
+      ['all', 'lead', 'phone_click'].forEach(f => {
+        const btn = document.getElementById('delTab-' + f);
+        if (btn) {
+          if (f === filter) {
+            btn.style.background = 'var(--surface-hover)';
+            btn.style.color = '#60A5FA';
+            btn.classList.add('font-bold');
+          } else {
+            btn.style.background = 'var(--surface)';
+            btn.style.color = 'var(--text-primary)';
+            btn.classList.remove('font-bold');
+          }
+        }
+      });
+      renderDeletedTable();
+    }
+
+    function renderDeletedTable() {
+      const tbody = document.getElementById('deletedTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const filtered = allDeletedItems.filter(item => {
+        if (deletedFilter !== 'all' && item.item_type !== deletedFilter) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-12 text-center font-medium" style="color:var(--text-dim);">Trash bin is empty. No deleted leads or clicks found.</td></tr>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.className = 'admin-table-row';
+
+        const isLead = item.item_type === 'lead';
+        const typeBadge = isLead 
+          ? `<span class="table-badge-pill" style="color:#818CF8; border-color:rgba(129,140,248,0.3);">📄 Form Lead</span>` 
+          : `<span class="table-badge-pill" style="color:#06B6D4; border-color:rgba(6,182,212,0.3);">📞 Phone Click</span>`;
+
+        const deletedTimeStr = formatDateTime(item.deleted_at || item.timestamp);
+        
+        let detailsHtml = '';
+        if (isLead) {
+          detailsHtml = `
+            <div class="font-bold table-primary-text text-sm">${escapeHtml(item.name || 'Anonymous')}</div>
+            <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">${escapeHtml(item.phone || '')} &middot; ${escapeHtml(item.service || '')}</div>
+          `;
+        } else {
+          detailsHtml = `
+            <div class="font-bold table-primary-text text-sm">${escapeHtml(item.button || 'Call Now')} (${escapeHtml(item.dialed || '+1 409-316-9957')})</div>
+            <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">${escapeHtml(item.city || 'Houston')}, ${escapeHtml(item.region || 'Texas')} (IP: ${escapeHtml(item.ip || '')})</div>
+          `;
+        }
+
+        const sourcePage = item.source_page || 'Homepage';
+
+        tr.innerHTML = `
+          <td class="py-4 px-6 whitespace-nowrap">${typeBadge}</td>
+          <td class="py-4 px-6 whitespace-nowrap text-xs font-medium" style="color:var(--text-secondary);">${deletedTimeStr}</td>
+          <td class="py-4 px-6 whitespace-nowrap">${detailsHtml}</td>
+          <td class="py-4 px-6 whitespace-nowrap">
+            <span class="table-badge-pill">${escapeHtml(sourcePage)}</span>
+          </td>
+          <td class="py-4 px-6 whitespace-nowrap text-right space-x-2">
+            <button onclick="restoreDeletedItem('${item.item_type}', '${item.id}')" class="action-restore-btn" title="Restore Lead">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2M3 10l6 6m-6-6l6-6"/>
+              </svg>
+              Restore
+            </button>
+            <button onclick="permanentlyDeleteItem('${item.item_type}', '${item.id}')" class="action-perm-delete-btn" title="Delete Permanently">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+              Delete Forever
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function restoreDeletedItem(type, id) {
+      const actionName = type === 'lead' ? 'restore_lead' : 'restore_phone_click';
+      fetch(`/api/leads?action=${actionName}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pass: currentPass, id: id })
+      })
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        if (data && data.success) {
+          allDeletedItems = allDeletedItems.filter(i => !(i.item_type === type && String(i.id) === String(id)));
+          updateDeletedCounts();
+          renderDeletedTable();
+          showToast(`Item restored back to active list`);
+        } else {
+          showToast(data.error || 'Failed to restore item.', 'error');
+        }
+      })
+      .catch(err => {
+        showToast('Failed to restore item: ' + err.message, 'error');
+      });
+    }
+
+    function permanentlyDeleteItem(type, id) {
+      if (!confirm('Permanently delete this record? This action CANNOT be undone.')) return;
+      const actionName = type === 'lead' ? 'delete_lead' : 'delete_phone_click';
+      fetch(`/api/leads?action=${actionName}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pass: currentPass, id: id, permanent: true })
+      })
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        if (data && data.success) {
+          allDeletedItems = allDeletedItems.filter(i => !(i.item_type === type && String(i.id) === String(id)));
+          updateDeletedCounts();
+          renderDeletedTable();
+          showToast(`Item permanently purged from database`);
+        } else {
+          showToast(data.error || 'Failed to purge item.', 'error');
+        }
+      })
+      .catch(err => {
+        showToast('Failed to purge item: ' + err.message, 'error');
+      });
+    }
+
+    // ── DETAILS INSPECT MODAL ────────────────────────────────────────────────
+    function inspectItem(type, id) {
+      let item = null;
+      if (type === 'lead') {
+        item = allLeads.find(l => String(l.id) === String(id));
+      } else {
+        item = allPhoneClicks.find(c => String(c.id) === String(id));
+      }
+
+      if (!item) return;
+
+      const badgeEl = document.getElementById('modalTypeBadge');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl  = document.getElementById('modalContentBody');
+      const ctrlEl  = document.getElementById('modalStatusControl');
+
+      if (type === 'lead') {
+        badgeEl.textContent = 'Form Lead';
+        badgeEl.style.color = '#818CF8';
+        titleEl.textContent = item.name || `Lead #${item.id}`;
+
+        const mapBtn = (item.lat && item.lng)
+          ? `<a href="https://maps.google.com/?q=${item.lat},${item.lng}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20 transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              View on Google Maps (${parseFloat(item.lat).toFixed(4)}, ${parseFloat(item.lng).toFixed(4)})
+             </a>`
+          : '<span class="text-gray-400">GPS Coordinates not available</span>';
+
+        bodyEl.innerHTML = `
+          <div class="grid grid-cols-2 gap-4 p-3 rounded-lg" style="background:var(--surface);">
+            <div>
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Phone Number</span>
+              <span class="text-sm font-bold table-primary-text font-mono-nums">${escapeHtml(item.phone || 'N/A')}</span>
+            </div>
+            <div>
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Email Address</span>
+              <span class="text-sm font-semibold table-primary-text">${escapeHtml(item.email || 'N/A')}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="p-3 rounded-lg" style="background:var(--surface);">
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Service Requested</span>
+              <span class="font-bold table-primary-text mt-0.5 block">${escapeHtml(item.service || 'Attic')}</span>
+            </div>
+            <div class="p-3 rounded-lg" style="background:var(--surface);">
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Attic Area</span>
+              <span class="font-bold table-primary-text mt-0.5 block">${item.sqft || 0} sq ft</span>
+            </div>
+            <div class="p-3 rounded-lg" style="background:var(--surface);">
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Est. Quote Range</span>
+              <span class="font-bold text-emerald-400 font-mono mt-0.5 block">${escapeHtml(item.est_range || '$0')}</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg space-y-2" style="background:var(--surface);">
+            <div>
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Addon Options</span>
+              <span class="table-primary-text">${escapeHtml(item.addons || 'None')}</span>
+            </div>
+            <div>
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Source Conversion Page</span>
+              <span class="font-mono text-[11px] text-blue-400">${escapeHtml(item.source_page || '/')}</span>
+            </div>
+            <div>
+              <span class="text-[11px] block font-bold mb-1" style="color:var(--text-muted);">Visitor Location &amp; IP</span>
+              <div>${escapeHtml(item.city || 'Houston')}, ${escapeHtml(item.region || 'TX')} ${escapeHtml(item.zip || '')} &bull; <span class="font-mono">${escapeHtml(item.ip || '')}</span></div>
+              <div class="mt-2">${mapBtn}</div>
+            </div>
+          </div>
+        `;
+
+        ctrlEl.innerHTML = `
+          <label class="text-xs font-bold" style="color:var(--text-muted);">Status:</label>
+          <select id="modalStatusSelect" onchange="updateLeadStatusModal(${item.id}, this.value)" class="filter-select-pill">
+            <option value="New" ${item.status === 'New' ? 'selected' : ''}>New</option>
+            <option value="Contacted" ${item.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+            <option value="Closed" ${item.status === 'Closed' ? 'selected' : ''}>Closed</option>
+          </select>
+        `;
+      } else {
+        badgeEl.textContent = 'Phone Click Telemetry';
+        badgeEl.style.color = '#06B6D4';
+        titleEl.textContent = item.button || 'Phone Click';
+
+        const mapBtn = (item.lat && item.lng)
+          ? `<a href="https://maps.google.com/?q=${item.lat},${item.lng}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20 transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              View Pin on Google Maps (${parseFloat(item.lat).toFixed(4)}, ${parseFloat(item.lng).toFixed(4)})
+             </a>`
+          : '<span class="text-gray-400">GPS Coordinates not available</span>';
+
+        bodyEl.innerHTML = `
+          <div class="p-3 rounded-lg space-y-2" style="background:var(--surface);">
+            <div>
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Button Clicked</span>
+              <span class="text-sm font-bold table-primary-text">${escapeHtml(item.button || 'Call Now')}</span>
+            </div>
+            <div>
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Dialed Number Target</span>
+              <span class="text-sm font-bold text-blue-400 font-mono-nums">${escapeHtml(item.dialed || '+1 409-316-9957')}</span>
+            </div>
+            <div>
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Timestamp</span>
+              <span class="table-primary-text">${formatDateTime(item.timestamp)}</span>
+            </div>
+            <div>
+              <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Page Source</span>
+              <span class="font-mono text-[11px] text-blue-400">${escapeHtml(item.source_page || 'Homepage')}</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg space-y-2" style="background:var(--surface);">
+            <div>
+              <span class="text-[11px] block font-bold mb-1" style="color:var(--text-muted);">Visitor Geolocation &amp; IP</span>
+              <div>${escapeHtml(item.city || 'Houston')}, ${escapeHtml(item.region || 'Texas')}, ${escapeHtml(item.country || 'United States')} &bull; <span class="font-mono">IP: ${escapeHtml(item.ip || '')}</span></div>
+              <div class="mt-2">${mapBtn}</div>
+            </div>
+          </div>
+        `;
+        ctrlEl.innerHTML = '';
+      }
+
+      document.getElementById('detailsModal').classList.remove('hidden');
+    }
+
+    function updateLeadStatusModal(id, newStatus) {
+      const lead = allLeads.find(l => String(l.id) === String(id));
+      const previousStatus = lead ? lead.status : 'New';
+
+      fetch('/api/leads?action=update_status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pass: currentPass, id: id, status: newStatus })
+      })
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        if (data && data.success) {
+          if (lead) lead.status = newStatus;
+          filterLeadsTable();
+          showToast('Lead status updated to ' + newStatus);
+        } else {
+          // Revert dropdown on failure
+          const sel = document.getElementById('modalStatusSelect');
+          if (sel) sel.value = previousStatus;
+          showToast(data.error || 'Failed to update lead status. Reverted.', 'error');
+        }
+      })
+      .catch(err => {
+        const sel = document.getElementById('modalStatusSelect');
+        if (sel) sel.value = previousStatus;
+        showToast('Failed to update status: ' + err.message, 'error');
+      });
+    }
+
+    function closeDetailsModal() {
+      document.getElementById('detailsModal').classList.add('hidden');
+    }
+
+    // ── CSV Export ───────────────────────────────────────────────────────────
+    function exportCSV() {
+      window.location.href = '/api/leads?action=export_csv&pass=' + encodeURIComponent(currentPass);
+    }
+
+    // ── Global Search ────────────────────────────────────────────────────────
+    function handleGlobalSearch(query) {
+      if (!query) return;
+      if (currentView !== 'leads') {
+        navigateTo('leads');
+      }
+      const leadsSearch = document.getElementById('leadsSearchInput');
+      if (leadsSearch) {
+        leadsSearch.value = query;
+        filterLeadsTable();
+      }
+    }
+
+    // ── Sidebar & Profile Dropdown UI (FIX 6) ────────────────────────────────
+    function toggleSidebar() {
+      const s = document.getElementById('adminSidebar');
+      if (!s) return;
+      const isExp = s.classList.toggle('expanded');
+      try {
+        localStorage.setItem('admin_sidebar_expanded', isExp ? 'true' : 'false');
+      } catch(e) {}
+    }
+
+    function toggleProfileDropdown(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('profileDropdownMenu');
+      const chev = document.getElementById('profileChevron');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        if (chev) chev.style.transform = 'rotate(180deg)';
+      } else {
+        menu.classList.add('hidden');
+        if (chev) chev.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('profileDropdownMenu');
+      const btn = document.getElementById('profileDropdownBtn');
+      if (menu && !menu.classList.contains('hidden')) {
+        if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          menu.classList.add('hidden');
+          const chev = document.getElementById('profileChevron');
+          if (chev) chev.style.transform = 'rotate(0deg)';
+        }
+      }
+    });
+
+    // ── Toast Notification Shared Helper (FIX 2) ──────────────────────────────
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toastNotification');
+      const icon = document.getElementById('toastIcon');
+      const msgEl = document.getElementById('toastMsg');
+      if (!el || !msgEl) return;
+
+      msgEl.textContent = msg;
+
+      if (type === 'error') {
+        el.style.background = '#991B1B';
+        el.style.borderColor = '#DC2626';
+        el.style.color = '#FEE2E2';
+        if (icon) {
+          icon.textContent = '⚠';
+          icon.style.color = '#FCA5A5';
+        }
+      } else if (type === 'success') {
+        el.style.background = '#065F46';
+        el.style.borderColor = '#059669';
+        el.style.color = '#D1FAE5';
+        if (icon) {
+          icon.textContent = '✓';
+          icon.style.color = '#34D399';
+        }
+      } else {
+        el.style.background = 'var(--card-bg)';
+        el.style.borderColor = 'var(--border)';
+        el.style.color = 'var(--text-primary)';
+        if (icon) {
+          icon.textContent = '✓';
+          icon.style.color = '#10B981';
+        }
+      }
+
+      el.classList.add('show');
+      if (window._toastTimer) clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 4000);
+    }
+
+    // ── Formatters & Utility ─────────────────────────────────────────────────
+    function formatDateTime(isoStr) {
+      if (!isoStr) return 'N/A';
+      try {
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        });
+      } catch(e) {
+        return isoStr;
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+
+</body>
+</html>

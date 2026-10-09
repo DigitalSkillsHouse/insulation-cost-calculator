@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/insulation-houston-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/attic-insulation-calculator",
+      "destination": "/attic-insulation-calculator/index.html"
+    },
+    {
+      "source": "/attic-insulation-calculator/",
+      "destination": "/attic-insulation-calculator/index.html"
+    },
+    {
+      "source": "/spray-foam-insulation-calculator",
+      "destination": "/spray-foam-insulation-calculator/index.html"
+    },
+    {
+      "source": "/spray-foam-insulation-calculator/",
+      "destination": "/spray-foam-insulation-calculator/index.html"
+    },
+    {
+      "source": "/insulation-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blown-in-insulation-calculator",
+      "destination": "/blown-in-insulation-calculator/index.html"
+    },
+    {
+      "source": "/blown-in-insulation-calculator/",
+      "destination": "/blown-in-insulation-calculator/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/blog/attic-insulation-cost",
+      "destination": "/blog/attic-insulation-cost/index.html"
+    },
+    {
+      "source": "/blog/attic-insulation-cost/",
+      "destination": "/blog/attic-insulation-cost/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/heartbeat",
+      "schedule": "0 6 * * *"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+.vercel
+
+# Local Netlify folder
+.netlify
+node_modules
+.env
+.env.local
+
+.vercel
+.env*
+
+# Browser temp files
+.chrome_temp/
+
+# Claude Code internal
+.claude/
+
+# Audit output (not part of the site)
+audit-output/
+
+# Local data stores (contains user data)
+data/leads_store.json
+data/contractors_store.json
+data/phone_clicks_store.json
+
+# Keyword research files
+*.xlsx
