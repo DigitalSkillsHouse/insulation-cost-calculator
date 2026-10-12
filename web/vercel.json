@@ -89,6 +89,14 @@
     {
       "source": "/blog/",
       "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/spray-foam-insulation-cost",
+      "destination": "/blog/spray-foam-insulation-cost/index.html"
+    },
+    {
+      "source": "/blog/spray-foam-insulation-cost/",
+      "destination": "/blog/spray-foam-insulation-cost/index.html"
     }
   ],
   "crons": [

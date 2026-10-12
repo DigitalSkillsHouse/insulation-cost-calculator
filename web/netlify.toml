@@ -117,3 +117,15 @@
   to = "/wall-insulation-calculator/index.html"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/blog/spray-foam-insulation-cost"
+  to = "/blog/spray-foam-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/spray-foam-insulation-cost/"
+  to = "/blog/spray-foam-insulation-cost/index.html"
+  status = 200
+  force = true
