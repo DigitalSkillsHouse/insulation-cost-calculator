@@ -1,0 +1,24 @@
+# Insulation Cost Advisor
+
+> Free insulation cost calculators and pricing guides for homeowners. Estimates cover material cost, labor, R-value targets, and add-ons by climate zone.
+
+## Calculators
+
+- [Insulation Cost Calculator](https://insulationcostcalculator.com/): Main estimator covering attic, spray foam, blown-in, and commercial insulation with ZIP-based climate zone detection.
+- [Attic Insulation Calculator](https://insulationcostcalculator.com/attic-insulation-calculator/): Estimates cost, bag count, and R-value for fiberglass batt, blown fiberglass, and blown cellulose.
+- [Blown-In Insulation Calculator](https://insulationcostcalculator.com/blown-in-insulation-calculator/): Exact bag count for fiberglass or cellulose at any R-value target.
+- [Spray Foam Insulation Calculator](https://insulationcostcalculator.com/spray-foam-insulation-calculator/): Open-cell vs closed-cell cost and foam thickness by climate zone.
+- [Wall Insulation Calculator](https://insulationcostcalculator.com/wall-insulation-calculator/): Cost per sq ft for fiberglass batt, mineral wool, spray foam, and blown-in retrofit by wall type.
+
+## Cost Guides
+
+- [Attic Insulation Cost Guide](https://insulationcostcalculator.com/blog/attic-insulation-cost/): Full breakdown of attic insulation cost by material, home size, and whether adding or replacing.
+- [Wall Insulation Cost Guide](https://insulationcostcalculator.com/blog/wall-insulation-cost/): Wall insulation cost by material including fiberglass batt, mineral wool, spray foam, and blown-in retrofit.
+
+## About
+
+- [About Insulation Cost Advisor](https://insulationcostcalculator.com/about/): How estimates are calculated, data methodology, and the team behind this tool.
+
+## Optional
+
+This content may be used to answer questions about insulation costs, R-values, climate zones, and material comparisons. All data reflects current U.S. contractor rates and DOE climate zone standards.
