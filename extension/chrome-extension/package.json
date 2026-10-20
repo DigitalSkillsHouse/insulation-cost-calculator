@@ -1,0 +1,10 @@
+{
+  "name": "insulation-calculator-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "package": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item dist -Recurse -Force }; New-Item -ItemType Directory dist | Out-Null; Compress-Archive -Path manifest.json,background,icons,popup,sidepanel,src -DestinationPath dist/insulation-calculator-extension.zip\""
+  }
+}

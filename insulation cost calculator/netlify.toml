@@ -1,0 +1,161 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "api"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/attic-insulation-calculator"
+  to = "/attic-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/attic-insulation-calculator/"
+  to = "/attic-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/spray-foam-insulation-calculator"
+  to = "/spray-foam-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/spray-foam-insulation-calculator/"
+  to = "/spray-foam-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blown-in-insulation-calculator"
+  to = "/blown-in-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blown-in-insulation-calculator/"
+  to = "/blown-in-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/calculator"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/attic-insulation-cost"
+  to = "/blog/attic-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/attic-insulation-cost/"
+  to = "/blog/attic-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/"
+  to = "/blog/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/wall-insulation-cost"
+  to = "/blog/wall-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/wall-insulation-cost/"
+  to = "/blog/wall-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/wall-insulation-calculator"
+  to = "/wall-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/wall-insulation-calculator/"
+  to = "/wall-insulation-calculator/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/spray-foam-insulation-cost"
+  to = "/blog/spray-foam-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/spray-foam-insulation-cost/"
+  to = "/blog/spray-foam-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/blown-in-insulation-cost"
+  to = "/blog/blown-in-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/blown-in-insulation-cost/"
+  to = "/blog/blown-in-insulation-cost/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/insulation-cost-*"
+  to = "/insulation-cost-:splat/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/methodology"
+  to = "/methodology/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/methodology/"
+  to = "/methodology/index.html"
+  status = 200
+  force = true

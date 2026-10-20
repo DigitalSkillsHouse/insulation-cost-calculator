@@ -25,3 +25,6 @@ data/phone_clicks_store.json
 
 # Keyword research files
 *.xlsx
+
+.vercel
+.env*

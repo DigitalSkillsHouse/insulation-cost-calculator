@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Insulation Cost Calculator",
+  "short_name": "Insulation Calc",
+  "version": "1.0.0",
+  "description": "Instant insulation cost estimates by area, material, climate zone & R-value. Works offline for attic, spray foam, and blown-in.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Insulation Cost Calculator",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "contextMenus", "sidePanel", "alarms"],
+  "host_permissions": ["https://insulationcostcalculator.com/*"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+I",
+        "mac": "Alt+Shift+I"
+      },
+      "description": "Open the insulation calculator popup"
+    },
+    "open-side-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Open the calculator in the side panel"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

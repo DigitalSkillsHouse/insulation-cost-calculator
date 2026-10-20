@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Dev harness: renders the popup UI in a normal tab with a mocked chrome.* API.
+     Run:  npx -y http-server . -p 8099   then open http://localhost:8099/tests/preview.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Extension preview (mock chrome API)</title>
+  <link rel="stylesheet" href="../src/ui/styles.css">
+  <style>body { margin: 24px; background: #dfe3e6; } .frame { width: 400px; height: 600px; box-shadow: 0 8px 30px #0004; } </style>
+</head>
+<body class="popup" style="width:auto;height:auto">
+  <div class="frame" id="frame"><div id="app" style="height:580px"></div></div>
+  <script>
+    const mem = {}, sess = {};
+    const area = store => ({
+      get: async k => { const o = {}; [].concat(k).forEach(x => { if (x in store) o[x] = store[x]; }); return o; },
+      set: async o => Object.assign(store, o),
+      remove: async k => { [].concat(k).forEach(x => delete store[x]); }
+    });
+    window.chrome = {
+      runtime: { id: 'preview-id' },
+      storage: { local: area(mem), session: area(sess), onChanged: { addListener() {} } },
+      windows: { getCurrent: async () => ({ id: 1 }) },
+      sidePanel: { open: async () => {} }
+    };
+    // Mock the backend so the preview works without hitting production.
+    window.fetch = async (url, opts) => {
+      console.log('[mock fetch]', url, opts && opts.body);
+      return new Response(JSON.stringify({ success: true }), { status: 200 });
+    };
+  </script>
+  <script type="module">
+    import { mountWizard } from '../src/ui/wizard.js';
+    mountWizard(document.getElementById('app'), { mode: 'popup' });
+  </script>
+</body>
+</html>
+

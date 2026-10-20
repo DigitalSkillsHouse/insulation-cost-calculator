@@ -1,0 +1,249 @@
+[[redirects]]
+  from = "/insulation-cost-alabama"
+  to = "/insulation-cost-alabama/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-alaska"
+  to = "/insulation-cost-alaska/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-arizona"
+  to = "/insulation-cost-arizona/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-arkansas"
+  to = "/insulation-cost-arkansas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-california"
+  to = "/insulation-cost-california/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-colorado"
+  to = "/insulation-cost-colorado/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-connecticut"
+  to = "/insulation-cost-connecticut/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-delaware"
+  to = "/insulation-cost-delaware/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-florida"
+  to = "/insulation-cost-florida/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-georgia"
+  to = "/insulation-cost-georgia/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-hawaii"
+  to = "/insulation-cost-hawaii/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-idaho"
+  to = "/insulation-cost-idaho/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-illinois"
+  to = "/insulation-cost-illinois/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-indiana"
+  to = "/insulation-cost-indiana/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-iowa"
+  to = "/insulation-cost-iowa/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-kansas"
+  to = "/insulation-cost-kansas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-kentucky"
+  to = "/insulation-cost-kentucky/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-louisiana"
+  to = "/insulation-cost-louisiana/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-maine"
+  to = "/insulation-cost-maine/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-maryland"
+  to = "/insulation-cost-maryland/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-massachusetts"
+  to = "/insulation-cost-massachusetts/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-michigan"
+  to = "/insulation-cost-michigan/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-minnesota"
+  to = "/insulation-cost-minnesota/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-mississippi"
+  to = "/insulation-cost-mississippi/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-missouri"
+  to = "/insulation-cost-missouri/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-montana"
+  to = "/insulation-cost-montana/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-nebraska"
+  to = "/insulation-cost-nebraska/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-nevada"
+  to = "/insulation-cost-nevada/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-new-hampshire"
+  to = "/insulation-cost-new-hampshire/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-new-jersey"
+  to = "/insulation-cost-new-jersey/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-new-mexico"
+  to = "/insulation-cost-new-mexico/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-new-york"
+  to = "/insulation-cost-new-york/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-north-carolina"
+  to = "/insulation-cost-north-carolina/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-north-dakota"
+  to = "/insulation-cost-north-dakota/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-ohio"
+  to = "/insulation-cost-ohio/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-oklahoma"
+  to = "/insulation-cost-oklahoma/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-oregon"
+  to = "/insulation-cost-oregon/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-pennsylvania"
+  to = "/insulation-cost-pennsylvania/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-rhode-island"
+  to = "/insulation-cost-rhode-island/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-south-carolina"
+  to = "/insulation-cost-south-carolina/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-south-dakota"
+  to = "/insulation-cost-south-dakota/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-tennessee"
+  to = "/insulation-cost-tennessee/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-texas"
+  to = "/insulation-cost-texas/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-utah"
+  to = "/insulation-cost-utah/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-vermont"
+  to = "/insulation-cost-vermont/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-virginia"
+  to = "/insulation-cost-virginia/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-washington"
+  to = "/insulation-cost-washington/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-west-virginia"
+  to = "/insulation-cost-west-virginia/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-wisconsin"
+  to = "/insulation-cost-wisconsin/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/insulation-cost-wyoming"
+  to = "/insulation-cost-wyoming/index.html"
+  status = 200
