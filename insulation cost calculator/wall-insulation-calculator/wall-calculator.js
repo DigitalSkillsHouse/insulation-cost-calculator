@@ -1,8 +1,5 @@
 // Wall Insulation Cost Estimator Logic
 
-const SUPABASE_URL = 'https://lvrtjmabwgjaqbgddtay.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx2cnRqbWFid2dqYXFiZ2RkdGF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0OTc4MTYsImV4cCI6MjEwNDA3MzgxNn0.jXjF-ue_aJzsFgBvNnzXb4fd7rLTvgPekzojnKbLS60';
-
 (function () {
   const state = {
     step: 0,
@@ -358,29 +355,35 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
       const mat   = MATERIALS[state.material] || {};
       const framing = state.framing === 'retrofit' ? '2x4' : state.framing;
+      const payload = {
+        name, phone, email,
+        service: 'Wall Insulation',
+        material: mat.label || state.material,
+        sqft: state.sqft,
+        rval: mat.rval ? mat.rval[framing] : '',
+        est_range: '$' + Math.round(state.baseLow) + ' – $' + Math.round(state.baseHigh),
+        zip: state.zip,
+        source_page: window.location.pathname || 'wall-insulation-calculator',
+        source_url: window.location.href
+      };
 
       try {
-        await fetch(SUPABASE_URL + '/rest/v1/leads', {
+        const res = await fetch('/api/leads?action=save_lead', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-            'Prefer': 'return=minimal'
-          },
-          body: JSON.stringify({
-            name, phone, email,
-            service: 'Wall Insulation',
-            material: mat.label || state.material,
-            sqft: state.sqft,
-            rval: mat.rval ? mat.rval[framing] : '',
-            est_range: '$' + Math.round(state.baseLow) + ' – $' + Math.round(state.baseHigh),
-            zip: state.zip,
-            source_page: 'wall-insulation-calculator',
-            source_url: window.location.href
-          })
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-      } catch (_) {}
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          showErr('leadErr', (data && data.error) || 'Submission failed. Please try again.');
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Connect Me with Local Contractors →'; }
+          return;
+        }
+      } catch (_) {
+        showErr('leadErr', 'Network error. Please try again.');
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Connect Me with Local Contractors →'; }
+        return;
+      }
 
       hide('leadForm');
       show('leadSuccess');
@@ -390,21 +393,16 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   // ── Phone click tracking ───────────────────────────────────────────────────
   function trackPhoneClick(btn) {
     try {
-      fetch(SUPABASE_URL + '/rest/v1/phone_clicks', {
+      fetch('/api/leads?action=save_phone_click', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-          'Prefer': 'return=minimal'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           button: btn || 'Call Now',
-          dialed: '+1 409-316-9957',
-          source_page: 'wall-insulation-calculator',
+          dialed: '+18777209104',
+          source_page: window.location.pathname || 'wall-insulation-calculator',
           source_url: window.location.href
         })
-      });
+      }).catch(() => {});
     } catch (_) {}
   }
 

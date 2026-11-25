@@ -903,6 +903,93 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   // ---------- Contractor Finder ----------
   window.goToStep = goToStep;
 
+  function toTelHref(phone) {
+    const raw = String(phone || '').trim();
+    if (!raw) return 'tel:+18777209104';
+    if (raw.startsWith('+')) {
+      const cleaned = raw.replace(/[^\d+]/g, '');
+      return cleaned.length >= 8 ? 'tel:' + cleaned : 'tel:+18777209104';
+    }
+    const digits = raw.replace(/\D/g, '');
+    return digits.length >= 7 ? 'tel:+1' + digits : 'tel:+18777209104';
+  }
+
+  function renderContractorCards(container, contractors) {
+    if (!container) return;
+    container.textContent = '';
+    const frag = document.createDocumentFragment();
+    (contractors || []).forEach((c) => {
+      const name = String(c.name || 'Local Contractor');
+      const badge = String(c.badge || '✓ Verified Partner');
+      const desc = String(c.desc || '');
+      const stars = Number(c.stars) || 4.8;
+      const reviews = parseInt(c.reviews, 10) || 80;
+      const tel = toTelHref(c.phone);
+
+      const card = document.createElement('div');
+      card.className = 'business-card';
+
+      const header = document.createElement('div');
+      header.className = 'business-header';
+      const nameEl = document.createElement('div');
+      nameEl.className = 'business-name';
+      nameEl.textContent = name;
+      const badgeEl = document.createElement('span');
+      badgeEl.className = 'verified-badge';
+      badgeEl.textContent = badge;
+      header.appendChild(nameEl);
+      header.appendChild(badgeEl);
+
+      const rating = document.createElement('div');
+      rating.className = 'business-rating';
+      const starEl = document.createElement('span');
+      starEl.className = 'business-stars';
+      starEl.textContent = '★★★★★';
+      const meta = document.createElement('span');
+      meta.textContent = stars + ' (' + reviews + ' reviews)';
+      rating.appendChild(starEl);
+      rating.appendChild(meta);
+
+      const descEl = document.createElement('p');
+      descEl.className = 'business-desc';
+      descEl.textContent = desc;
+
+      const cta = document.createElement('div');
+      cta.className = 'business-cta-row';
+
+      const callLink = document.createElement('a');
+      callLink.href = tel;
+      callLink.className = 'btn btn-ghost';
+      callLink.style.border = '1px solid var(--border)';
+      callLink.textContent = 'Call Contractor';
+      callLink.addEventListener('click', () => {
+        if (typeof trackPhoneClick === 'function') {
+          trackPhoneClick(tel.replace(/^tel:/, ''), window.location.pathname, 'Call Contractor (' + name + ')');
+        }
+      });
+
+      const bidBtn = document.createElement('button');
+      bidBtn.type = 'button';
+      bidBtn.className = 'btn btn-primary';
+      bidBtn.style.textAlign = 'center';
+      bidBtn.textContent = 'Request Free Bid';
+      bidBtn.addEventListener('click', () => {
+        if (typeof window.openContractorSite === 'function') {
+          window.openContractorSite(bidBtn, name);
+        }
+      });
+
+      cta.appendChild(callLink);
+      cta.appendChild(bidBtn);
+      card.appendChild(header);
+      card.appendChild(rating);
+      card.appendChild(descEl);
+      card.appendChild(cta);
+      frag.appendChild(card);
+    });
+    container.appendChild(frag);
+  }
+
   function showContractorsByZip(zip) {
     const servedView = document.getElementById('contractorServedView');
     const unservedView = document.getElementById('unservedZipLeadCard');
@@ -945,12 +1032,17 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     if (cfCityEl) cfCityEl.textContent = cityName;
     if (cfZipEl) cfZipEl.textContent = zip;
 
-    bizGrid.innerHTML = `
-      <div style="grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted);">
-        <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 12px;"></div>
-        <p style="margin: 0; font-weight: 500;">Searching verified attic insulation pros in ${cityName} (${zip})...</p>
-      </div>
-    `;
+    bizGrid.textContent = '';
+    const loadingWrap = document.createElement('div');
+    loadingWrap.style.cssText = 'grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted);';
+    const spinner = document.createElement('div');
+    spinner.style.cssText = 'display: inline-block; width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 12px;';
+    const loadingText = document.createElement('p');
+    loadingText.style.cssText = 'margin: 0; font-weight: 500;';
+    loadingText.textContent = 'Searching verified attic insulation pros in ' + cityName + ' (' + zip + ')...';
+    loadingWrap.appendChild(spinner);
+    loadingWrap.appendChild(loadingText);
+    bizGrid.appendChild(loadingWrap);
 
     goToStep(6);
 
@@ -966,43 +1058,26 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
               badge: '✓ Top Rated 2026',
               stars: 4.9, reviews: 142,
               desc: `Specializing in blown-in fiberglass, cellulose top-ups, and thorough attic air sealing for ${cityName} homeowners. Active in ZIP ${zip}.`,
-              phone: '(409) 316-9957'
+              phone: '(877) 720-9104'
             },
             {
               name: `USA Attic Insulation ${cityName}`,
               badge: '✓ Verified Partner',
               stars: 4.8, reviews: 118,
               desc: `Certified attic insulation specialists. Sealing air leaks and adding high R-value protection to cut AC costs. Serving ZIP ${zip}.`,
-              phone: '(409) 316-9957'
+              phone: '(877) 720-9104'
             },
             {
               name: `Lone Star Thermal - ${cityName}`,
               badge: '✓ Rebate Specialist',
               stars: 4.9, reviews: 96,
               desc: `CenterPoint & local utility energy efficiency rebate partner. Installing radiant barrier shielding across ${cityName}.`,
-              phone: '(409) 316-9957'
+              phone: '(877) 720-9104'
             }
           ];
         }
 
-        const starStr = '★★★★★';
-        bizGrid.innerHTML = contractors.map(c => `
-          <div class="business-card">
-            <div class="business-header">
-              <div class="business-name">${c.name}</div>
-              <span class="verified-badge">${c.badge || '✓ Verified Partner'}</span>
-            </div>
-            <div class="business-rating">
-              <span class="business-stars">${starStr}</span>
-              <span>${c.stars || 4.8} (${c.reviews || 80} reviews)</span>
-            </div>
-            <p class="business-desc">${c.desc || ''}</p>
-            <div class="business-cta-row">
-              <a href="tel:${(c.phone || '(409) 316-9957').replace(/[^\d+]/g, '')}" onclick="trackPhoneClick('${(c.phone || '(409) 316-9957').replace(/[^\d+]/g, '')}', window.location.pathname, 'Call Contractor (${(c.name || '').replace(/'/g, "\\'")})')" class="btn btn-ghost" style="border: 1px solid var(--border);">Call Contractor</a>
-              <button onclick="openContractorSite(this, '${c.name.replace(/'/g, "\\'")}')" class="btn btn-primary" style="text-align:center;">Request Free Bid</button>
-            </div>
-          </div>
-        `).join('');
+        renderContractorCards(bizGrid, contractors);
       })
       .catch(err => {
         console.warn('[Contractors Fetch Error]', err);
@@ -1011,24 +1086,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
           { name: `USA Attic Insulation ${cityName}`, badge: '✓ Verified Partner', stars: 4.8, reviews: 118, desc: `Certified attic insulation experts serving ${cityName}.` },
           { name: `Lone Star Thermal - ${cityName}`, badge: '✓ Rebate Specialist', stars: 4.9, reviews: 96, desc: `CenterPoint utility rebate partner in ${cityName}.` }
         ];
-        const starStr = '★★★★★';
-        bizGrid.innerHTML = contractors.map(c => `
-          <div class="business-card">
-            <div class="business-header">
-              <div class="business-name">${c.name}</div>
-              <span class="verified-badge">${c.badge}</span>
-            </div>
-            <div class="business-rating">
-              <span class="business-stars">${starStr}</span>
-              <span>${c.stars} (${c.reviews} reviews)</span>
-            </div>
-            <p class="business-desc">${c.desc}</p>
-            <div class="business-cta-row">
-              <a href="tel:4093169957" onclick="trackPhoneClick('4093169957', window.location.pathname, 'Call Contractor (${c.name.replace(/'/g, "\\'")})')" class="btn btn-ghost" style="border: 1px solid var(--border);">Call Contractor</a>
-              <button onclick="openContractorSite(this, '${c.name.replace(/'/g, "\\'")}')" class="btn btn-primary" style="text-align:center;">Request Free Bid</button>
-            </div>
-          </div>
-        `).join('');
+        renderContractorCards(bizGrid, contractors);
       });
   }
 
@@ -1153,22 +1211,22 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
   window.openContractorSite = function(btn, contractorName) {
     if (btn) {
-      btn.innerText = '✓ Bid Requested';
+      btn.textContent = '✓ Bid Requested';
       btn.disabled = true;
       btn.style.background = '#166534';
       btn.style.borderColor = '#166534';
     }
-    const name = contractorName || 'the contractor';
+    const name = String(contractorName || 'the contractor');
     if (typeof showToast === 'function') {
-      showToast(`Estimate request sent to ${name}. A representative will contact you shortly.`, 'success');
+      showToast('Estimate request sent to ' + name + '. A representative will contact you shortly.', 'success');
     }
     // Record bid request telemetry
     fetch('/api/leads?action=save_phone_click', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        phone: '+1 409-316-9957',
-        dialed: '+1 409-316-9957',
+        phone: '+18777209104',
+        dialed: '+18777209104',
         button: 'Request Free Bid: ' + name,
         source_page: window.location.pathname,
         source_url: window.location.href,

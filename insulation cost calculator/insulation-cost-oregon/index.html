@@ -344,6 +344,148 @@
       .cta-block { padding: 24px 18px; }
       .cta-buttons { flex-direction: column; }
     }
+
+    /* ── State Calculator: High-Visibility & Wide Layout ── */
+    .state-calc-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #estimator.hero-section {
+      padding: 8px 0 32px;
+      width: 100%;
+      background: transparent;
+    }
+    #estimator .hero-compact {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 24px;
+    }
+    #estimator .hero-compact-title {
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px;
+      padding-top: 0;
+      border-top: none;
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.25;
+    }
+    #estimator .hero-compact-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+    #estimator .calculator-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      max-width: 1040px;
+      margin: 0 auto;
+      align-items: flex-start;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #estimator .calculator-col {
+      min-width: 0;
+      width: 100%;
+    }
+    #estimator .card {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    /* Step 0 Service Options: 2x2 grid on desktop, 1 col on mobile */
+    #estimator #serviceOptions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    #estimator #serviceOptions .opt {
+      padding: 16px;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      text-align: left;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #estimator #serviceOptions .opt-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+    #estimator #serviceOptions .opt-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+    /* Step 0 Sub-options: 2 columns on desktop, 1 col on mobile */
+    #estimator #subOptionsWrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    #estimator #subOptionsWrap .opt {
+      padding: 14px 16px;
+      box-sizing: border-box;
+    }
+    /* Step 1 Current condition: 3 columns on desktop, 1 col on mobile */
+    #estimator #currentOptions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    /* Step 1 Access: 2 columns on desktop, 1 col on mobile */
+    #estimator #accessOptions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    /* Form controls: expand comfortably without overflowing */
+    #estimator .num-input input,
+    #estimator .sub-calc-inputs input,
+    #estimator .zip-input-row input,
+    #estimator .contact-field input {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    /* Tablet & Mobile Responsiveness */
+    @media (max-width: 820px) {
+      #estimator .calculator-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      #estimator .calc-sidebar {
+        display: none !important;
+      }
+      .state-calc-container {
+        padding: 0 16px;
+      }
+    }
+    @media (max-width: 640px) {
+      #estimator #currentOptions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      #estimator #serviceOptions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      #estimator #accessOptions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      #estimator .card {
+        padding: 20px 16px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -373,6 +515,10 @@
       <a href="/privacy">Privacy Policy</a>
     </nav>
     <div class="header-cta" style="margin-left: 12px;">
+      <a href="tel:+18777209104" class="header-phone" aria-label="Call (877) 720-9104">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>(877) 720-9104</span>
+      </a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
@@ -405,7 +551,460 @@
       <strong>Quick Answer</strong>
       <p>Insulation in Oregon costs <strong>$0.57–$5.18 per square foot installed</strong>, depending on material. Blown fiberglass runs $1.15–$2.18/sq ft; closed-cell spray foam reaches $3.22–$5.18/sq ft. Labor rates in Oregon are moderately above the national average.</p>
     </div>
+  </div><!-- .blog-wrap (intro) -->
 
+  <!-- Interactive Oregon Insulation Estimator (High Visibility, Wide Layout) -->
+  <section class="hero-section" id="estimator" data-calculator-mode="general">
+  <div class="state-calc-container">
+    <div class="hero-compact">
+        <h2 class="hero-compact-title">Oregon Insulation Cost Calculator</h2>
+        <p class="hero-compact-sub">Get an instant Oregon insulation estimate — cost range, material quantity, and recommended R-value by climate zone — based on your square footage and project specs. Covers attic, spray foam, blown-in, and commercial insulation.</p>
+      </div>
+
+    <div class="calculator-grid">
+      <!-- Left Sidebar -->
+      <div class="calc-sidebar">
+        <div class="sidebar-step active" id="lbl0">
+          <div class="side-circ">1</div>
+          <div class="side-text">
+            <div class="side-title">Type</div>
+            <div class="side-sub">Material choice</div>
+          </div>
+          <div class="side-pointer"></div>
+        </div>
+        <div class="sidebar-step" id="lbl1">
+          <div class="side-circ">2</div>
+          <div class="side-text">
+            <div class="side-title">Attic Size</div>
+            <div class="side-sub">Square footage</div>
+          </div>
+          <div class="side-pointer"></div>
+        </div>
+        <div class="sidebar-step" id="lbl2">
+          <div class="side-circ">3</div>
+          <div class="side-text">
+            <div class="side-title">Goals</div>
+            <div class="side-sub">Target & Add-ons</div>
+          </div>
+          <div class="side-pointer"></div>
+        </div>
+        <div class="sidebar-step" id="lbl4">
+          <div class="side-circ">4</div>
+          <div class="side-text">
+            <div class="side-title">Estimate</div>
+            <div class="side-sub">Instant results</div>
+          </div>
+          <div class="side-pointer"></div>
+        </div>
+
+        <!-- Advisor Card — visible only on Step 5 (estimate results) -->
+        <div class="sidebar-advisor-card" id="sidebarAdvisorCard" style="display: none;">
+          <div class="sidebar-advisor-inner">
+            <div class="sidebar-advisor-avatars">
+              <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7l-9-5z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div class="sidebar-advisor-headline">Need Help Understanding Your Estimate?</div>
+            <p class="sidebar-advisor-sub">Our team can walk you through your options and help you save — completely free.</p>
+            <a href="tel:+18777209104" onclick="trackPhoneClick('+18777209104', window.location.pathname, 'Sidebar Advisor CTA')" class="sidebar-advisor-cta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Talk to an Advisor - It's Free
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: The Content -->
+      <div class="calculator-col">
+
+        <!-- Form Progress Header Card -->
+        <div class="top-progress-card" style="background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 12px 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div class="top-progress-text" id="top-progress-text" style="font-size: 13px; font-weight: 700; color: var(--accent-cool); font-family: 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em;">Step 1 of 4</div>
+          <div class="top-progress-wrapper" style="flex: 1; max-width: 300px;">
+            <div class="top-progress" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
+              <div style="position: absolute; top: 50%; left: 14px; right: 14px; height: 2px; background: #e5e7eb; z-index: 0; transform: translateY(-50%);"></div>
+              <div class="top-circle active" id="top-circ-0">1</div>
+              <div class="top-circle" id="top-circ-1">2</div>
+              <div class="top-circle" id="top-circ-2">3</div>
+              <div class="top-circle" id="top-circ-3">4</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+
+          <!-- STEP 0: Service type -->
+          <div class="step active" data-step="0">
+            <span class="step-title">What kind of insulation are you considering?</span>
+            <p class="step-sub">We'll help explain the trade-offs on your results page.</p>
+            <div class="option-grid" id="serviceOptions">
+              <button class="opt" data-service="attic">
+                <svg class="opt-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>
+                <span class="opt-title">Attic Insulation</span>
+                <span class="opt-desc">Blown-in or framing panels for residential attics.</span>
+              </button>
+              <button class="opt" data-service="spray">
+                <svg class="opt-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c0 6-6 8-6 14a6 6 0 0 0 12 0c0-6-6-8-6-14z"/></svg>
+                <span class="opt-title">Spray Foam</span>
+                <span class="opt-desc">High performance open or closed cell air barrier.</span>
+              </button>
+              <button class="opt" data-service="blown">
+                <svg class="opt-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12a3 3 0 1 0 0-6 4 4 0 0 0-7 1"/><path d="M4 16h16a3 3 0 1 1 0 6H8"/></svg>
+                <span class="opt-title">Blown-In Insulation</span>
+                <span class="opt-desc">Machine-blown fiberglass or cellulose for attic floors.</span>
+              </button>
+
+<button class="opt" data-service="commercial">
+                <svg class="opt-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="10" width="20" height="12" rx="2"/><path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M10 14h4v4h-4z"/></svg>
+                <span class="opt-title">Commercial Insulation</span>
+                <span class="opt-desc">Insulation for industrial attics and metal decks.</span>
+              </button>
+            </div>
+
+            <div id="materialSub" style="margin-top:16px;display:none;">
+              <div class="field" style="margin-bottom:0;">
+                <label id="materialSubLabel">Which type?</label>
+                <div class="option-grid two" id="materialSubOptions"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 1: Attic details -->
+          <div class="step" data-step="1">
+            <span class="step-title">What is the size of your attic?</span>
+            <p class="step-sub">Enter the total square footage of the area you want insulated.</p>
+
+            <div class="attic-illustration">
+              <svg viewBox="0 0 400 250" fill="none" stroke="#9ca3af" stroke-width="1.5" style="width: 100%; max-width: 320px; display: block; margin: 0 auto 20px;">
+                <path d="M200 20L40 120v80l160 30 160-30v-80L200 20z" stroke="#6b7280"/>
+                <path d="M200 20v210" stroke="#d1d5db"/>
+                <path d="M40 120l160 30 160-30" stroke="#d1d5db"/>
+                <!-- basic framing representation -->
+                <path d="M70 102v92M100 84v100M130 65v108M170 40v124M230 40v124M270 65v108M300 84v100M330 102v92" stroke="#e5e7eb"/>
+              </svg>
+            </div>
+
+            <div class="field attic-size-calc-area">
+              <div class="num-input sqft-main-input">
+                <input type="number" id="sqft" placeholder="e.g. 1500" min="100" max="10000" inputmode="numeric">
+                <span class="suffix">sq ft</span>
+              </div>
+              
+              <div class="sub-calc-row">
+                <div class="sub-calc-text">Not sure? Measure the length and width.</div>
+                <div class="sub-calc-inputs">
+                  <div class="sub-input-group">
+                    <label>Length (ft)</label>
+                    <input type="number" id="calcLength" placeholder="50">
+                  </div>
+                  <span class="times">×</span>
+                  <div class="sub-input-group">
+                    <label>Width (ft)</label>
+                    <input type="number" id="calcWidth" placeholder="30">
+                  </div>
+                  <div class="sub-calc-result">= <span id="calcResult">0</span> <span style="font-size:13px; font-weight:600;">sq ft</span></div>
+                </div>
+                <div class="sub-calc-tip">
+                  <span style="color:#f59e0b;"><svg style="display:inline-block;vertical-align:-2px;margin-right:4px;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>Tip:</span> Measure the area you plan to insulate for the most accurate estimate.
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Current attic insulation</label>
+              <div class="option-grid" id="currentOptions">
+                <button class="opt" data-current="none">
+                  <span class="opt-title">None / Bare</span>
+                  <span class="opt-desc">No insulation or floor visible.</span>
+                </button>
+                <button class="opt" data-current="topup">
+                  <span class="opt-title">Some — Top Up</span>
+                  <span class="opt-desc">Needs additional depth.</span>
+                </button>
+                <button class="opt" data-current="replace">
+                  <span class="opt-title">Old — Replace</span>
+                  <span class="opt-desc">Dirty, compressed, or wet.</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label>Attic access</label>
+              <div class="option-grid two" id="accessOptions">
+                <button class="opt" data-access="easy">
+                  <span class="opt-title">Easy to walk</span>
+                  <span class="opt-desc">Standard stairs or hatches.</span>
+                </button>
+                <button class="opt" data-access="tight">
+                  <span class="opt-title">Tight / hard to reach</span>
+                  <span class="opt-desc">Low roof pitch or knee walls.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Goals + add-ons -->
+          <div class="step" data-step="2">
+            <span class="step-title">Set your target and add-ons</span>
+            <p class="step-sub">Enter your ZIP code — we'll detect your IECC climate zone and show the right R-value targets.</p>
+
+            <!-- ZIP code lookup -->
+            <div class="field">
+              <label for="zipLookup">Your ZIP code</label>
+              <div class="zip-lookup-row">
+                <div class="zip-input-row">
+                  <input type="text" id="zipLookup" maxlength="5" placeholder="e.g. 77001" inputmode="numeric" autocomplete="postal-code">
+                  <button type="button" id="zipDetectBtn" class="zip-detect-btn" aria-label="Detect climate zone">
+                    <span id="zipBtnInner" class="zip-btn-inner">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone detected card (injected by JS) -->
+            <div id="zoneCard"></div>
+
+            <!-- Climate zone select / override (hidden until ZIP is entered) -->
+            <div id="zoneField" class="field" style="display: none; margin-top: 14px;">
+              <label for="climateZoneSelect">Not your zone? Select from list:</label>
+              <select id="climateZoneSelect" class="zone-select">
+                <option value="">— Select your zone —</option>
+                <option value="1">Zone 1 — Very Hot (Hawaii, Puerto Rico)</option>
+                <option value="2">Zone 2 — Hot-Humid (Houston, Miami, Phoenix)</option>
+                <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
+                <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
+                <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
+                <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
+                <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
+                <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+              </select>
+            </div>
+
+            <!-- R-value targets (dynamically populated by JS) -->
+            <div class="field" id="rvalueField" style="display:none;">
+              <label>Insulation target</label>
+              <div class="option-grid" id="rvalueOptions"></div>
+            </div>
+
+<div class="field" style="margin-bottom:0;">
+              <label>Add-ons (optional)</label>
+              <div class="addon-list">
+                <label class="addon" id="addon-removal">
+                  <input type="checkbox" data-addon="removal" data-low="1.20" data-high="2.20">
+                  <div>
+                    <div class="addon-title">Old insulation removal</div>
+                    <div class="addon-desc">Safe extraction of moldy, dirty, or compressed material.</div>
+                  </div>
+                  <div class="addon-cost">+$1.20–2.20/sqft</div>
+                </label>
+                <label class="addon" id="addon-airseal">
+                  <input type="checkbox" data-addon="airseal" data-low="0.35" data-high="0.75">
+                  <div>
+                    <div class="addon-title">Air sealing</div>
+                    <div class="addon-desc">Seals bypasses and gaps prior to insulation blow.</div>
+                  </div>
+                  <div class="addon-cost">+$0.35–0.75/sqft</div>
+                </label>
+                <label class="addon" id="addon-radiant">
+                  <input type="checkbox" data-addon="radiant" data-low="0.75" data-high="1.25">
+                  <div>
+                    <div class="addon-title">Radiant barrier</div>
+                    <div class="addon-desc">Reflective backing sheets to repel attic solar heat.</div>
+                  </div>
+                  <div class="addon-cost">+$0.75–1.25/sqft</div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: Advisor Consultation (In-screen step) -->
+          <div class="step" data-step="3">
+            <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
+            <p class="step-sub">Connect directly with certified Oregon insulation experts for free guidance, or skip to view your estimate.</p>
+
+            <div style="text-align: center; margin: 28px 0 20px;">
+              <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                <div style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37,99,235,0.3);">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7l-9-5z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div style="text-align: center; font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 28px;">InsulationCostCalculator.com</div>
+
+              <div style="max-width: 320px; margin: 0 auto;">
+                <a href="tel:+18777209104" onclick="trackPhoneClick('+18777209104', window.location.pathname, 'Advisor Call Button')" class="advisor-call-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; border: none; border-radius: 6px; padding: 12px 24px; text-decoration: none; width: 100%;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  Call (877) 720-9104
+                </a>
+                <div class="advisor-call-hours">
+                  <div>Monday through Friday: 7am - 10pm EST</div>
+                  <div>Saturday: 8am - 10pm EST</div>
+                  <div>Sunday: 7am - 9pm EST</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3-LOADING: Perceived Effort State -->
+          <div class="step" data-step="3-loading">
+            <div class="loader-container">
+              <div class="loader-visual">
+                <div class="loader-pulse"></div>
+                <div class="loader-ring"></div>
+                <svg class="loader-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <span class="step-title" style="font-size: 19px;">Formulating Your Savings Report...</span>
+              <div class="loading-bar-container">
+                <div class="loading-bar-fill"></div>
+              </div>
+              <div class="loading-status-text" id="loadingStatusText">Analyzing local contractor databases...</div>
+            </div>
+          </div>
+
+          <!-- STEP 4: Contact (lead capture) -->
+          <div class="step" data-step="4">
+            <div class="contact-form-wrap" id="contactFormWrap">
+              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Fill in the form to get your estimate in your email</span>
+              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">We'll send your detailed savings report — no spam, no obligation.</p>
+
+              <div class="contact-field">
+                <label for="leadName">Full name</label>
+                <input type="text" id="leadName" placeholder="Jane Smith">
+                <div class="field-error" id="err-leadName">Enter your name.</div>
+              </div>
+              <div class="contact-field">
+                <label for="leadPhone">Phone number</label>
+                <input type="tel" id="leadPhone" placeholder="(281) 555-0100">
+                <div class="field-error" id="err-leadPhone">Enter a valid phone number.</div>
+              </div>
+              <div class="contact-field">
+                <label for="leadEmail">Email address</label>
+                <input type="email" id="leadEmail" placeholder="you@email.com">
+                <div class="field-error" id="err-leadEmail">Enter a valid email address.</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- STEP 5: Results -->
+          <div class="step" data-step="5">
+
+            <!-- ═══ SECTION 1: YOUR ESTIMATE ═══ -->
+            <div class="result-section-1">
+              <div class="result-hero">
+                <div class="result-eyebrow">Estimated project cost</div>
+                <div class="result-range" id="resultRange">$0 – $0</div>
+                <div class="result-typical">Typical local price: <strong id="resultTypical">$0</strong></div>
+              </div>
+              <div class="breakdown" id="breakdown"></div>
+              <div id="resultDeeplink" class="result-deeplink" style="display:none"></div>
+            </div>
+
+            <!-- ═══ VISUAL DIVIDER ═══ -->
+            <div class="result-divider">
+              <span class="divider-line"></span>
+              <span class="divider-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span class="divider-line"></span>
+            </div>
+
+            <!-- ═══ SECTION 2: CONTRACTOR FINDER ═══ -->
+            <div class="contractor-finder">
+              <div class="cf-header">
+                <span class="step-title">Find Verified Contractors Near You</span>
+                <p class="cf-sub">Enter your ZIP code to see insulation pros serving your area</p>
+              </div>
+
+              <div class="cf-search-row">
+                <div class="cf-input-wrap">
+                  <svg class="cf-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <input type="text" id="contractorZipInput" placeholder="e.g. 77550" maxlength="5" autocomplete="postal-code">
+                </div>
+                <button class="cf-search-btn" id="contractorSearchBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- STEP 6: Contractor Directory (Full Width, No Sidebar) -->
+          <div class="step" data-step="6">
+
+            <!-- Served ZIP: Contractor Results -->
+            <div id="contractorServedView" style="display: none;">
+              <div class="cf-step-header">
+                <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
+                <span class="cf-live-badge">&#10003; Live Contractor Database</span>
+              </div>
+              <span class="cf-results-title step-title">Verified Insulation Contractors Serving <span id="cfCityName">your area</span> (<span id="cfZipCode"></span>)</span>
+              <p class="cf-results-sub">Connect directly with certified local installers or request instant bids for your insulation project.</p>
+              <div class="business-grid" id="step6BusinessGrid"></div>
+            </div>
+
+            <!-- Unserved ZIP: Lead Capture Form -->
+            <div id="unservedZipLeadCard" style="display: none;">
+              <div class="unserved-card">
+                <div class="cf-step-header">
+                  <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
+                  <span class="cf-custom-badge">Custom Direct Matching</span>
+                </div>
+                <span class="unserved-headline step-title">Please Fill Out Your Details Below - Our Verified Contractors in Your Area Will Contact You Directly</span>
+                <p class="unserved-sub">We don't have instant online listings for ZIP <strong id="unservedZipSpan"></strong> yet, but our local partner network will review your estimate details and send you free custom bids.</p>
+
+                <form id="unservedLeadForm" class="unserved-form">
+                  <div class="unserved-form-row">
+                    <div class="unserved-field">
+                      <label for="unservedName">Full Name *</label>
+                      <input type="text" id="unservedName" required placeholder="John Smith">
+                    </div>
+                    <div class="unserved-field">
+                      <label for="unservedPhone">Phone Number *</label>
+                      <input type="tel" id="unservedPhone" required placeholder="(281) 555-0100">
+                    </div>
+                  </div>
+                  <div class="unserved-form-row">
+                    <div class="unserved-field">
+                      <label for="unservedEmail">Email Address *</label>
+                      <input type="email" id="unservedEmail" required placeholder="you@email.com">
+                    </div>
+                    <div class="unserved-field">
+                      <label for="unservedZip">ZIP Code *</label>
+                      <input type="text" id="unservedZip" required maxlength="5" readonly>
+                    </div>
+                  </div>
+                  <div class="unserved-summary">
+                    <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
+                    <div>Service: <strong id="unservedServiceText">Attic Insulation</strong></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary unserved-submit">Request Free Custom Contractor Quotes &rarr;</button>
+                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. Verified contractors serving your area will reach out to you shortly.</div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="nav-row" id="navRow" style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button class="btn btn-ghost" id="backBtn" disabled style="border:none;">Back</button>
+          <button class="btn btn-primary" id="nextBtn" disabled>Next Step &rarr;</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
       <!-- Cost by Material Table -->
@@ -636,6 +1235,13 @@
         <ul class="footer-links">
           <li><a href="/about"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg>About Us</a></li>
           <li><a href="/contact"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg>Contact Us</a></li>
+          <li><a href="tel:+18777209104"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(877) 720-9104</a>
+            <div class="footer-call-hours">
+              <div>Monday through Friday: 7am - 10pm EST</div>
+              <div>Saturday: 8am - 10pm EST</div>
+              <div>Sunday: 7am - 9pm EST</div>
+            </div>
+          </li>
         </ul>
         
       </div>
@@ -659,5 +1265,6 @@
 </footer>
 
 <script src="/assets/js/layout.js" defer></script>
+<script src="/assets/js/insulation-calculator.js" defer></script>
 </body>
 </html>

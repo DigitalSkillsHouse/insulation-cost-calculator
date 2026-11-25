@@ -94,13 +94,23 @@ async function pingSupabase() {
 }
 
 async function mainHandler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.setHeader('Content-Type', 'application/json');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
+  }
+
+  // Auth: Vercel Cron header ONLY when actually running on Vercel, else require CRON_SECRET.
+  // Never trust a spoofable x-vercel-cron header on Netlify/local.
+  const cronSecret = process.env.CRON_SECRET || null;
+  const authHeader = req.headers.authorization || req.headers.Authorization || '';
+  const onVercel = process.env.VERCEL === '1';
+  const isVercelCron = onVercel && !!(req.headers['x-vercel-cron'] || req.headers['X-Vercel-Cron']);
+  const bearerOk = !!(cronSecret && authHeader === `Bearer ${cronSecret}`);
+  if (!isVercelCron && !bearerOk) {
+    return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
 
   try {
@@ -126,7 +136,6 @@ module.exports.handler = async function(event, context) {
 
     let statusCode = 200;
     let responseHeaders = {
-      'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       'Content-Type': 'application/json'

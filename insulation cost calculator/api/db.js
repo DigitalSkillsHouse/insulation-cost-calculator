@@ -20,8 +20,10 @@ if (SUPABASE_URL && SUPABASE_KEY) {
   console.warn('[db.js] WARNING: SUPABASE_URL or SUPABASE_KEY environment variables missing. Supabase database client disabled.');
 }
 
-// Fallback file paths
-const DATA_DIR = path.join(__dirname, '..', 'data');
+// Fallback file paths (stored privately inside api/data/ to prevent public static exposure)
+const DATA_DIR = fs.existsSync(path.join(__dirname, 'data'))
+  ? path.join(__dirname, 'data')
+  : (fs.existsSync(path.join(__dirname, '..', 'data')) ? path.join(__dirname, '..', 'data') : path.join(__dirname, 'data'));
 const LEADS_FILE = path.join(DATA_DIR, 'leads_store.json');
 const PHONE_CLICKS_FILE = path.join(DATA_DIR, 'phone_clicks_store.json');
 const CONTRACTORS_FILE = path.join(DATA_DIR, 'contractors_store.json');
@@ -46,17 +48,31 @@ function loadJsonFile(filePath) {
   return [];
 }
 
+function isProductionServerless() {
+  if (process.env.VERCEL_ENV === 'production') return true;
+  if (process.env.VERCEL === '1' && process.env.VERCEL_ENV !== 'development') return true;
+  if (process.env.NETLIFY === 'true' && !process.env.NETLIFY_DEV) return true;
+  if (process.env.NODE_ENV === 'production') return true;
+  if (process.env.AWS_LAMBDA_FUNCTION_NAME && !process.env.NETLIFY_DEV) return true;
+  return false;
+}
+
 function saveJsonFile(filePath, data) {
   try {
     ensureDataDir();
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
+    return true;
   } catch (e) {
     console.error(`[DB Fallback] Error writing ${filePath}:`, e);
+    return false;
   }
 }
 
 // ── Check DB status ────────────────────────────────────────────────────────
 async function checkDbStatus() {
+  if (!supabase) {
+    return { connected: false, provider: 'fallback', tableExists: false, message: 'Supabase client not configured (missing URL or KEY)' };
+  }
   try {
     const { data, error } = await supabase.from('leads').select('id').limit(1);
     if (error) {
@@ -117,29 +133,47 @@ async function saveLead(lead) {
     status: row.status
   };
 
-  // Try Supabase insert
-  try {
-    const { data, error } = await supabase.from('leads').insert([supabaseRow]).select();
-    if (!error && data && data.length > 0) {
-      // Merge Supabase response with the extra local-only fields so callers see a complete object
-      return { success: true, lead: { ...row, id: data[0].id, ...data[0] }, source: 'supabase' };
-    }
-    // FIX 2: Loud logging — silent fallback masked RLS/permission errors previously
-    if (error) {
+  // 1. Try Supabase insert if client exists
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('leads').insert([supabaseRow]).select();
+      if (!error) {
+        // Successful insert! If RLS restricts SELECT, data may be empty, but row was inserted
+        const returnedLead = (data && data.length > 0) ? data[0] : {};
+        return {
+          success: true,
+          lead: { ...row, id: returnedLead.id || null, ...returnedLead },
+          source: 'supabase'
+        };
+      }
       console.error('[Supabase Insert ERROR] Code:', error.code, '| Message:', error.message, '| Details:', error.details || '');
-    } else {
-      console.warn('[Supabase Insert WARNING] Insert returned no rows (data empty/null) — possible RLS SELECT block after insert.');
+    } catch (err) {
+      console.error('[Supabase Insert EXCEPTION]', err.message || err);
     }
-  } catch (err) {
-    console.error('[Supabase Insert EXCEPTION]', err.message || err);
   }
 
-  // Fallback — only reached if Supabase insert+select failed
-  console.warn('[DB Fallback] Writing lead to local JSON store. Check Supabase logs if this persists.');
+  // 2. In serverless production environments, local JSON is not durable storage
+  if (isProductionServerless()) {
+    return {
+      success: false,
+      error: 'Database service unavailable: failed to persist lead.',
+      status: 503
+    };
+  }
+
+  // 3. Local development fallback (only if write actually succeeds)
+  console.warn('[DB Fallback] Writing lead to local JSON store.');
   const fallbackLeads = loadJsonFile(LEADS_FILE);
   const fallbackLead = { id: lead.id || Date.now(), ...row };
   fallbackLeads.unshift(fallbackLead);
-  saveJsonFile(LEADS_FILE, fallbackLeads);
+  const saved = saveJsonFile(LEADS_FILE, fallbackLeads);
+  if (!saved) {
+    return {
+      success: false,
+      error: 'Failed to persist lead to local storage.',
+      status: 500
+    };
+  }
   return { success: true, lead: fallbackLead, source: 'fallback' };
 }
 
@@ -147,15 +181,42 @@ async function getLeads(includeDeleted = false) {
   let leadsList = [];
   let source = 'fallback';
 
-  try {
-    const { data, error } = await supabase.from('leads').select('*').order('timestamp', { ascending: false });
-    if (!error && data) {
-      leadsList = data;
-      source = 'supabase';
-    } else {
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('leads').select('*').order('timestamp', { ascending: false });
+      if (error) {
+        console.error('[getLeads ERROR] Supabase query failed:', error.message);
+        if (isProductionServerless()) {
+          return {
+            success: false,
+            error: 'Database service unavailable: failed to retrieve leads.',
+            status: 503
+          };
+        }
+        leadsList = loadJsonFile(LEADS_FILE);
+      } else {
+        leadsList = data || [];
+        source = 'supabase';
+      }
+    } catch (err) {
+      console.error('[getLeads EXCEPTION]', err.message || err);
+      if (isProductionServerless()) {
+        return {
+          success: false,
+          error: 'Database service unavailable: failed to retrieve leads.',
+          status: 503
+        };
+      }
       leadsList = loadJsonFile(LEADS_FILE);
     }
-  } catch (err) {
+  } else {
+    if (isProductionServerless()) {
+      return {
+        success: false,
+        error: 'Database service unavailable: Supabase client not configured.',
+        status: 503
+      };
+    }
     leadsList = loadJsonFile(LEADS_FILE);
   }
 
@@ -177,52 +238,117 @@ async function getLeads(includeDeleted = false) {
 }
 
 async function updateLeadStatus(id, newStatus) {
-  try {
-    await supabase.from('leads').update({ status: newStatus }).eq('id', id);
-  } catch (e) {}
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('leads').update({ status: newStatus }).eq('id', id).select();
+      if (!error) {
+        if (!data || data.length === 0) {
+          return { success: false, error: 'Lead not found.', status: 404 };
+        }
+        return { success: true, lead: data[0], source: 'supabase' };
+      }
+      console.error('[Supabase updateLeadStatus ERROR]', error.message);
+    } catch (e) {
+      console.error('[Supabase updateLeadStatus EXCEPTION]', e.message || e);
+    }
+  }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to update lead status.', status: 503 };
+  }
 
   const list = loadJsonFile(LEADS_FILE);
   const item = list.find(l => String(l.id) === String(id));
   if (item) {
     item.status = newStatus;
-    saveJsonFile(LEADS_FILE, list);
-    return { success: true, lead: item };
+    const saved = saveJsonFile(LEADS_FILE, list);
+    if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+    return { success: true, lead: item, source: 'fallback' };
   }
-  return { success: true };
+  return { success: false, error: 'Lead not found.', status: 404 };
 }
 
 async function deleteLead(id, permanent = false) {
+  if (supabase) {
+    try {
+      if (permanent) {
+        const { data, error } = await supabase.from('leads').delete().eq('id', id).select();
+        if (!error) {
+          if (!data || data.length === 0) {
+            return { success: false, error: 'Lead not found.', status: 404 };
+          }
+          return { success: true, permanent: true, source: 'supabase' };
+        }
+        console.error('[Supabase deleteLead permanent ERROR]', error.message);
+      } else {
+        const { data, error } = await supabase.from('leads').update({ deleted: true, status: 'Deleted', deleted_at: new Date().toISOString() }).eq('id', id).select();
+        if (!error) {
+          if (!data || data.length === 0) {
+            return { success: false, error: 'Lead not found.', status: 404 };
+          }
+          return { success: true, soft: true, source: 'supabase' };
+        }
+        console.error('[Supabase deleteLead soft ERROR]', error.message);
+      }
+    } catch (e) {
+      console.error('[Supabase deleteLead EXCEPTION]', e.message || e);
+    }
+  }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to delete lead.', status: 503 };
+  }
+
   if (permanent) {
-    try { await supabase.from('leads').delete().eq('id', id); } catch(e) {}
     const list = loadJsonFile(LEADS_FILE).filter(l => String(l.id) !== String(id));
-    saveJsonFile(LEADS_FILE, list);
-    return { success: true, permanent: true };
+    const saved = saveJsonFile(LEADS_FILE, list);
+    if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+    return { success: true, permanent: true, source: 'fallback' };
   } else {
-    // Soft Delete
-    try { await supabase.from('leads').update({ deleted: true, status: 'Deleted' }).eq('id', id); } catch(e) {}
     const list = loadJsonFile(LEADS_FILE);
     const item = list.find(l => String(l.id) === String(id));
-    if (item) {
-      item.deleted = true;
-      item.deleted_at = new Date().toISOString().replace('T', ' ').substring(0, 19);
-      saveJsonFile(LEADS_FILE, list);
+    if (!item) {
+      return { success: false, error: 'Lead not found.', status: 404 };
     }
-    return { success: true, soft: true };
+    item.deleted = true;
+    item.deleted_at = new Date().toISOString().replace('T', ' ').substring(0, 19);
+    const saved = saveJsonFile(LEADS_FILE, list);
+    if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+    return { success: true, soft: true, source: 'fallback' };
   }
 }
 
 async function restoreLead(id) {
-  try { await supabase.from('leads').update({ deleted: false, status: 'Contacted' }).eq('id', id); } catch(e) {}
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('leads').update({ deleted: false, status: 'Contacted', deleted_at: null }).eq('id', id).select();
+      if (!error) {
+        if (!data || data.length === 0) {
+          return { success: false, error: 'Lead not found.', status: 404 };
+        }
+        return { success: true, lead: data[0], source: 'supabase' };
+      }
+      console.error('[Supabase restoreLead ERROR]', error.message);
+    } catch (e) {
+      console.error('[Supabase restoreLead EXCEPTION]', e.message || e);
+    }
+  }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to restore lead.', status: 503 };
+  }
+
   const list = loadJsonFile(LEADS_FILE);
   const item = list.find(l => String(l.id) === String(id));
   if (item) {
     item.deleted = false;
     if (item.status === 'Deleted') item.status = 'Contacted';
     delete item.deleted_at;
-    saveJsonFile(LEADS_FILE, list);
-    return { success: true, lead: item };
+    const saved = saveJsonFile(LEADS_FILE, list);
+    if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+    return { success: true, lead: item, source: 'fallback' };
   }
-  return { success: true };
+  return { success: false, error: 'Lead not found.', status: 404 };
 }
 
 // ── Phone Clicks Operations ────────────────────────────────────────────────
@@ -230,7 +356,7 @@ async function savePhoneClick(click) {
   const row = {
     timestamp: click.timestamp || new Date().toISOString().replace('T', ' ').substring(0, 19),
     button: click.button || 'Call Now',
-    dialed: click.dialed || '+1 409-316-9957',
+    dialed: click.dialed || '+1 877-720-9104',
     city: click.city || 'Houston',
     region: click.region || 'Texas',
     country: click.country || 'United States',
@@ -242,17 +368,38 @@ async function savePhoneClick(click) {
     deleted: false
   };
 
-  try {
-    const { data, error } = await supabase.from('phone_clicks').insert([row]).select();
-    if (!error && data && data.length > 0) {
-      return { success: true, click: data[0], source: 'supabase' };
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('phone_clicks').insert([row]).select();
+      if (!error) {
+        const returnedClick = (data && data.length > 0) ? data[0] : row;
+        return { success: true, click: returnedClick, source: 'supabase' };
+      }
+      console.error('[Supabase savePhoneClick ERROR] Code:', error.code, '| Message:', error.message);
+    } catch (err) {
+      console.error('[Supabase savePhoneClick EXCEPTION]', err.message || err);
     }
-  } catch (err) {}
+  }
+
+  if (isProductionServerless()) {
+    return {
+      success: false,
+      error: 'Database service unavailable: failed to record phone click.',
+      status: 503
+    };
+  }
 
   const fallbackClicks = loadJsonFile(PHONE_CLICKS_FILE);
   const fallbackClick = { id: click.id || 'pc_' + Date.now(), ...row };
   fallbackClicks.unshift(fallbackClick);
-  saveJsonFile(PHONE_CLICKS_FILE, fallbackClicks);
+  const saved = saveJsonFile(PHONE_CLICKS_FILE, fallbackClicks);
+  if (!saved) {
+    return {
+      success: false,
+      error: 'Failed to record phone click in fallback storage.',
+      status: 500
+    };
+  }
   return { success: true, click: fallbackClick, source: 'fallback' };
 }
 
@@ -260,15 +407,42 @@ async function getPhoneClicks(includeDeleted = false) {
   let clicks = [];
   let source = 'fallback';
 
-  try {
-    const { data, error } = await supabase.from('phone_clicks').select('*').order('timestamp', { ascending: false });
-    if (!error && data) {
-      clicks = data;
-      source = 'supabase';
-    } else {
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('phone_clicks').select('*').order('timestamp', { ascending: false });
+      if (error) {
+        console.error('[getPhoneClicks ERROR] Supabase query failed:', error.message);
+        if (isProductionServerless()) {
+          return {
+            success: false,
+            error: 'Database service unavailable: failed to retrieve phone clicks.',
+            status: 503
+          };
+        }
+        clicks = loadJsonFile(PHONE_CLICKS_FILE);
+      } else {
+        clicks = data || [];
+        source = 'supabase';
+      }
+    } catch (e) {
+      console.error('[getPhoneClicks EXCEPTION]', e.message || e);
+      if (isProductionServerless()) {
+        return {
+          success: false,
+          error: 'Database service unavailable: failed to retrieve phone clicks.',
+          status: 503
+        };
+      }
       clicks = loadJsonFile(PHONE_CLICKS_FILE);
     }
-  } catch (e) {
+  } else {
+    if (isProductionServerless()) {
+      return {
+        success: false,
+        error: 'Database service unavailable: Supabase client not configured.',
+        status: 503
+      };
+    }
     clicks = loadJsonFile(PHONE_CLICKS_FILE);
   }
 
@@ -289,36 +463,79 @@ async function getPhoneClicks(includeDeleted = false) {
 }
 
 async function deletePhoneClick(id, permanent = false) {
+  if (supabase) {
+    try {
+      if (permanent) {
+        const { error } = await supabase.from('phone_clicks').delete().eq('id', id);
+        if (!error) return { success: true, permanent: true, source: 'supabase' };
+        console.error('[Supabase deletePhoneClick permanent ERROR]', error.message);
+      } else {
+        const { data, error } = await supabase.from('phone_clicks').update({ deleted: true, deleted_at: new Date().toISOString() }).eq('id', id).select();
+        if (!error) {
+          if (!data || data.length === 0) {
+            return { success: false, error: 'Phone click not found.', status: 404 };
+          }
+          return { success: true, soft: true, source: 'supabase' };
+        }
+        console.error('[Supabase deletePhoneClick soft ERROR]', error.message);
+      }
+    } catch (e) {
+      console.error('[Supabase deletePhoneClick EXCEPTION]', e.message || e);
+    }
+  }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to delete phone click.', status: 503 };
+  }
+
   if (permanent) {
-    try { await supabase.from('phone_clicks').delete().eq('id', id); } catch(e) {}
     const list = loadJsonFile(PHONE_CLICKS_FILE).filter(c => String(c.id) !== String(id));
-    saveJsonFile(PHONE_CLICKS_FILE, list);
-    return { success: true, permanent: true };
+    const saved = saveJsonFile(PHONE_CLICKS_FILE, list);
+    if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+    return { success: true, permanent: true, source: 'fallback' };
   } else {
-    // Soft Delete
-    try { await supabase.from('phone_clicks').update({ deleted: true }).eq('id', id); } catch(e) {}
     const list = loadJsonFile(PHONE_CLICKS_FILE);
     const item = list.find(c => String(c.id) === String(id));
     if (item) {
       item.deleted = true;
       item.deleted_at = new Date().toISOString().replace('T', ' ').substring(0, 19);
-      saveJsonFile(PHONE_CLICKS_FILE, list);
+      const saved = saveJsonFile(PHONE_CLICKS_FILE, list);
+      if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
     }
-    return { success: true, soft: true };
+    return { success: true, soft: true, source: 'fallback' };
   }
 }
 
 async function restorePhoneClick(id) {
-  try { await supabase.from('phone_clicks').update({ deleted: false }).eq('id', id); } catch(e) {}
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('phone_clicks').update({ deleted: false, deleted_at: null }).eq('id', id).select();
+      if (!error) {
+        if (!data || data.length === 0) {
+          return { success: false, error: 'Phone click not found.', status: 404 };
+        }
+        return { success: true, click: data[0], source: 'supabase' };
+      }
+      console.error('[Supabase restorePhoneClick ERROR]', error.message);
+    } catch (e) {
+      console.error('[Supabase restorePhoneClick EXCEPTION]', e.message || e);
+    }
+  }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to restore phone click.', status: 503 };
+  }
+
   const list = loadJsonFile(PHONE_CLICKS_FILE);
   const item = list.find(c => String(c.id) === String(id));
   if (item) {
     item.deleted = false;
     delete item.deleted_at;
-    saveJsonFile(PHONE_CLICKS_FILE, list);
-    return { success: true, click: item };
+    const saved = saveJsonFile(PHONE_CLICKS_FILE, list);
+    if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+    return { success: true, click: item, source: 'fallback' };
   }
-  return { success: true };
+  return { success: false, error: 'Phone click not found.', status: 404 };
 }
 
 // ── Combined Deleted Items (Bin) ───────────────────────────────────────────
@@ -334,18 +551,38 @@ async function getDeletedItems() {
         supabase.from('phone_clicks').select('*').eq('deleted', true)
       ]);
 
-      if (!leadsRes.error && leadsRes.data) {
-        deletedLeads = leadsRes.data.map(l => ({ ...l, item_type: 'lead' }));
-      }
-      if (!clicksRes.error && clicksRes.data) {
-        deletedClicks = clicksRes.data.map(c => ({ ...c, item_type: 'phone_click' }));
-      }
-
-      if (!leadsRes.error) {
+      if (leadsRes.error || clicksRes.error) {
+        const errMsg = (leadsRes.error && leadsRes.error.message) || (clicksRes.error && clicksRes.error.message);
+        console.error('[getDeletedItems ERROR] Supabase query failed:', errMsg);
+        if (isProductionServerless()) {
+          return {
+            success: false,
+            error: 'Database service unavailable: failed to retrieve deleted items.',
+            status: 503
+          };
+        }
+      } else {
+        deletedLeads = (leadsRes.data || []).map(l => ({ ...l, item_type: 'lead' }));
+        deletedClicks = (clicksRes.data || []).map(c => ({ ...c, item_type: 'phone_click' }));
         source = 'supabase';
       }
     } catch (e) {
-      console.warn('[getDeletedItems] Supabase query failed, using fallback:', e.message);
+      console.error('[getDeletedItems EXCEPTION]', e.message || e);
+      if (isProductionServerless()) {
+        return {
+          success: false,
+          error: 'Database service unavailable: failed to retrieve deleted items.',
+          status: 503
+        };
+      }
+    }
+  } else {
+    if (isProductionServerless()) {
+      return {
+        success: false,
+        error: 'Database service unavailable: Supabase client not configured.',
+        status: 503
+      };
     }
   }
 
@@ -378,8 +615,17 @@ async function getDeletedItems() {
 
 // ── Combined Dashboard Telemetry ───────────────────────────────────────────
 async function getDashboardTelemetry() {
-  const leadsData = await getLeads(false);
-  const clicksData = await getPhoneClicks(false);
+  const [leadsData, clicksData] = await Promise.all([
+    getLeads(false),
+    getPhoneClicks(false)
+  ]);
+
+  if (!leadsData.success) {
+    return leadsData;
+  }
+  if (!clicksData.success) {
+    return clicksData;
+  }
 
   const leads = leadsData.leads || [];
   const clicks = clicksData.clicks || [];
@@ -461,10 +707,19 @@ async function getContractorsByZip(zip, cityName) {
   const cleanZip = String(zip || '').trim();
   const cleanCity = String(cityName || '').trim().toLowerCase();
 
+  // Never match on empty ZIP: String.includes('') is true for every string.
+  if (!cleanZip && !cleanCity) {
+    return { success: true, source, contractors: [] };
+  }
+
   const matched = contractorsList.filter(c => {
     if (c.is_active === false) return false;
-    const hasZip = c.zip_codes && c.zip_codes.includes(cleanZip);
-    const hasCity = cleanCity && c.city && c.city.toLowerCase() === cleanCity;
+    const zipTokens = String(c.zip_codes || '')
+      .split(/[,\s]+/)
+      .map((z) => z.trim())
+      .filter(Boolean);
+    const hasZip = !!(cleanZip && zipTokens.includes(cleanZip));
+    const hasCity = !!(cleanCity && c.city && c.city.toLowerCase() === cleanCity);
     return hasZip || hasCity;
   });
 
@@ -479,76 +734,148 @@ async function getAllContractors() {
   let contractorsList = [];
   let source = 'fallback';
 
-  try {
-    const { data, error } = await supabase.from('contractors').select('*').order('id', { ascending: true });
-    if (!error && data && data.length > 0) {
-      contractorsList = data;
-      source = 'supabase';
-    } else {
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('contractors').select('*').order('id', { ascending: true });
+      if (error) {
+        console.error('[getAllContractors ERROR] Supabase query failed:', error.message);
+        if (isProductionServerless()) {
+          return {
+            success: false,
+            error: 'Database service unavailable: failed to retrieve contractors.',
+            status: 503
+          };
+        }
+        contractorsList = loadFallbackContractors();
+      } else {
+        contractorsList = data || [];
+        source = 'supabase';
+      }
+    } catch (e) {
+      console.error('[getAllContractors EXCEPTION]', e.message || e);
+      if (isProductionServerless()) {
+        return {
+          success: false,
+          error: 'Database service unavailable: failed to retrieve contractors.',
+          status: 503
+        };
+      }
       contractorsList = loadFallbackContractors();
     }
-  } catch (e) {
+  } else {
+    if (isProductionServerless()) {
+      return {
+        success: false,
+        error: 'Database service unavailable: Supabase client not configured.',
+        status: 503
+      };
+    }
     contractorsList = loadFallbackContractors();
   }
 
   return { success: true, source, contractors: contractorsList };
 }
 
+function sanitizeContractorField(val, maxLen = 255) {
+  return String(val == null ? '' : val)
+    .replace(/<[^>]*>/g, '')
+    .replace(/[<>]/g, '')
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLen);
+}
+
 async function saveContractor(contractor) {
-  const fallbackList = loadFallbackContractors();
   const id = contractor.id || Date.now();
-  const index = fallbackList.findIndex(c => String(c.id) === String(id));
 
   const item = {
     id: parseInt(id),
-    name: contractor.name || 'Local Insulation Contractor',
-    badge: contractor.badge || '✓ Verified Partner',
-    stars: parseFloat(contractor.stars) || 4.8,
-    reviews: parseInt(contractor.reviews) || 100,
-    desc: contractor.desc || 'Attic insulation and air sealing specialist.',
-    phone: contractor.phone || '(409) 316-9957',
-    city: contractor.city || 'Houston',
-    zip_codes: contractor.zip_codes || '77001',
+    name: sanitizeContractorField(contractor.name || 'Local Insulation Contractor', 120) || 'Local Insulation Contractor',
+    badge: sanitizeContractorField(contractor.badge || '✓ Verified Partner', 100) || '✓ Verified Partner',
+    stars: Math.min(5, Math.max(0, parseFloat(contractor.stars) || 4.8)),
+    reviews: Math.max(0, parseInt(contractor.reviews, 10) || 100),
+    desc: sanitizeContractorField(contractor.desc || 'Attic insulation and air sealing specialist.', 500) || 'Attic insulation and air sealing specialist.',
+    phone: sanitizeContractorField(contractor.phone || '(877) 720-9104', 40) || '(877) 720-9104',
+    city: sanitizeContractorField(contractor.city || 'Houston', 100) || 'Houston',
+    zip_codes: sanitizeContractorField(contractor.zip_codes || '77001', 500) || '77001',
     is_active: contractor.is_active !== false
   };
 
+  if (supabase) {
+    try {
+      if (contractor.id) {
+        const { data, error } = await supabase.from('contractors').update(item).eq('id', contractor.id).select();
+        if (!error) {
+          if (!data || data.length === 0) {
+            return { success: false, error: 'Contractor not found.', status: 404 };
+          }
+          return { success: true, contractor: data[0], source: 'supabase' };
+        }
+        console.error('[Supabase saveContractor update ERROR]', error.message);
+      } else {
+        const { data, error } = await supabase.from('contractors').insert([item]).select();
+        if (!error) {
+          const inserted = (data && data.length > 0) ? data[0] : item;
+          return { success: true, contractor: inserted, source: 'supabase' };
+        }
+        console.error('[Supabase saveContractor insert ERROR]', error.message);
+      }
+    } catch(e) {
+      console.error('[Supabase saveContractor EXCEPTION]', e.message || e);
+    }
+  }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to save contractor.', status: 503 };
+  }
+
+  const fallbackList = loadFallbackContractors();
+  const index = fallbackList.findIndex(c => String(c.id) === String(id));
   if (index >= 0) {
     fallbackList[index] = item;
   } else {
     fallbackList.unshift(item);
   }
 
-  if (supabase) {
-    try {
-      if (contractor.id) {
-        await supabase.from('contractors').update(item).eq('id', contractor.id);
-      } else {
-        await supabase.from('contractors').insert([item]);
-      }
-    } catch(e) {}
-  }
-
-  saveFallbackContractors(fallbackList);
+  const saved = saveFallbackContractors(fallbackList);
+  if (!saved) return { success: false, error: 'Failed to save contractor to local storage.', status: 500 };
   return { success: true, contractor: item, source: 'fallback' };
 }
 
 async function deleteContractor(id) {
   if (supabase) {
-    try { await supabase.from('contractors').delete().eq('id', id); } catch(e) {}
+    try {
+      const { error } = await supabase.from('contractors').delete().eq('id', id);
+      if (!error) return { success: true, source: 'supabase' };
+      console.error('[Supabase deleteContractor ERROR]', error.message);
+    } catch(e) {
+      console.error('[Supabase deleteContractor EXCEPTION]', e.message || e);
+    }
   }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to delete contractor.', status: 503 };
+  }
+
   const fallbackList = loadFallbackContractors();
   const filtered = fallbackList.filter(c => String(c.id) !== String(id));
-  saveFallbackContractors(filtered);
-  return { success: true };
+  const saved = saveFallbackContractors(filtered);
+  if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+  return { success: true, source: 'fallback' };
 }
 
 // ── Session Token & Rate Limit Helper Functions (Security Fix 2, 3 & Fix 4) ──
 const memoryRateLimits = new Map();
+const memorySessions = new Map();
+const publicWriteLimits = new Map();
 
 async function createSessionToken(ttlMs = 2 * 60 * 60 * 1000) {
   const crypto = require('crypto');
   const token = crypto.randomBytes(32).toString('hex');
-  const expiresAt = new Date(Date.now() + ttlMs).toISOString();
+  const expiresAtMs = Date.now() + ttlMs;
+  const expiresAt = new Date(expiresAtMs).toISOString();
+
+  memorySessions.set(token, expiresAtMs);
 
   if (supabase) {
     try {
@@ -566,6 +893,12 @@ async function createSessionToken(ttlMs = 2 * 60 * 60 * 1000) {
 async function validateSessionToken(token) {
   if (!token) return false;
 
+  const memExpiry = memorySessions.get(token);
+  if (memExpiry) {
+    if (memExpiry > Date.now()) return true;
+    memorySessions.delete(token);
+  }
+
   if (supabase) {
     try {
       const { data, error } = await supabase.from('admin_sessions')
@@ -575,6 +908,7 @@ async function validateSessionToken(token) {
       if (!error && data && data.expires_at) {
         const expires = new Date(data.expires_at).getTime();
         if (expires > Date.now()) {
+          memorySessions.set(token, expires);
           return true;
         }
       }
@@ -583,6 +917,61 @@ async function validateSessionToken(token) {
     }
   }
   return false;
+}
+
+async function checkPublicWriteRateLimit(ip, bucket = 'public', maxPerWindow = 30, windowMs = 15 * 60 * 1000) {
+  const cleanIp = ip ? ip.split(',')[0].trim().replace(/^::ffff:/, '') : '127.0.0.1';
+  const key = `${bucket}:${cleanIp}`.slice(0, 200);
+  const now = Date.now();
+
+  // Prefer durable Supabase counter (shared across serverless instances)
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from('public_write_limits')
+        .select('attempt_count, window_start')
+        .eq('bucket_key', key)
+        .maybeSingle();
+
+      if (!error) {
+        let count = 0;
+        let windowStart = now;
+        if (data && data.window_start) {
+          const startMs = new Date(data.window_start).getTime();
+          if (now - startMs <= windowMs) {
+            count = parseInt(data.attempt_count, 10) || 0;
+            windowStart = startMs;
+          }
+        }
+        count += 1;
+        await supabase.from('public_write_limits').upsert({
+          bucket_key: key,
+          attempt_count: count,
+          window_start: new Date(windowStart).toISOString(),
+          updated_at: new Date(now).toISOString()
+        });
+        publicWriteLimits.set(key, { count, windowStart });
+        if (count > maxPerWindow) {
+          return { limited: true, attemptsLeft: 0 };
+        }
+        return { limited: false, attemptsLeft: Math.max(0, maxPerWindow - count) };
+      }
+    } catch (e) {
+      console.warn('[checkPublicWriteRateLimit] Supabase fallback to memory:', e.message || e);
+    }
+  }
+
+  // Local/memory fallback (dev or if table missing)
+  let record = publicWriteLimits.get(key) || { count: 0, windowStart: now };
+  if (now - record.windowStart > windowMs) {
+    record = { count: 0, windowStart: now };
+  }
+  record.count += 1;
+  publicWriteLimits.set(key, record);
+  if (record.count > maxPerWindow) {
+    return { limited: true, attemptsLeft: 0 };
+  }
+  return { limited: false, attemptsLeft: Math.max(0, maxPerWindow - record.count) };
 }
 
 async function checkIpRateLimit(ip) {
@@ -674,18 +1063,35 @@ async function saveContactMessage(msg) {
   if (supabase) {
     try {
       const { data, error } = await supabase.from('contact_messages').insert([row]).select();
-      if (!error && data && data.length > 0) {
-        return { success: true, message: data[0], source: 'supabase' };
+      if (!error) {
+        const returnedMsg = (data && data.length > 0) ? data[0] : row;
+        return { success: true, message: returnedMsg, source: 'supabase' };
       }
+      console.error('[Supabase saveContactMessage ERROR] Code:', error.code, '| Message:', error.message);
     } catch (err) {
-      console.warn('[saveContactMessage] Supabase insert failed, using fallback:', err.message);
+      console.error('[saveContactMessage] Supabase insert failed:', err.message || err);
     }
+  }
+
+  if (isProductionServerless()) {
+    return {
+      success: false,
+      error: 'Database service unavailable: failed to save contact message.',
+      status: 503
+    };
   }
 
   const fallbackList = loadJsonFile(MESSAGES_FILE);
   const fallbackMsg = { id: msg.id || Date.now(), ...row };
   fallbackList.unshift(fallbackMsg);
-  saveJsonFile(MESSAGES_FILE, fallbackList);
+  const saved = saveJsonFile(MESSAGES_FILE, fallbackList);
+  if (!saved) {
+    return {
+      success: false,
+      error: 'Failed to save contact message in fallback storage.',
+      status: 500
+    };
+  }
   return { success: true, message: fallbackMsg, source: 'fallback' };
 }
 
@@ -700,16 +1106,39 @@ async function getContactMessages(includeDeleted = false) {
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (!error && data) {
-        messagesList = data;
-        source = 'supabase';
-      } else {
+      if (error) {
+        console.error('[getContactMessages ERROR] Supabase query failed:', error.message);
+        if (isProductionServerless()) {
+          return {
+            success: false,
+            error: 'Database service unavailable: failed to retrieve contact messages.',
+            status: 503
+          };
+        }
         messagesList = loadJsonFile(MESSAGES_FILE);
+      } else {
+        messagesList = data || [];
+        source = 'supabase';
       }
     } catch (e) {
+      console.error('[getContactMessages EXCEPTION]', e.message || e);
+      if (isProductionServerless()) {
+        return {
+          success: false,
+          error: 'Database service unavailable: failed to retrieve contact messages.',
+          status: 503
+        };
+      }
       messagesList = loadJsonFile(MESSAGES_FILE);
     }
   } else {
+    if (isProductionServerless()) {
+      return {
+        success: false,
+        error: 'Database service unavailable: Supabase client not configured.',
+        status: 503
+      };
+    }
     messagesList = loadJsonFile(MESSAGES_FILE);
   }
 
@@ -728,42 +1157,76 @@ async function getContactMessages(includeDeleted = false) {
 async function updateContactMessageStatus(id, newStatus) {
   if (supabase) {
     try {
-      await supabase.from('contact_messages').update({ status: newStatus }).eq('id', id);
-    } catch (e) {}
+      const { data, error } = await supabase.from('contact_messages').update({ status: newStatus }).eq('id', id).select();
+      if (!error) {
+        if (!data || data.length === 0) {
+          return { success: false, error: 'Message not found.', status: 404 };
+        }
+        return { success: true, message: data[0], source: 'supabase' };
+      }
+      console.error('[Supabase updateContactMessageStatus ERROR]', error.message);
+    } catch (e) {
+      console.error('[Supabase updateContactMessageStatus EXCEPTION]', e.message || e);
+    }
+  }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to update message status.', status: 503 };
   }
 
   const list = loadJsonFile(MESSAGES_FILE);
   const item = list.find(m => String(m.id) === String(id));
   if (item) {
     item.status = newStatus;
-    saveJsonFile(MESSAGES_FILE, list);
-    return { success: true, message: item };
+    const saved = saveJsonFile(MESSAGES_FILE, list);
+    if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+    return { success: true, message: item, source: 'fallback' };
   }
-  return { success: true };
+  return { success: false, error: 'Message not found.', status: 404 };
 }
 
 async function deleteContactMessage(id, permanent = false) {
   if (permanent) {
     if (supabase) {
-      try { await supabase.from('contact_messages').delete().eq('id', id); } catch (e) {}
+      try {
+        const { error } = await supabase.from('contact_messages').delete().eq('id', id);
+        if (!error) return { success: true, permanent: true, source: 'supabase' };
+        console.error('[Supabase deleteContactMessage permanent ERROR]', error.message);
+      } catch (e) {
+        console.error('[Supabase deleteContactMessage EXCEPTION]', e.message || e);
+      }
     }
-    const list = loadJsonFile(MESSAGES_FILE).filter(m => String(m.id) !== String(id));
-    saveJsonFile(MESSAGES_FILE, list);
-    return { success: true, permanent: true };
   } else {
     if (supabase) {
       try {
-        await supabase.from('contact_messages').update({ deleted: true, deleted_at: new Date().toISOString().replace('T', ' ').substring(0, 19) }).eq('id', id);
-      } catch (e) {}
+        const { error } = await supabase.from('contact_messages').update({ deleted: true, deleted_at: new Date().toISOString().replace('T', ' ').substring(0, 19) }).eq('id', id);
+        if (!error) return { success: true, soft: true, source: 'supabase' };
+        console.error('[Supabase deleteContactMessage soft ERROR]', error.message);
+      } catch (e) {
+        console.error('[Supabase deleteContactMessage EXCEPTION]', e.message || e);
+      }
     }
+  }
+
+  if (isProductionServerless()) {
+    return { success: false, error: 'Database service unavailable: failed to delete contact message.', status: 503 };
+  }
+
+  if (permanent) {
+    const list = loadJsonFile(MESSAGES_FILE).filter(m => String(m.id) !== String(id));
+    const saved = saveJsonFile(MESSAGES_FILE, list);
+    if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
+    return { success: true, permanent: true, source: 'fallback' };
+  } else {
     const list = loadJsonFile(MESSAGES_FILE);
     const item = list.find(m => String(m.id) === String(id));
     if (item) {
       item.deleted = true;
       item.deleted_at = new Date().toISOString().replace('T', ' ').substring(0, 19);
-      saveJsonFile(MESSAGES_FILE, list);
+      const saved = saveJsonFile(MESSAGES_FILE, list);
+      if (!saved) return { success: false, error: 'Failed to update local storage.', status: 500 };
     }
-    return { success: true, soft: true };
+    return { success: true, soft: true, source: 'fallback' };
   }
 }
 
@@ -792,5 +1255,7 @@ module.exports = {
   validateSessionToken,
   checkIpRateLimit,
   recordFailedLoginAttempt,
-  resetLoginAttempts
+  resetLoginAttempts,
+  checkPublicWriteRateLimit,
+  isProductionServerless
 };

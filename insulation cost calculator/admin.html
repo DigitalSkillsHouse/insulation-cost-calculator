@@ -1580,7 +1580,7 @@
           </div>
           <div>
             <label class="block font-bold mb-1" style="color:var(--text-muted);">Phone</label>
-            <input type="text" id="cPhone" value="(409) 316-9957"
+            <input type="text" id="cPhone" value="(877) 720-9104"
               class="w-full rounded-lg px-3 py-2 outline-none transition-all admin-input">
           </div>
         </div>
@@ -1615,6 +1615,8 @@
     let currentView = 'dashboard';
     let allLeads = [];
     let allPhoneClicks = [];
+    let leadsLoaded = false; // true once telemetry (or a manual refresh) has populated allLeads
+    let phoneClicksLoaded = false; // true once telemetry (or a manual refresh) has populated allPhoneClicks
     let allContractors = [];
     let allDeletedItems = [];
     let allContactMessages = [];
@@ -1664,14 +1666,15 @@
     // ── Login / Logout ───────────────────────────────────────────────────────
     function handleLogin(e) {
       e.preventDefault();
+      const user = (document.getElementById('user')?.value || '').trim();
       const pass = (document.getElementById('pass')?.value || '').trim();
       const errEl = document.getElementById('loginError');
       const errMsg = document.getElementById('loginErrorMsg');
       const btn = document.getElementById('loginSubmitBtn');
 
-      if (!pass) {
+      if (!user || !pass) {
         if (errEl) errEl.classList.remove('hidden');
-        if (errMsg) errMsg.textContent = 'Please enter your password.';
+        if (errMsg) errMsg.textContent = 'Please enter your username and password.';
         return;
       }
 
@@ -1681,7 +1684,7 @@
       fetch('/api/leads?action=login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pass })
+        body: JSON.stringify({ user, pass })
       })
       .then(r => r.json())
       .then(data => {
@@ -1709,6 +1712,8 @@
       currentPass = '';
       allLeads = [];
       allPhoneClicks = [];
+      leadsLoaded = false;
+      phoneClicksLoaded = false;
       allContractors = [];
       allDeletedItems = [];
       document.body.classList.add('not-logged-in');
@@ -1832,6 +1837,11 @@
           if (data && data.success) {
             checkFallbackStatus(data);
             dashboardTelemetry = data;
+            // Pre-populate lead/click caches so tab switches skip redundant fetches
+            allLeads = data.leads || [];
+            allPhoneClicks = data.clicks || [];
+            leadsLoaded = true;
+            phoneClicksLoaded = true;
             renderDashboardTelemetry(data);
           } else {
             showToast(data.error || 'Failed to load telemetry data.', 'error');
@@ -1869,8 +1879,8 @@
             <div class="ranked-item-row">
               <div class="rank-box">${idx + 1}</div>
               <div class="rank-meta">
-                <div class="rank-page-title">${capitalizeWords(pageTitle)}</div>
-                <div class="rank-page-url">${page}</div>
+                <div class="rank-page-title">${escapeHtml(capitalizeWords(pageTitle))}</div>
+                <div class="rank-page-url">${escapeHtml(page)}</div>
               </div>
               <div class="rank-bar-bg">
                 <div class="rank-bar-fill-purple" style="width:${pct}%;"></div>
@@ -1897,8 +1907,8 @@
             <div class="ranked-item-row">
               <div class="rank-box">${idx + 1}</div>
               <div class="rank-meta">
-                <div class="rank-page-title">${capitalizeWords(pageTitle)}</div>
-                <div class="rank-page-url">${page}</div>
+                <div class="rank-page-title">${escapeHtml(capitalizeWords(pageTitle))}</div>
+                <div class="rank-page-url">${escapeHtml(page)}</div>
               </div>
               <div class="rank-bar-bg">
                 <div class="rank-bar-fill-green" style="width:${pct}%;"></div>
@@ -1915,8 +1925,9 @@
     }
 
     // ── FORM LEADS DATA & RENDERING ──────────────────────────────────────────
-    function loadLeads() {
+    function loadLeads(force = false) {
       if (!currentPass) return;
+      if (leadsLoaded && !force) { filterLeadsTable(); return; }
       fetch('/api/leads?action=get_leads', {
         headers: { 'Authorization': 'Bearer ' + currentPass }
       })
@@ -1928,6 +1939,7 @@
           if (data && data.success) {
             checkFallbackStatus(data);
             allLeads = data.leads || [];
+            leadsLoaded = true;
             filterLeadsTable();
           } else {
             showToast(data.error || 'Failed to load form leads.', 'error');
@@ -1943,8 +1955,9 @@
     // Must match CONFIG.SOURCE_PAGE in chrome-extension/src/core/config.js
     const EXTENSION_SOURCE = 'Chrome Extension';
 
-    function loadExtensionLeads() {
+    function loadExtensionLeads(force = false) {
       if (!currentPass) return;
+      if (leadsLoaded && !force) { filterExtLeadsTable(); return; }
       fetch('/api/leads?action=get_leads', {
         headers: { 'Authorization': 'Bearer ' + currentPass }
       })
@@ -1956,6 +1969,7 @@
           if (data && data.success) {
             checkFallbackStatus(data);
             allLeads = data.leads || [];
+            leadsLoaded = true;
             filterExtLeadsTable();
           } else {
             showToast((data && data.error) || 'Failed to load extension leads.', 'error');
@@ -2053,8 +2067,9 @@
     // ── Mobile App Leads (Flutter app submissions) ───────────────────────────
     const APP_SOURCE = 'Flutter Mobile App';
 
-    function loadAppLeads() {
+    function loadAppLeads(force = false) {
       if (!currentPass) return;
+      if (leadsLoaded && !force) { filterAppLeadsTable(); return; }
       fetch('/api/leads?action=get_leads', {
         headers: { 'Authorization': 'Bearer ' + currentPass }
       })
@@ -2066,6 +2081,7 @@
           if (data && data.success) {
             checkFallbackStatus(data);
             allLeads = data.leads || [];
+            leadsLoaded = true;
             filterAppLeadsTable();
           } else {
             showToast((data && data.error) || 'Failed to load app leads.', 'error');
@@ -2208,7 +2224,7 @@
         const tr = document.createElement('tr');
         tr.className = 'admin-table-row';
 
-        let statusBadge = `<span class="status-badge-blue">${l.status || 'Contacted'}</span>`;
+        let statusBadge = `<span class="status-badge-blue">${escapeHtml(l.status || 'Contacted')}</span>`;
         if (l.status === 'New') statusBadge = `<span class="status-badge-amber">New</span>`;
         if (l.status === 'Closed') statusBadge = `<span class="status-badge-slate">Closed</span>`;
 
@@ -2276,8 +2292,9 @@
     }
 
     // ── PHONE CLICKS DATA & RENDERING ────────────────────────────────────────
-    function loadPhoneClicks() {
+    function loadPhoneClicks(force = false) {
       if (!currentPass) return;
+      if (phoneClicksLoaded && !force) { filterPhoneClicksTable(); return; }
       fetch('/api/leads?action=get_phone_clicks', {
         headers: { 'Authorization': 'Bearer ' + currentPass }
       })
@@ -2289,6 +2306,7 @@
           if (data && data.success) {
             checkFallbackStatus(data);
             allPhoneClicks = data.clicks || [];
+            phoneClicksLoaded = true;
             filterPhoneClicksTable();
           } else {
             showToast(data.error || 'Failed to load phone clicks.', 'error');
@@ -2365,7 +2383,7 @@
               </svg>
               ${escapeHtml(c.button || 'Call Now')}
             </div>
-            <div class="text-[11px] mt-0.5" style="color:var(--text-dim);">Dialed: ${escapeHtml(c.dialed || '+1 409-316-9957')}</div>
+            <div class="text-[11px] mt-0.5" style="color:var(--text-dim);">Dialed: ${escapeHtml(c.dialed || '+1 877-720-9104')}</div>
           </td>
           <td class="py-4 px-6 whitespace-nowrap">
             <div class="font-semibold" style="color:var(--text-secondary);">${escapeHtml(locationText)} <span style="color:var(--text-dim);">${escapeHtml(ipText)}</span></div>
@@ -2407,6 +2425,7 @@
       .then(data => {
         if (data && data.success) {
           allPhoneClicks = allPhoneClicks.filter(c => String(c.id) !== String(id));
+          phoneClicksLoaded = false;
           filterPhoneClicksTable();
           showToast('Phone click moved to Trash Bin');
         } else {
@@ -2527,7 +2546,7 @@
       document.getElementById('cZips').value = '';
       document.getElementById('cStars').value = '4.8';
       document.getElementById('cReviews').value = '100';
-      document.getElementById('cPhone').value = '(409) 316-9957';
+      document.getElementById('cPhone').value = '(877) 720-9104';
       document.getElementById('cDesc').value = '';
       document.getElementById('contractorModal').classList.remove('hidden');
     }
@@ -2564,7 +2583,7 @@
         zip_codes: document.getElementById('cZips').value.trim(),
         stars: parseFloat(document.getElementById('cStars').value) || 4.8,
         reviews: parseInt(document.getElementById('cReviews').value) || 100,
-        phone: document.getElementById('cPhone').value.trim() || '(409) 316-9957',
+        phone: document.getElementById('cPhone').value.trim() || '(877) 720-9104',
         desc: document.getElementById('cDesc').value.trim()
       };
 
@@ -2683,7 +2702,7 @@
           `;
         } else {
           detailsHtml = `
-            <div class="font-bold table-primary-text text-sm">${escapeHtml(item.button || 'Call Now')} (${escapeHtml(item.dialed || '+1 409-316-9957')})</div>
+            <div class="font-bold table-primary-text text-sm">${escapeHtml(item.button || 'Call Now')} (${escapeHtml(item.dialed || '+1 877-720-9104')})</div>
             <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">${escapeHtml(item.city || 'Houston')}, ${escapeHtml(item.region || 'Texas')} (IP: ${escapeHtml(item.ip || '')})</div>
           `;
         }
@@ -2733,6 +2752,11 @@
       .then(data => {
         if (data && data.success) {
           allDeletedItems = allDeletedItems.filter(i => !(i.item_type === type && String(i.id) === String(id)));
+          if (type === 'lead') {
+            leadsLoaded = false;
+          } else {
+            phoneClicksLoaded = false;
+          }
           updateDeletedCounts();
           renderDeletedTable();
           showToast(`Item restored back to active list`);
@@ -2780,6 +2804,8 @@
       let item = null;
       if (type === 'lead') {
         item = allLeads.find(l => String(l.id) === String(id));
+      } else if (type === 'message') {
+        item = allContactMessages.find(m => String(m.id) === String(id));
       } else {
         item = allPhoneClicks.find(c => String(c.id) === String(id));
       }
@@ -2792,8 +2818,7 @@
       const ctrlEl  = document.getElementById('modalStatusControl');
 
       if (type === 'message') {
-        const msg = allContactMessages.find(m => String(m.id) === String(id));
-        if (!msg) return;
+        const msg = item;
         badgeEl.textContent = 'Contact Inquiry';
         badgeEl.style.color = '#10B981';
         titleEl.textContent = msg.name || 'Message #' + msg.id;
@@ -2921,7 +2946,7 @@
             </div>
             <div>
               <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Dialed Number Target</span>
-              <span class="text-sm font-bold text-blue-400 font-mono-nums">${escapeHtml(item.dialed || '+1 409-316-9957')}</span>
+              <span class="text-sm font-bold text-blue-400 font-mono-nums">${escapeHtml(item.dialed || '+1 877-720-9104')}</span>
             </div>
             <div>
               <span class="text-[11px] block font-bold" style="color:var(--text-muted);">Timestamp</span>

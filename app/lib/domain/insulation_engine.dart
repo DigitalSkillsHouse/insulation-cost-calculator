@@ -279,8 +279,8 @@ class InsulationEngine {
     );
   }
 
-  static const String _supabaseUrl = 'https://lvrtjmabwgjaqbgddtay.supabase.co';
-  static const String _supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx2cnRqbWFid2dqYXFiZ2RkdGF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0OTc4MTYsImV4cCI6MjEwNDA3MzgxNn0.jXjF-ue_aJzsFgBvNnzXb4fd7rLTvgPekzojnKbLS60';
+  static const String _leadsApiUrl =
+      'https://insulationcostcalculator.com/api/leads?action=save_lead';
 
   static Future<bool> submitLeadToSupabase(Map<String, dynamic> rawPayload) async {
     try {
@@ -289,51 +289,63 @@ class InsulationEngine {
         'airseal': 'Air Sealing',
         'radiant': 'Radiant Barrier',
       };
-      
+
       final rawAddons = rawPayload['addons'];
-      String addonsStr = 'None';
+      List<String> addonsList = <String>[];
       if (rawAddons is List && rawAddons.isNotEmpty) {
-        addonsStr = rawAddons.map((k) => addonKeyLabels[k.toString()] ?? k.toString()).join(', ');
-      } else if (rawAddons is String && rawAddons.isNotEmpty) {
-        addonsStr = rawAddons;
+        addonsList = rawAddons
+            .map((k) => addonKeyLabels[k.toString()] ?? k.toString())
+            .toList();
+      } else if (rawAddons is String &&
+          rawAddons.isNotEmpty &&
+          rawAddons != 'None') {
+        addonsList = [rawAddons];
       }
 
       final intSqft = (rawPayload['sqft'] is num) ? (rawPayload['sqft'] as num).round() : 0;
+      final name = (rawPayload['name'] ?? '').toString().trim();
+      final phone = (rawPayload['phone'] ?? '').toString().trim();
+      if (name.length < 2 || phone.replaceAll(RegExp(r'\D'), '').length < 7) {
+        debugPrint('Lead API rejected locally: name/phone required');
+        return false;
+      }
 
       final cleanPayload = {
-        'name': (rawPayload['name'] ?? 'Anonymous').toString().trim(),
-        'phone': (rawPayload['phone'] ?? 'N/A').toString().trim(),
-        'email': (rawPayload['email'] ?? '').toString().trim().isEmpty ? 'N/A' : rawPayload['email'].toString().trim(),
+        'name': name,
+        'phone': phone,
+        'email': (rawPayload['email'] ?? '').toString().trim().isEmpty
+            ? 'N/A'
+            : rawPayload['email'].toString().trim(),
         'service': rawPayload['service']?.toString() ?? 'attic',
         'material': rawPayload['material']?.toString() ?? 'fiberglass',
         'sqft': intSqft,
         'rval': rawPayload['rval']?.toString() ?? 'R-38',
-        'addons': addonsStr,
+        'addons': addonsList,
         'est_range': rawPayload['est_range']?.toString() ?? '',
         'zip': rawPayload['zip']?.toString() ?? '77001',
         'source_page': 'Flutter Mobile App',
         'source_url': 'app://insulation-calculator',
-        'status': 'New',
       };
 
-      final response = await http.post(
-        Uri.parse('$_supabaseUrl/rest/v1/leads'),
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': _supabaseAnonKey,
-          'Authorization': 'Bearer $_supabaseAnonKey',
-          'Prefer': 'return=minimal',
-        },
-        body: jsonEncode(cleanPayload),
-      ).timeout(const Duration(seconds: 10));
-      
-      debugPrint('Supabase Lead Submission Response Status: ${response.statusCode}');
+      final response = await http
+          .post(
+            Uri.parse(_leadsApiUrl),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode(cleanPayload),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      debugPrint('Lead API Response Status: ${response.statusCode}');
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        debugPrint('Supabase HTTP Error ${response.statusCode}: ${response.body}');
+        debugPrint('Lead API HTTP Error ${response.statusCode}: ${response.body}');
+        return false;
       }
-      return response.statusCode >= 200 && response.statusCode < 300;
+      final decoded = jsonDecode(response.body);
+      if (decoded is Map && decoded['success'] == true) return true;
+      debugPrint('Lead API logical failure: ${response.body}');
+      return false;
     } catch (e) {
-      debugPrint('Supabase exception: $e');
+      debugPrint('Lead API exception: $e');
       return false;
     }
   }

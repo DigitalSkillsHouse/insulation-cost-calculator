@@ -11,21 +11,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Send Keep-Alive Heartbeat to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "ERROR: secrets.SUPABASE_URL and secrets.SUPABASE_KEY must be set. Refusing hardcoded key fallback."
+            exit 1
+          fi
+
           echo "Sending heartbeat to Supabase project..."
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            -H "apikey: ${{ secrets.SUPABASE_KEY || 'sb_publishable_0OK-SUsWqTHvsvCJJXZKCA_-tGG7idw' }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_KEY || 'sb_publishable_0OK-SUsWqTHvsvCJJXZKCA_-tGG7idw' }}" \
-            "https://lvrtjmabwgjaqbgddtay.supabase.co/rest/v1/")
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}" \
+            "${SUPABASE_URL%/}/rest/v1/")
           echo "Supabase REST API Response Code: $STATUS"
-          
+
           AUTH_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            -H "apikey: ${{ secrets.SUPABASE_KEY || 'sb_publishable_0OK-SUsWqTHvsvCJJXZKCA_-tGG7idw' }}" \
-            "https://lvrtjmabwgjaqbgddtay.supabase.co/auth/v1/health")
+            -H "apikey: ${SUPABASE_KEY}" \
+            "${SUPABASE_URL%/}/auth/v1/health")
           echo "Supabase Auth Health Response Code: $AUTH_STATUS"
-          
+
           if [ "$AUTH_STATUS" -eq 200 ] || [ "$STATUS" -lt 500 ]; then
             echo "Heartbeat successful. Supabase inactivity timer reset!"
           else
             echo "Warning: Heartbeat check received unexpected code."
+            exit 1
           fi

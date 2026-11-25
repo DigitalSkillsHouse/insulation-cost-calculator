@@ -4,6 +4,18 @@ const SUPABASE_URL = 'https://lvrtjmabwgjaqbgddtay.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx2cnRqbWFid2dqYXFiZ2RkdGF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0OTc4MTYsImV4cCI6MjEwNDA3MzgxNn0.jXjF-ue_aJzsFgBvNnzXb4fd7rLTvgPekzojnKbLS60';
 
 (function(){
+  // Strip any leftover LeadSmart embed — all calculator pages use the native lead form
+  const lsIframe = document.getElementById('leadsmartIframe');
+  if (lsIframe) {
+    lsIframe.src = 'about:blank';
+    lsIframe.remove();
+  }
+  const lsWrap = document.getElementById('leadsmartStep4Wrap');
+  if (lsWrap) {
+    lsWrap.style.display = 'none';
+    lsWrap.remove();
+  }
+
   const state = {
     step: 0,
     service: null,      // 'attic' | 'spray' | 'blown' | 'commercial'
@@ -356,7 +368,8 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   const navRow = document.getElementById('navRow');
   const backBtn = document.getElementById('backBtn');
   const nextBtn = document.getElementById('nextBtn');
-  const PHONE = '(409) 316-9957';
+  const contactFormWrap = document.getElementById('contactFormWrap');
+  const PHONE = '(877) 720-9104';
 
   const materialOptions = {
     attic: {
@@ -605,40 +618,37 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
   async function submitLeadWithLocation() {
     const activeAddons = Object.keys(state.addons || {}).filter(k => state.addons[k]);
-    
-    // Calculate estimate range for telemetry payload
-    const baseMultMap = { attic: 1.25, spray: 2.85, blown: 1.15, wall: 1.65, commercial: 2.10 };
-    const baseCost = baseMultMap[state.service] || 1.25;
-    const rOpt = document.querySelector(`.opt[data-rval="${state.rval}"]`);
-    const rMult = parseFloat(rOpt ? rOpt.dataset.mult : 1.0);
-    const currMult = state.current === 'topup' ? 0.75 : 1.0;
-    const accMult = state.access === 'tight' ? 1.15 : 1.0;
-    const sqft = state.sqft || 1200;
-
-    let addonLow = 0, addonHigh = 0;
-    if (state.addons.removal) { addonLow += 1.20; addonHigh += 2.20; }
-    if (state.addons.airseal) { addonLow += 0.35; addonHigh += 0.75; }
-    if (state.addons.radiant) { addonLow += 0.75; addonHigh += 1.25; }
-
-    const lowPerSqft = (baseCost * rMult * currMult * accMult) * 0.90 + addonLow;
-    const highPerSqft = (baseCost * rMult * currMult * accMult) * 1.15 + addonHigh;
+    // Use the same engine as the results screen — do not use a separate baseMultMap
+    const r = calculate();
+    const serviceNames = {
+      attic: 'Attic Insulation',
+      spray: 'Spray Foam',
+      blown: 'Blown-In Insulation',
+      wall: 'Wall Insulation',
+      commercial: 'Commercial Insulation'
+    };
+    const materialTitle = (() => {
+      const cfg = materialOptions[state.service];
+      const match = cfg && cfg.options ? cfg.options.find((o) => o.id === state.material) : null;
+      return (match && match.title) || state.material || 'Blown-In';
+    })();
 
     const payload = {
       name: state.name || '',
       phone: state.phone || '',
       email: state.email || '',
-      service: state.service || 'Attic Insulation',
-      material: state.material || 'Blown-In',
-      sqft: sqft,
+      service: serviceNames[state.service] || 'Attic Insulation',
+      material: materialTitle,
+      sqft: r.sqft,
       climate_zone: state.zone ? 'Zone ' + state.zone : '',
       rval: state.rval ? 'R-' + state.rval : 'R-38',
       addons: activeAddons,
-      est_range: "$" + Math.round(lowPerSqft * sqft).toLocaleString() + " – $" + Math.round(highPerSqft * sqft).toLocaleString(),
-      estimatedLow: Math.round(lowPerSqft * sqft),
-      estimatedHigh: Math.round(highPerSqft * sqft),
+      est_range: fmt(r.low) + ' – ' + fmt(r.high),
+      estimatedLow: Math.round(r.low),
+      estimatedHigh: Math.round(r.high),
       zip: state.zip || (zipInput ? zipInput.value.trim() : '') || '',
-      source_page: '/',
-      source_url: '/'
+      source_page: window.location.pathname || '/',
+      source_url: window.location.href || '/'
     };
 
     let errEl = document.getElementById('step4ErrorMsg');
@@ -808,12 +818,15 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
       if (navRow) navRow.style.display = 'none';
 
     } else if (n === 4) {
-      if (navRow) navRow.style.display = 'flex';
+      if (contactFormWrap) contactFormWrap.style.display = 'block';
       if (nextBtn) {
+        nextBtn.style.display = 'inline-flex';
         nextBtn.textContent = 'See my estimate';
         nextBtn.disabled = false;
       }
+      if (navRow) navRow.style.display = 'flex';
     } else {
+      if (nextBtn) nextBtn.style.display = 'inline-flex';
       if (navRow) navRow.style.display = 'flex';
       if (nextBtn) {
         nextBtn.textContent = 'Continue';
@@ -837,7 +850,6 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
       if (state.step === 4) {
         if (!validateContactStep()) return;
         nextBtn.disabled = true;
-        const origText = nextBtn.textContent;
         nextBtn.textContent = 'Submitting...';
         const ok = await submitLeadWithLocation();
         if (ok) {
@@ -982,6 +994,93 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   // Expose goToStep globally so Step 6 back buttons work
   window.goToStep = goToStep;
 
+  function toTelHref(phone) {
+    const raw = String(phone || '').trim();
+    if (!raw) return 'tel:+18777209104';
+    if (raw.startsWith('+')) {
+      const cleaned = raw.replace(/[^\d+]/g, '');
+      return cleaned.length >= 8 ? 'tel:' + cleaned : 'tel:+18777209104';
+    }
+    const digits = raw.replace(/\D/g, '');
+    return digits.length >= 7 ? 'tel:+1' + digits : 'tel:+18777209104';
+  }
+
+  function renderContractorCards(container, contractors) {
+    if (!container) return;
+    container.textContent = '';
+    const frag = document.createDocumentFragment();
+    (contractors || []).forEach((c) => {
+      const name = String(c.name || 'Local Contractor');
+      const badge = String(c.badge || '✓ Verified Partner');
+      const desc = String(c.desc || '');
+      const stars = Number(c.stars) || 4.8;
+      const reviews = parseInt(c.reviews, 10) || 80;
+      const tel = toTelHref(c.phone);
+
+      const card = document.createElement('div');
+      card.className = 'business-card';
+
+      const header = document.createElement('div');
+      header.className = 'business-header';
+      const nameEl = document.createElement('div');
+      nameEl.className = 'business-name';
+      nameEl.textContent = name;
+      const badgeEl = document.createElement('span');
+      badgeEl.className = 'verified-badge';
+      badgeEl.textContent = badge;
+      header.appendChild(nameEl);
+      header.appendChild(badgeEl);
+
+      const rating = document.createElement('div');
+      rating.className = 'business-rating';
+      const starEl = document.createElement('span');
+      starEl.className = 'business-stars';
+      starEl.textContent = '★★★★★';
+      const meta = document.createElement('span');
+      meta.textContent = stars + ' (' + reviews + ' reviews)';
+      rating.appendChild(starEl);
+      rating.appendChild(meta);
+
+      const descEl = document.createElement('p');
+      descEl.className = 'business-desc';
+      descEl.textContent = desc;
+
+      const cta = document.createElement('div');
+      cta.className = 'business-cta-row';
+
+      const callLink = document.createElement('a');
+      callLink.href = tel;
+      callLink.className = 'btn btn-ghost';
+      callLink.style.border = '1px solid var(--border)';
+      callLink.textContent = 'Call Contractor';
+      callLink.addEventListener('click', () => {
+        if (typeof trackPhoneClick === 'function') {
+          trackPhoneClick(tel.replace(/^tel:/, ''), window.location.pathname, 'Call Contractor (' + name + ')');
+        }
+      });
+
+      const bidBtn = document.createElement('button');
+      bidBtn.type = 'button';
+      bidBtn.className = 'btn btn-primary';
+      bidBtn.style.textAlign = 'center';
+      bidBtn.textContent = 'Request Free Bid';
+      bidBtn.addEventListener('click', () => {
+        if (typeof window.openContractorSite === 'function') {
+          window.openContractorSite(bidBtn, name);
+        }
+      });
+
+      cta.appendChild(callLink);
+      cta.appendChild(bidBtn);
+      card.appendChild(header);
+      card.appendChild(rating);
+      card.appendChild(descEl);
+      card.appendChild(cta);
+      frag.appendChild(card);
+    });
+    container.appendChild(frag);
+  }
+
   function showContractorsByZip(zip) {
     const servedView = document.getElementById('contractorServedView');
     const unservedView = document.getElementById('unservedZipLeadCard');
@@ -1029,12 +1128,17 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     if (cfZipEl) cfZipEl.textContent = zip;
 
     // Show loading skeleton while fetching from Supabase / API
-    bizGrid.innerHTML = `
-      <div style="grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted);">
-        <div style="display: inline-block; width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 12px;"></div>
-        <p style="margin: 0; font-weight: 500;">Searching verified contractors in ${cityName} (${zip})...</p>
-      </div>
-    `;
+    bizGrid.textContent = '';
+    const loadingWrap = document.createElement('div');
+    loadingWrap.style.cssText = 'grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted);';
+    const spinner = document.createElement('div');
+    spinner.style.cssText = 'display: inline-block; width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 12px;';
+    const loadingText = document.createElement('p');
+    loadingText.style.cssText = 'margin: 0; font-weight: 500;';
+    loadingText.textContent = 'Searching verified contractors in ' + cityName + ' (' + zip + ')...';
+    loadingWrap.appendChild(spinner);
+    loadingWrap.appendChild(loadingText);
+    bizGrid.appendChild(loadingWrap);
 
     goToStep(6);
 
@@ -1052,57 +1156,40 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
               badge: '✓ Top Rated 2026',
               stars: 4.9, reviews: 142,
               desc: `Specializing in blown-in fiberglass, cellulose top-ups, and thorough attic air sealing for ${cityName} homeowners. Active in ZIP ${zip}.`,
-              phone: '(409) 316-9957'
+              phone: '(877) 720-9104'
             },
             {
               name: `USA Insulation ${cityName}`,
               badge: '✓ Verified Partner',
               stars: 4.8, reviews: 118,
               desc: `Certified spray foam specialists. Encapsulates roof decks and seals air leaks to cut high summer AC costs. Serving ZIP ${zip}.`,
-              phone: '(409) 316-9957'
+              phone: '(877) 720-9104'
             },
             {
               name: `Lone Star Thermal - ${cityName}`,
               badge: '✓ Rebate Specialist',
               stars: 4.9, reviews: 96,
               desc: `CenterPoint & local utility energy efficiency rebate partner. Installing radiant barrier shielding across ${cityName}.`,
-              phone: '(409) 316-9957'
+              phone: '(877) 720-9104'
             },
             {
               name: `${cityName} Attic & Air Sealing Co.`,
               badge: '✓ Master Installer',
               stars: 4.7, reviews: 84,
               desc: `Full attic restoration: old insulation vacuum removal, pest cleanup, and high-density blown-in replacement in ${cityName}.`,
-              phone: '(409) 316-9957'
+              phone: '(877) 720-9104'
             },
             {
               name: `Space City Energy Solutions`,
               badge: '✓ Eco Partner',
               stars: 4.8, reviews: 79,
               desc: `Whole-home energy efficiency experts serving ${cityName} and surrounding ${zip} area with eco-friendly thermal barriers.`,
-              phone: '(409) 316-9957'
+              phone: '(877) 720-9104'
             }
           ];
         }
 
-        const starStr = '★★★★★';
-        bizGrid.innerHTML = contractors.map(c => `
-          <div class="business-card">
-            <div class="business-header">
-              <div class="business-name">${c.name}</div>
-              <span class="verified-badge">${c.badge || '✓ Verified Partner'}</span>
-            </div>
-            <div class="business-rating">
-              <span class="business-stars">${starStr}</span>
-              <span>${c.stars || 4.8} (${c.reviews || 80} reviews)</span>
-            </div>
-            <p class="business-desc">${c.desc || ''}</p>
-            <div class="business-cta-row">
-              <a href="tel:${(c.phone || '(409) 316-9957').replace(/[^\d+]/g, '')}" onclick="trackPhoneClick('${(c.phone || '(409) 316-9957').replace(/[^\d+]/g, '')}', window.location.pathname, 'Call Contractor (${(c.name || '').replace(/'/g, "\\'")})')" class="btn btn-ghost" style="border: 1px solid var(--border);">Call Contractor</a>
-              <button onclick="openContractorSite(this, '${c.name.replace(/'/g, "\\'")}')" class="btn btn-primary" style="text-align:center;">Request Free Bid</button>
-            </div>
-          </div>
-        `).join('');
+        renderContractorCards(bizGrid, contractors);
       })
       .catch(err => {
         console.warn('[Contractors Fetch Error]', err);
@@ -1112,24 +1199,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
           { name: `USA Insulation ${cityName}`, badge: '✓ Verified Partner', stars: 4.8, reviews: 118, desc: `Certified spray foam insulation experts serving ${cityName}.` },
           { name: `Lone Star Thermal - ${cityName}`, badge: '✓ Rebate Specialist', stars: 4.9, reviews: 96, desc: `CenterPoint utility rebate partner in ${cityName}.` }
         ];
-        const starStr = '★★★★★';
-        bizGrid.innerHTML = contractors.map(c => `
-          <div class="business-card">
-            <div class="business-header">
-              <div class="business-name">${c.name}</div>
-              <span class="verified-badge">${c.badge}</span>
-            </div>
-            <div class="business-rating">
-              <span class="business-stars">${starStr}</span>
-              <span>${c.stars} (${c.reviews} reviews)</span>
-            </div>
-            <p class="business-desc">${c.desc}</p>
-            <div class="business-cta-row">
-              <a href="tel:4093169957" onclick="trackPhoneClick('4093169957', window.location.pathname, 'Call Contractor (${c.name.replace(/'/g, "\\'")})')" class="btn btn-ghost" style="border: 1px solid var(--border);">Call Contractor</a>
-              <button onclick="openContractorSite(this, '${c.name.replace(/'/g, "\\'")}')" class="btn btn-primary" style="text-align:center;">Request Free Bid</button>
-            </div>
-          </div>
-        `).join('');
+        renderContractorCards(bizGrid, contractors);
       });
   }
 
@@ -1253,45 +1323,47 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   // Global action handler for contractor bid request buttons
   window.openContractorSite = function(btn, contractorName) {
     if (btn) {
-      btn.innerText = '✓ Bid Requested';
+      btn.textContent = '✓ Bid Requested';
       btn.disabled = true;
       btn.style.background = '#166534';
       btn.style.borderColor = '#166534';
     }
-    const name = contractorName || 'the contractor';
+    const name = String(contractorName || 'the contractor');
     if (typeof showToast === 'function') {
-      showToast(`Estimate request sent to ${name}. A representative will contact you shortly.`, 'success');
+      showToast('Estimate request sent to ' + name + '. A representative will contact you shortly.', 'success');
     }
 
-    // Save formal lead with contractor attribution
-    const serviceNames = { attic: 'Attic Insulation', spray: 'Spray Foam', blown: 'Blown-In Insulation', commercial: 'Commercial Insulation' };
-    const leadPayload = {
-      name: state.name || 'Anonymous User',
-      phone: state.phone || 'N/A',
-      email: state.email || 'N/A',
-      service: serviceNames[state.service] || 'Attic Insulation',
-      material: state.material || 'Blown-In',
-      sqft: state.sqft || 0,
-      rval: state.rval ? 'R-' + state.rval : 'R-38',
-      zip: state.zip || '',
-      source_page: `Bid Request: ${name}`,
-      source_url: window.location.href,
-      status: 'New'
-    };
+    // Save formal lead only when Step 4 already captured real contact details
+    const hasContact = !!(state.name && state.name.length >= 2 && state.phone && String(state.phone).replace(/\D/g, '').length >= 7);
+    if (hasContact) {
+      const serviceNames = { attic: 'Attic Insulation', spray: 'Spray Foam', blown: 'Blown-In Insulation', wall: 'Wall Insulation', commercial: 'Commercial Insulation' };
+      const leadPayload = {
+        name: state.name,
+        phone: state.phone,
+        email: state.email || 'N/A',
+        service: serviceNames[state.service] || 'Attic Insulation',
+        material: state.material || 'Blown-In',
+        sqft: state.sqft || 0,
+        rval: state.rval ? 'R-' + state.rval : 'R-38',
+        zip: state.zip || '',
+        source_page: 'Bid Request: ' + name,
+        source_url: window.location.href
+      };
 
-    fetch('/api/leads?action=save_lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(leadPayload)
-    }).catch(err => console.warn('[Request Bid Lead Submit]', err));
+      fetch('/api/leads?action=save_lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(leadPayload)
+      }).catch(err => console.warn('[Request Bid Lead Submit]', err));
+    }
 
     // Record bid request telemetry
     fetch('/api/leads?action=save_phone_click', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        phone: '+1 409-316-9957',
-        dialed: '+1 409-316-9957',
+        phone: '+18777209104',
+        dialed: '+18777209104',
         button: 'Request Free Bid: ' + name,
         source_page: window.location.pathname,
         source_url: window.location.href,

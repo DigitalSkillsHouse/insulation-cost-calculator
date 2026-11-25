@@ -53,9 +53,9 @@ DROP POLICY IF EXISTS "Allow anonymous select" ON public.leads;
 DROP POLICY IF EXISTS "Allow anonymous update" ON public.leads;
 DROP POLICY IF EXISTS "Allow anonymous delete" ON public.leads;
 
--- SECURITY FIX 1: Keep ONLY INSERT policy for anon/authenticated (public calculator lead submission).
--- SELECT, UPDATE, DELETE are restricted to server-side backend operations (service role).
-CREATE POLICY "Allow anonymous insert" ON public.leads FOR INSERT TO anon, authenticated WITH CHECK (true);
+-- SECURITY FIX 1b (Phase 1): Close anon INSERT. All lead writes go through /api/leads (service role).
+-- Do NOT recreate an anon INSERT policy. Clients (web/extension/Flutter) must use the API.
+DROP POLICY IF EXISTS "Allow anonymous insert" ON public.leads;
 
 -- ------------------------------------------------------------------------------
 -- 2. CONTRACTORS TABLE
@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS public.contractors (
   stars NUMERIC(2,1) DEFAULT 4.8,
   reviews INTEGER DEFAULT 100,
   "desc" TEXT,
-  phone VARCHAR(50) DEFAULT '(409) 316-9957',
+  phone VARCHAR(50) DEFAULT '(877) 720-9104',
   city VARCHAR(100) NOT NULL,
   zip_codes TEXT NOT NULL,
   is_active BOOLEAN DEFAULT true
@@ -114,6 +114,19 @@ ALTER TABLE public.login_attempts ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Allow service role all login_attempts" ON public.login_attempts;
 CREATE POLICY "Allow service role all login_attempts" ON public.login_attempts FOR ALL TO service_role USING (true) WITH CHECK (true);
 
+-- Durable public write rate limits (shared across serverless instances)
+CREATE TABLE IF NOT EXISTS public.public_write_limits (
+  bucket_key VARCHAR(200) PRIMARY KEY,
+  attempt_count INTEGER DEFAULT 1,
+  window_start TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE public.public_write_limits ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow service role all public_write_limits" ON public.public_write_limits;
+CREATE POLICY "Allow service role all public_write_limits" ON public.public_write_limits FOR ALL TO service_role USING (true) WITH CHECK (true);
+
 -- ------------------------------------------------------------------------------
 -- 3. SEED DUMMY CONTRACTORS DATA FOR HOUSTON & METRO CITIES
 -- ------------------------------------------------------------------------------
@@ -121,30 +134,30 @@ CREATE POLICY "Allow service role all login_attempts" ON public.login_attempts F
 TRUNCATE TABLE public.contractors RESTART IDENTITY;
 
 INSERT INTO public.contractors (name, badge, stars, reviews, "desc", phone, city, zip_codes, is_active) VALUES
-('Galveston Bay Insulation Co.', '✓ Verified Partner', 4.9, 142, 'Specializing in blown-in fiberglass, spray foam, and attic air sealing for Galveston Island and coastal homes. Built for gulf humidity.', '(409) 316-9957', 'Galveston', '77550, 77551, 77552, 77553, 77554, 77555, 77556', true),
-('USA Insulation Galveston', '✓ Master Installer', 4.8, 118, 'Certified spray foam specialists. Encapsulates roof decks and seals coastal air leaks to reduce summer AC energy bills.', '(409) 316-9957', 'Galveston', '77550, 77551, 77554, 77539, 77568', true),
-('Island Thermal Barriers', '✓ Rebate Specialist', 4.9, 96, 'CenterPoint energy rebate partner. Installing radiant barrier shielding and high-density blown insulation in Galveston County.', '(409) 316-9957', 'Galveston', '77550, 77551, 77573, 77510', true),
-('Coastal Air Sealing & Insulation', '✓ Eco Partner', 4.7, 84, 'Full attic restoration: old insulation vacuum removal, sanitation, and high-performance cellulose blown-in replacement.', '(409) 316-9957', 'Galveston', '77550, 77552, 77590, 77591', true),
-('Gulf Coast Energy Solutions', '✓ Top Rated 2026', 4.8, 79, 'Whole-home insulation experts serving Galveston and surrounding coastal areas with mold-resistant energy barriers.', '(409) 316-9957', 'Galveston', '77550, 77554, 77539', true),
+('Galveston Bay Insulation Co.', '✓ Verified Partner', 4.9, 142, 'Specializing in blown-in fiberglass, spray foam, and attic air sealing for Galveston Island and coastal homes. Built for gulf humidity.', '(877) 720-9104', 'Galveston', '77550, 77551, 77552, 77553, 77554, 77555, 77556', true),
+('USA Insulation Galveston', '✓ Master Installer', 4.8, 118, 'Certified spray foam specialists. Encapsulates roof decks and seals coastal air leaks to reduce summer AC energy bills.', '(877) 720-9104', 'Galveston', '77550, 77551, 77554, 77539, 77568', true),
+('Island Thermal Barriers', '✓ Rebate Specialist', 4.9, 96, 'CenterPoint energy rebate partner. Installing radiant barrier shielding and high-density blown insulation in Galveston County.', '(877) 720-9104', 'Galveston', '77550, 77551, 77573, 77510', true),
+('Coastal Air Sealing & Insulation', '✓ Eco Partner', 4.7, 84, 'Full attic restoration: old insulation vacuum removal, sanitation, and high-performance cellulose blown-in replacement.', '(877) 720-9104', 'Galveston', '77550, 77552, 77590, 77591', true),
+('Gulf Coast Energy Solutions', '✓ Top Rated 2026', 4.8, 79, 'Whole-home insulation experts serving Galveston and surrounding coastal areas with mold-resistant energy barriers.', '(877) 720-9104', 'Galveston', '77550, 77554, 77539', true),
 
-('Houston Insulation Pros', '✓ Top Rated 2026', 4.9, 215, 'Premier attic insulation contractor in Central Houston. Blown fiberglass, air sealing, and radiant barrier installations.', '(409) 316-9957', 'Houston', '77001, 77002, 77003, 77004, 77005, 77006, 77007, 77008, 77009, 77019, 77024, 77056, 77057', true),
-('USA Insulation Houston', '✓ Verified Partner', 4.8, 189, 'Closed-cell spray foam specialists for Houston attics, wall cavities, and commercial buildings. Maximum R-value efficiency.', '(409) 316-9957', 'Houston', '77002, 77005, 77007, 77008, 77018, 77027, 77042, 77077, 77079, 77098', true),
-('Space City Thermal Solutions', '✓ Rebate Specialist', 4.9, 164, 'Helping Houston homeowners claim utility rebates up to $1,500 on blown-in cellulose and attic air sealing services.', '(409) 316-9957', 'Houston', '77003, 77004, 77006, 77008, 77009, 77011, 77023, 77025, 77030, 77096', true),
-('Lone Star Attic & Air Sealing', '✓ Master Installer', 4.7, 112, 'Complete attic cleanup, old insulation removal, rodent decontamination, and R-49 premium fiberglass capping.', '(409) 316-9957', 'Houston', '77007, 77008, 77009, 77014, 77016, 77022, 77038, 77040, 77088, 77090', true),
-('Bayou City Eco Insulation', '✓ Eco Partner', 4.8, 98, 'Environmentally friendly insulation options for Greater Houston homes. Chemical-free cellulose and recycled fiberglass.', '(409) 316-9957', 'Houston', '77005, 77019, 77024, 77027, 77030, 77056, 77079, 77096, 77098', true),
+('Houston Insulation Pros', '✓ Top Rated 2026', 4.9, 215, 'Premier attic insulation contractor in Central Houston. Blown fiberglass, air sealing, and radiant barrier installations.', '(877) 720-9104', 'Houston', '77001, 77002, 77003, 77004, 77005, 77006, 77007, 77008, 77009, 77019, 77024, 77056, 77057', true),
+('USA Insulation Houston', '✓ Verified Partner', 4.8, 189, 'Closed-cell spray foam specialists for Houston attics, wall cavities, and commercial buildings. Maximum R-value efficiency.', '(877) 720-9104', 'Houston', '77002, 77005, 77007, 77008, 77018, 77027, 77042, 77077, 77079, 77098', true),
+('Space City Thermal Solutions', '✓ Rebate Specialist', 4.9, 164, 'Helping Houston homeowners claim utility rebates up to $1,500 on blown-in cellulose and attic air sealing services.', '(877) 720-9104', 'Houston', '77003, 77004, 77006, 77008, 77009, 77011, 77023, 77025, 77030, 77096', true),
+('Lone Star Attic & Air Sealing', '✓ Master Installer', 4.7, 112, 'Complete attic cleanup, old insulation removal, rodent decontamination, and R-49 premium fiberglass capping.', '(877) 720-9104', 'Houston', '77007, 77008, 77009, 77014, 77016, 77022, 77038, 77040, 77088, 77090', true),
+('Bayou City Eco Insulation', '✓ Eco Partner', 4.8, 98, 'Environmentally friendly insulation options for Greater Houston homes. Chemical-free cellulose and recycled fiberglass.', '(877) 720-9104', 'Houston', '77005, 77019, 77024, 77027, 77030, 77056, 77079, 77096, 77098', true),
 
-('Katy Thermal Masters', '✓ Top Rated 2026', 4.9, 178, 'Top-rated insulation contractors serving Katy, Cinco Ranch, and Fulshear. Blown-in fiberglass, spray foam & radiant barriers.', '(409) 316-9957', 'Katy', '77449, 77450, 77493, 77494, 77441, 77406', true),
-('USA Insulation Katy', '✓ Verified Partner', 4.8, 134, 'Whole-home energy containment. Spray foam insulation for new builds, retrofits, and roof deck encapsulation in Katy.', '(409) 316-9957', 'Katy', '77449, 77450, 77493, 77494', true),
+('Katy Thermal Masters', '✓ Top Rated 2026', 4.9, 178, 'Top-rated insulation contractors serving Katy, Cinco Ranch, and Fulshear. Blown-in fiberglass, spray foam & radiant barriers.', '(877) 720-9104', 'Katy', '77449, 77450, 77493, 77494, 77441, 77406', true),
+('USA Insulation Katy', '✓ Verified Partner', 4.8, 134, 'Whole-home energy containment. Spray foam insulation for new builds, retrofits, and roof deck encapsulation in Katy.', '(877) 720-9104', 'Katy', '77449, 77450, 77493, 77494', true),
 
-('Sugar Land Eco-Insulation', '✓ Top Rated 2026', 4.9, 156, 'Serving Sugar Land, Missouri City, and First Colony. High R-value attic top-ups, thermal camera audits, and air sealing.', '(409) 316-9957', 'Sugar Land', '77478, 77479, 77498, 77459, 77407, 77469', true),
+('Sugar Land Eco-Insulation', '✓ Top Rated 2026', 4.9, 156, 'Serving Sugar Land, Missouri City, and First Colony. High R-value attic top-ups, thermal camera audits, and air sealing.', '(877) 720-9104', 'Sugar Land', '77478, 77479, 77498, 77459, 77407, 77469', true),
 
-('The Woodlands Air Sealers', '✓ Master Installer', 4.9, 192, 'Specialized attic insulation and duct sealing for homes in The Woodlands, Spring, and Conroe. Extreme summer energy savings.', '(409) 316-9957', 'The Woodlands', '77380, 77381, 77382, 77383, 77384, 77385, 77386, 77388, 77389, 77373, 77379', true),
+('The Woodlands Air Sealers', '✓ Master Installer', 4.9, 192, 'Specialized attic insulation and duct sealing for homes in The Woodlands, Spring, and Conroe. Extreme summer energy savings.', '(877) 720-9104', 'The Woodlands', '77380, 77381, 77382, 77383, 77384, 77385, 77386, 77388, 77389, 77373, 77379', true),
 
-('Pasadena & Baytown Thermal', '✓ Verified Partner', 4.8, 125, 'Reliable industrial and residential insulation services for Pasadena, Baytown, Deer Park, and La Porte.', '(409) 316-9957', 'Pasadena', '77502, 77503, 77504, 77505, 77506, 77507, 77520, 77521, 77522, 77523, 77536, 77571', true),
+('Pasadena & Baytown Thermal', '✓ Verified Partner', 4.8, 125, 'Reliable industrial and residential insulation services for Pasadena, Baytown, Deer Park, and La Porte.', '(877) 720-9104', 'Pasadena', '77502, 77503, 77504, 77505, 77506, 77507, 77520, 77521, 77522, 77523, 77536, 77571', true),
 
-('Pearland Attic & Energy Pro', '✓ Rebate Specialist', 4.8, 110, 'Attic insulation, knee-wall sealing, and radiant foil barriers for Pearland, Alvin, and Friendswood homeowners.', '(409) 316-9957', 'Pearland', '77581, 77584, 77588, 77511, 77546', true),
+('Pearland Attic & Energy Pro', '✓ Rebate Specialist', 4.8, 110, 'Attic insulation, knee-wall sealing, and radiant foil barriers for Pearland, Alvin, and Friendswood homeowners.', '(877) 720-9104', 'Pearland', '77581, 77584, 77588, 77511, 77546', true),
 
-('Cypress Thermal Solutions', '✓ Master Installer', 4.9, 147, 'Custom spray foam and blown-in cellulose insulation for Cypress, Fairfield, and Tomball residential properties.', '(409) 316-9957', 'Cypress', '77429, 77433, 77375, 77377, 77065, 77095', true);
+('Cypress Thermal Solutions', '✓ Master Installer', 4.9, 147, 'Custom spray foam and blown-in cellulose insulation for Cypress, Fairfield, and Tomball residential properties.', '(877) 720-9104', 'Cypress', '77429, 77433, 77375, 77377, 77065, 77095', true);
 
 -- ------------------------------------------------------------------------------
 -- 4. CONTACT MESSAGES TABLE
@@ -171,9 +184,8 @@ ALTER TABLE public.contact_messages ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Allow anonymous insert contact_messages" ON public.contact_messages;
 DROP POLICY IF EXISTS "Allow authenticated select contact_messages" ON public.contact_messages;
 
--- SECURITY FIX 1: Keep ONLY INSERT policy for anon/authenticated (public contact form submission).
--- SELECT, UPDATE, DELETE are restricted to server-side backend operations (service role).
-CREATE POLICY "Allow anonymous insert contact_messages" ON public.contact_messages FOR INSERT TO anon, authenticated WITH CHECK (true);
+-- SECURITY FIX 1b (Phase 1): Close anon INSERT. Contact form writes go through /api/leads (service role).
+DROP POLICY IF EXISTS "Allow anonymous insert contact_messages" ON public.contact_messages;
 
 -- ------------------------------------------------------------------------------
 -- 5. PHONE CLICKS & TELEMETRY TABLE
@@ -183,7 +195,7 @@ CREATE TABLE IF NOT EXISTS public.phone_clicks (
   created_at TIMESTAMPTZ DEFAULT NOW(),
   timestamp VARCHAR(50),
   button VARCHAR(255) DEFAULT 'Call Now',
-  dialed VARCHAR(50) DEFAULT '+1 409-316-9957',
+  dialed VARCHAR(50) DEFAULT '+1 877-720-9104',
   city VARCHAR(100),
   region VARCHAR(100),
   country VARCHAR(100),
@@ -192,8 +204,16 @@ CREATE TABLE IF NOT EXISTS public.phone_clicks (
   lng DOUBLE PRECISION,
   source_page VARCHAR(255),
   source_url VARCHAR(500),
-  deleted BOOLEAN DEFAULT false
+  deleted BOOLEAN DEFAULT false,
+  deleted_at TIMESTAMPTZ
 );
+
+-- ── Migration: Add missing columns to EXISTING deployed table ────────────────
+-- Run these ALTER statements in Supabase SQL Editor if the table already exists.
+-- CREATE TABLE IF NOT EXISTS above is a no-op on existing tables.
+ALTER TABLE public.phone_clicks ADD COLUMN IF NOT EXISTS deleted BOOLEAN DEFAULT false;
+ALTER TABLE public.phone_clicks ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+-- ─────────────────────────────────────────────────────────────────────────────
 
 CREATE INDEX IF NOT EXISTS idx_phone_clicks_created ON public.phone_clicks (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_phone_clicks_dialed ON public.phone_clicks (dialed);
@@ -203,9 +223,8 @@ ALTER TABLE public.phone_clicks ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Allow anonymous insert phone_clicks" ON public.phone_clicks;
 DROP POLICY IF EXISTS "Allow anonymous select phone_clicks" ON public.phone_clicks;
 
--- SECURITY FIX 1: Keep ONLY INSERT policy for anon/authenticated (public phone click tracking).
--- SELECT, UPDATE, DELETE are restricted to server-side backend operations (service role).
-CREATE POLICY "Allow anonymous insert phone_clicks" ON public.phone_clicks FOR INSERT TO anon, authenticated WITH CHECK (true);
+-- SECURITY FIX 1b (Phase 1): Close anon INSERT. Phone click writes go through /api/leads (service role).
+DROP POLICY IF EXISTS "Allow anonymous insert phone_clicks" ON public.phone_clicks;
 
 -- Verification Query
 SELECT count(*) as total_contractors FROM public.contractors;

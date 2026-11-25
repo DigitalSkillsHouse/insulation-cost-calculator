@@ -1,2 +1,20 @@
-# Local Netlify folder
+# Hosting build output & local CLI caches
 .netlify
+.vercel
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Node dependencies
+node_modules/
+
+# Private runtime data stores (prevent committing lead & message telemetry)
+data/
+api/data/leads_store.json
+api/data/messages_store.json
+api/data/phone_clicks_store.json
+api/data/contractors_store.json
+

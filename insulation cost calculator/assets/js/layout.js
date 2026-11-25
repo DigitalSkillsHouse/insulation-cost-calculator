@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function trackPhoneClick(phoneNumber, sourcePage, buttonLabel) {
   try {
     const page = sourcePage || window.location.pathname || '/';
-    const phone = phoneNumber || '+1 409-316-9957';
+    const phone = phoneNumber || '+18777209104';
     const label = buttonLabel || 'Call Now';
     fetch('/api/leads?action=save_phone_click', {
       method: 'POST',
@@ -241,7 +241,14 @@ function showToast(msg, type = 'success') {
   toast.style.background = isSuccess ? '#065F46' : '#1E293B';
   toast.style.color = '#FFFFFF';
   toast.style.border = isSuccess ? '1px solid #059669' : '1px solid #334155';
-  toast.innerHTML = '<span style="font-size: 18px; font-weight: 700; color: ' + (isSuccess ? '#34D399' : '#38BDF8') + ';">' + (isSuccess ? '✓' : 'ℹ') + '</span><span>' + msg + '</span>';
+  toast.textContent = '';
+  const icon = document.createElement('span');
+  icon.style.cssText = 'font-size: 18px; font-weight: 700; color: ' + (isSuccess ? '#34D399' : '#38BDF8') + ';';
+  icon.textContent = isSuccess ? '✓' : 'ℹ';
+  const text = document.createElement('span');
+  text.textContent = String(msg == null ? '' : msg);
+  toast.appendChild(icon);
+  toast.appendChild(text);
 
   toast.style.opacity = '1';
   toast.style.transform = 'translateY(0)';
