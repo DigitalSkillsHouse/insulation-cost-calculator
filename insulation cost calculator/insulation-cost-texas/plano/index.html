@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
+  <script src="/assets/js/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4083132987699578"
+     crossorigin="anonymous"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -62,7 +65,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-texas/plano",
     "datePublished": "2026-10-29",
-    "dateModified": "2026-10-29",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -87,18 +90,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Why is the upstairs game room so hot in my Plano house?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It normally has roof, garage and side attic on several sides. Check for batts that have fallen from the attic-side walls, and for a floor that is open to the garage roof. Covering those walls with a rigid backing keeps the insulation in place."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are attic quotes measured in a house with many ceiling levels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Flat areas are priced by the square foot, and vertical attic walls separately. Ask for both quantities in writing. If a quote gives only the home's floor area, the installer may not have looked at the walls or the vaulted sections."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in Plano?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in Plano costs $0.53–$4.73 per square foot installed, depending on material. Blown fiberglass runs $1.05–$2.00/sq ft; closed-cell spray foam reaches $2.94–$4.73/sq ft. Plano contractor labor is slightly above the national average." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in Plano?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Plano falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Plano above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Plano insulation costs run slightly above the national average. Higher contractor wages and stronger demand in this market push installed prices above the national average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $1,580–$3,000 with blown fiberglass or $1,740–$3,150 with blown cellulose in Plano. Across all materials, installed prices run from $0.53 to $4.73 per square foot."
+        }
       }
     ]
   }
@@ -234,6 +246,7 @@
       .cta-block { padding: 24px 18px; }
       .cta-buttons { flex-direction: column; }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -290,13 +303,13 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
     <div class="quick-answer" style="margin-bottom: 24px;">
       <strong>Quick Answer</strong>
-      <p>Insulation in Plano costs <strong>$0.53–$4.73 per square foot installed</strong>, depending on material. Blown fiberglass runs $1.05–$2.00/sq ft; closed-cell spray foam reaches $2.94–$4.73/sq ft. Plano's Zone 3 mixed climate requires insulation that handles both summer heat and winter cold. The DOE recommends R-38 for attics and R-13 for exterior walls in this zone.</p>
+      <p>Insulation in Plano costs <strong>$0.53–$4.73 per square foot installed</strong>, depending on material. Blown fiberglass runs $1.05–$2.00/sq ft; closed-cell spray foam reaches $2.94–$4.73/sq ft. The usual attic target for Zone 3 is R-38.</p>
     </div>
   </div>
 
@@ -470,9 +483,9 @@
                   <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
                   <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
                   <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
-                  <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
-                  <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
-                  <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+                  <option value="6">Zone 6 — Cold (Minneapolis, Milwaukee)</option>
+                  <option value="7">Zone 7 — Very Cold (Duluth, Anchorage)</option>
+                  <option value="8">Zone 8 — Subarctic (Fairbanks, Northern Alaska)</option>
                 </select>
               </div>
               <div class="field" id="rvalueField" style="display:none;">
@@ -504,7 +517,7 @@
             <!-- STEP 3: Advisor -->
             <div class="step" data-step="3">
               <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
-              <p class="step-sub">Connect directly with certified Plano insulation experts for free guidance, or skip to view your estimate.</p>
+              <p class="step-sub">Call for free guidance on your project, or skip ahead to your estimate.</p>
               <div style="text-align: center; margin: 28px 0 20px;">
                 <div style="display: flex; justify-content: center; margin-bottom: 20px;">
                   <div style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37,99,235,0.3);">
@@ -534,17 +547,17 @@
                   <div class="loader-ring"></div>
                   <svg class="loader-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                 </div>
-                <span class="step-title" style="font-size: 19px;">Formulating Your Savings Report...</span>
+                <span class="step-title" style="font-size: 19px;">Preparing Your Estimate...</span>
                 <div class="loading-bar-container"><div class="loading-bar-fill"></div></div>
-                <div class="loading-status-text" id="loadingStatusText">Analyzing local contractor databases...</div>
+                <div class="loading-status-text" id="loadingStatusText">Calculating your estimate...</div>
               </div>
             </div>
 
             <!-- STEP 4: Contact -->
             <div class="step" data-step="4">
               <div class="contact-form-wrap" id="contactFormWrap">
-                <span class="step-title" style="font-size:18px; margin-bottom:4px;">Fill in the form to get your estimate in your email</span>
-                <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">We'll send your detailed savings report — no spam, no obligation.</p>
+                <span class="step-title" style="font-size:18px; margin-bottom:4px;">Enter your details to see your estimate</span>
+                <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">Your estimate appears on the next screen. We may contact you about your project; see our <a href="/privacy">Privacy Policy</a>.</p>
                 <div class="contact-field">
                   <label for="leadName">Full name</label>
                   <input type="text" id="leadName" placeholder="Jane Smith">
@@ -583,8 +596,8 @@
               </div>
               <div class="contractor-finder">
                 <div class="cf-header">
-                  <span class="step-title">Find Verified Contractors Near You</span>
-                  <p class="cf-sub">Enter your ZIP code to see insulation pros serving Plano</p>
+                  <span class="step-title">Request Contractor Quotes</span>
+                  <p class="cf-sub">Enter your ZIP code to request quotes for your project</p>
                 </div>
                 <div class="cf-search-row">
                   <div class="cf-input-wrap">
@@ -600,23 +613,14 @@
 
             <!-- STEP 6: Contractors -->
             <div class="step" data-step="6">
-              <div id="contractorServedView" style="display: none;">
-                <div class="cf-step-header">
-                  <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                  <span class="cf-live-badge">&#10003; Live Contractor Database</span>
-                </div>
-                <span class="cf-results-title step-title">Verified Insulation Contractors Serving <span id="cfCityName">your area</span> (<span id="cfZipCode"></span>)</span>
-                <p class="cf-results-sub">Connect directly with certified local installers or request instant bids for your insulation project.</p>
-                <div class="business-grid" id="step6BusinessGrid"></div>
-              </div>
               <div id="unservedZipLeadCard" style="display: none;">
                 <div class="unserved-card">
                   <div class="cf-step-header">
                     <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                    <span class="cf-custom-badge">Custom Direct Matching</span>
+                    <span class="cf-custom-badge">Quote Request</span>
                   </div>
-                  <span class="unserved-headline step-title">Please Fill Out Your Details Below - Our Verified Contractors in Your Area Will Contact You Directly</span>
-                  <p class="unserved-sub">We don't have instant online listings for ZIP <strong id="unservedZipSpan"></strong> yet, but our local partner network will review your estimate details and send you free custom bids.</p>
+                  <span class="unserved-headline step-title">Request Insulation Quotes</span>
+                  <p class="unserved-sub">Send us your project details for ZIP <strong id="unservedZipSpan"></strong>. If an insulation contractor is available in your area, we will share your details with them so they can contact you. We may receive a referral fee. See our <a href="/privacy">Privacy Policy</a>.</p>
                   <form id="unservedLeadForm" class="unserved-form">
                     <div class="unserved-form-row">
                       <div class="unserved-field">
@@ -642,8 +646,8 @@
                       <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
                       <div>Service: <strong id="unservedServiceText">Attic Insulation</strong></div>
                     </div>
-                    <button type="submit" class="btn btn-primary unserved-submit">Request Free Custom Contractor Quotes &rarr;</button>
-                    <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. Verified contractors serving your area will reach out to you shortly.</div>
+                    <button type="submit" class="btn btn-primary unserved-submit">Request Quotes &rarr;</button>
+                    <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. We will be in touch if a contractor is available in your area.</div>
                   </form>
                 </div>
               </div>
@@ -663,45 +667,67 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
+      <!-- Local Insight -->
+      <h2>Large, complex attics are the Plano challenge</h2>
+      <p>The nearest long-record station, at McKinney's airport, averages 97 days a year above 90°F and 48 freezing nights. That is about twice the frost recorded at Dallas Love Field. Heating demand of roughly 2,500 degree days nearly equals cooling demand, so a Plano home gains from insulation in both seasons.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table" style="min-width:0">
+          <thead>
+            <tr><th>Per year</th><th>Plano</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Heating degree days</td><td>2,498</td></tr>
+            <tr><td>Cooling degree days</td><td>2,531</td></tr>
+            <tr><td>Average January low</td><td>34°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>96°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>48</td></tr>
+            <tr><td>Days at or above 90°F</td><td>97</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Station: McKinney Municipal Airport.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in Plano Homes</h2>
+      <p>Much of Plano was built from the late 1970s to the 1990s with steep roofs, several ceiling heights and two or more air conditioning systems. The attic is really several attics, linked by short walls and platforms. Insulation is often missing behind those walls, beneath the equipment platform and over bay windows. A crew that quotes from floor area alone may miss them, so insist on a visit. Two-storey homes with a game room above the garage usually have one hot room; the fix lies in the floor edges and side attic, not in the thermostat.</p>
+
+      <!-- Cost by Material Table -->
       <h2>Plano Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for Plano contractor pricing, which runs slightly above the national average. Labor makes up 40–60% of the installed price depending on material.</p>
+      <p>Installed prices in Plano run slightly above the national average. Totals are for the area being insulated.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>Plano Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Blown Fiberglass</strong></td><td>$1.05–$2.00</td><td>Attic floors</td><td>R-2.2 to R-2.7</td></tr>
-            <tr><td><strong>Blown Cellulose</strong></td><td>$1.16–$2.10</td><td>Attic floors, retrofit walls</td><td>R-3.2 to R-3.7</td></tr>
-            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.53–$1.58</td><td>Open wall cavities, attics</td><td>R-3.1 to R-3.4</td></tr>
-            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.89–$2.94</td><td>Walls, crawl spaces</td><td>R-3.5 to R-3.7</td></tr>
-            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.94–$4.73</td><td>Rim joists, tight spaces, roof deck</td><td>R-6.0 to R-6.5</td></tr>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$1.05–$2.00</td><td>$1,050–$2,000</td><td>$1,580–$3,000</td><td>$2,100–$4,000</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$1.16–$2.10</td><td>$1,160–$2,100</td><td>$1,740–$3,150</td><td>$2,320–$4,200</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.53–$1.58</td><td>$530–$1,580</td><td>$800–$2,370</td><td>$1,060–$3,160</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.89–$2.94</td><td>$1,890–$2,940</td><td>$2,840–$4,410</td><td>$3,780–$5,880</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.94–$4.73</td><td>$2,940–$4,730</td><td>$4,410–$7,100</td><td>$5,880–$9,460</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>IECC Climate Zone 3 — Plano R-Value Requirements</h2>
-      <p>Plano's Zone 3 mixed climate requires insulation that handles both summer heat and winter cold. The DOE recommends R-38 for attics and R-13 for exterior walls in this zone.</p>
+      <!-- Climate Zone Table -->
+      <h2>R-Value Targets and Attic Heat Loss in Plano</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr><th>Location</th><th>IECC Climate Zone</th><th>Attic R-Value</th><th>Wall R-Value</th></tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-            <tr><td>Plano, TX</td><td>Zone 3</td><td>R-38</td><td>R-13</td></tr>
+            <tr><td>Plano</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>4.7</td><td>2.4</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
       <div class="cta-block">
-        <p><strong>Get an instant estimate for your Plano project.</strong>Enter your ZIP code and square footage to see material quantities, Zone 3 R-value targets, and total installed cost.</p>
+        <p><strong>Get an instant estimate for your Plano project.</strong>Enter your ZIP code and square footage to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
           <a href="#estimator" class="cta-btn-primary">Calculate My Cost &uarr;</a>
           <a href="/attic-insulation-calculator" class="cta-btn-secondary">Attic Calculator</a>
@@ -710,41 +736,28 @@
         </div>
       </div>
 
-      <h2>What Drives Insulation Costs in Plano?</h2>
-      <p>Labor is the biggest variable between Plano and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much. Contractor wages, local demand cycles, and distance from distribution centers drive the difference.</p>
-      <p>Three things move the quote up or down the most in Plano:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-38 adds depth — more bags, more time, higher total cost. The energy savings typically justify it within 4–8 years in Plano's climate.</li>
-      </ul>
-
+      <!-- Rebates & Incentives -->
       <h2>Plano Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
         <strong>Save on Your Project</strong>
-        <p>Plano is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current availability. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.</p>
+        <p>Plano is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current availability. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <h2>Insulation in Plano: Local Considerations</h2>
-      <p>Plano is a high-income Dallas suburb in Climate Zone 3 with a large stock of well-maintained 1980s–2000s homes. Contractor demand is strong and labor runs near the Dallas average. Many Plano homes still have R-19 to R-25 attic insulation from original construction — upgrading to R-38 provides meaningful savings given the long cooling season. The DFW construction market keeps contractor availability high year-round.</p>
+      <!-- FAQ Section -->
+      <h2>Plano Insulation Questions</h2>
 
-      <h2>Frequently Asked Questions — Insulation in Plano, TX</h2>
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>Why is the upstairs game room so hot in my Plano house?</h3>
+          <p>It normally has roof, garage and side attic on several sides. Check for batts that have fallen from the attic-side walls, and for a floor that is open to the garage roof. Covering those walls with a rigid backing keeps the insulation in place.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>How are attic quotes measured in a house with many ceiling levels?</h3>
+          <p>Flat areas are priced by the square foot, and vertical attic walls separately. Ask for both quantities in writing. If a quote gives only the home's floor area, the installer may not have looked at the walls or the vaulted sections.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in Plano?</h3>
-          <p>Insulation in Plano costs $0.53–$4.73 per square foot installed, depending on material. Blown fiberglass runs $1.05–$2.00/sq ft; closed-cell spray foam reaches $2.94–$4.73/sq ft. Plano contractor labor is slightly above the national average.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in Plano?</h3>
-          <p>Plano falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is Plano above or below average for insulation costs?</h3>
-          <p>Plano insulation costs run slightly above the national average. Higher contractor wages and stronger demand in this market push installed prices above the national average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in Plano?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.53–$1.58/sq ft installed in Plano, best for open wall cavities and accessible attic floors. Blown fiberglass ($1.05–$2.00/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $1,580–$3,000 with blown fiberglass or $1,740–$3,150 with blown cellulose in Plano. Across all materials, installed prices run from $0.53 to $4.73 per square foot.</p>
         </div>
       </div>
 

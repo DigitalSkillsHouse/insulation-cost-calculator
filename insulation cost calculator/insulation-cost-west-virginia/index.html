@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
+  <script src="/assets/js/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4083132987699578"
+     crossorigin="anonymous"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -61,7 +64,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-west-virginia",
     "datePublished": "2026-10-20",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -86,18 +89,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Is there help paying for insulation in West Virginia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Weatherization Assistance Program provides free work to households that meet its income limits, through local agencies. There may be a waiting list. Utility rebates vary, so check with your electric and gas providers before starting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I insulate a basement wall that is partly underground?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Solve any seepage first. Then fix foam board to the concrete, seal the joints and cover it with a fire-rated finish where code requires one. The part above ground loses the most heat, so do not stop at the soil line."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in West Virginia?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in West Virginia costs $0.43–$3.83 per square foot installed, depending on material. Blown fiberglass runs $0.85–$1.62/sq ft; closed-cell spray foam reaches $2.38–$3.83/sq ft. West Virginia contractor labor is about 15% below the national average, which is the primary driver of the difference from national averages." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in West Virginia?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most of West Virginia falls in IECC Climate Zone 5, where the DOE recommends R-49 for attics and R-21 for exterior walls. The city table above shows the climate zone for major cities in the state." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is West Virginia above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "West Virginia insulation costs are about 15% below the national average. Lower contractor wage rates in this market keep installed prices below the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $1,280–$2,430 with blown fiberglass or $1,410–$2,550 with blown cellulose in West Virginia. Across all materials, installed prices run from $0.43 to $3.83 per square foot."
+        }
       }
     ]
   }
@@ -486,6 +498,7 @@
         padding: 20px 16px;
       }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -542,7 +555,7 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
@@ -777,9 +790,9 @@
                 <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
                 <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
                 <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
-                <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
-                <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
-                <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+                <option value="6">Zone 6 — Cold (Minneapolis, Milwaukee)</option>
+                <option value="7">Zone 7 — Very Cold (Duluth, Anchorage)</option>
+                <option value="8">Zone 8 — Subarctic (Fairbanks, Northern Alaska)</option>
               </select>
             </div>
 
@@ -823,7 +836,7 @@
           <!-- STEP 3: Advisor Consultation (In-screen step) -->
           <div class="step" data-step="3">
             <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
-            <p class="step-sub">Connect directly with certified West Virginia insulation experts for free guidance, or skip to view your estimate.</p>
+            <p class="step-sub">Call for free guidance on your project, or skip ahead to your estimate.</p>
 
             <div style="text-align: center; margin: 28px 0 20px;">
               <div style="display: flex; justify-content: center; margin-bottom: 20px;">
@@ -858,19 +871,19 @@
                   <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
               </div>
-              <span class="step-title" style="font-size: 19px;">Formulating Your Savings Report...</span>
+              <span class="step-title" style="font-size: 19px;">Preparing Your Estimate...</span>
               <div class="loading-bar-container">
                 <div class="loading-bar-fill"></div>
               </div>
-              <div class="loading-status-text" id="loadingStatusText">Analyzing local contractor databases...</div>
+              <div class="loading-status-text" id="loadingStatusText">Calculating your estimate...</div>
             </div>
           </div>
 
           <!-- STEP 4: Contact (lead capture) -->
           <div class="step" data-step="4">
             <div class="contact-form-wrap" id="contactFormWrap">
-              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Fill in the form to get your estimate in your email</span>
-              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">We'll send your detailed savings report — no spam, no obligation.</p>
+              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Enter your details to see your estimate</span>
+              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">Your estimate appears on the next screen. We may contact you about your project; see our <a href="/privacy">Privacy Policy</a>.</p>
 
               <div class="contact-field">
                 <label for="leadName">Full name</label>
@@ -917,8 +930,8 @@
             <!-- ═══ SECTION 2: CONTRACTOR FINDER ═══ -->
             <div class="contractor-finder">
               <div class="cf-header">
-                <span class="step-title">Find Verified Contractors Near You</span>
-                <p class="cf-sub">Enter your ZIP code to see insulation pros serving your area</p>
+                <span class="step-title">Request Contractor Quotes</span>
+                <p class="cf-sub">Enter your ZIP code to request quotes for your project</p>
               </div>
 
               <div class="cf-search-row">
@@ -937,26 +950,17 @@
           <!-- STEP 6: Contractor Directory (Full Width, No Sidebar) -->
           <div class="step" data-step="6">
 
-            <!-- Served ZIP: Contractor Results -->
-            <div id="contractorServedView" style="display: none;">
-              <div class="cf-step-header">
-                <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                <span class="cf-live-badge">&#10003; Live Contractor Database</span>
-              </div>
-              <span class="cf-results-title step-title">Verified Insulation Contractors Serving <span id="cfCityName">your area</span> (<span id="cfZipCode"></span>)</span>
-              <p class="cf-results-sub">Connect directly with certified local installers or request instant bids for your insulation project.</p>
-              <div class="business-grid" id="step6BusinessGrid"></div>
-            </div>
+            
 
             <!-- Unserved ZIP: Lead Capture Form -->
             <div id="unservedZipLeadCard" style="display: none;">
               <div class="unserved-card">
                 <div class="cf-step-header">
                   <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                  <span class="cf-custom-badge">Custom Direct Matching</span>
+                  <span class="cf-custom-badge">Quote Request</span>
                 </div>
-                <span class="unserved-headline step-title">Please Fill Out Your Details Below - Our Verified Contractors in Your Area Will Contact You Directly</span>
-                <p class="unserved-sub">We don't have instant online listings for ZIP <strong id="unservedZipSpan"></strong> yet, but our local partner network will review your estimate details and send you free custom bids.</p>
+                <span class="unserved-headline step-title">Request Insulation Quotes</span>
+                <p class="unserved-sub">Send us your project details for ZIP <strong id="unservedZipSpan"></strong>. If an insulation contractor is available in your area, we will share your details with them so they can contact you. We may receive a referral fee. See our <a href="/privacy">Privacy Policy</a>.</p>
 
                 <form id="unservedLeadForm" class="unserved-form">
                   <div class="unserved-form-row">
@@ -983,8 +987,8 @@
                     <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
                     <div>Service: <strong id="unservedServiceText">Attic Insulation</strong></div>
                   </div>
-                  <button type="submit" class="btn btn-primary unserved-submit">Request Free Custom Contractor Quotes &rarr;</button>
-                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. Verified contractors serving your area will reach out to you shortly.</div>
+                  <button type="submit" class="btn btn-primary unserved-submit">Request Quotes &rarr;</button>
+                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. We will be in touch if a contractor is available in your area.</div>
                 </form>
               </div>
             </div>
@@ -1007,99 +1011,69 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
-      <!-- Cost by Material Table -->
-      <h2>West Virginia Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for West Virginia contractor pricing, which runs about 15% below the national average. Labor makes up 40–60% of the installed price depending on material — so a state-level labor difference shifts the full installed range, not just the labor portion.</p>
+      <!-- Local Insight -->
+      <h2>Valley cold, hillside water and older homes</h2>
+      <p>Morgantown is the coldest city in the table, with about 5,000 heating degree days and 102 freezing nights. Charleston and Huntington need about 4,300. Charleston gets more snow than you might expect, around 32 inches, compared with 20 in Huntington. Every city has 43 to 46 inches of rain a year, spread over steep ground.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>West Virginia Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Per year</th><th>Charleston</th><th>Huntington</th><th>Morgantown</th><th>Parkersburg</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Blown Fiberglass</strong></td>
-              <td>$0.85–$1.62</td>
-              <td>Attic floors</td>
-              <td>R-2.2 to R-2.7</td>
-            </tr>
-            <tr>
-              <td><strong>Blown Cellulose</strong></td>
-              <td>$0.94–$1.70</td>
-              <td>Attic floors, retrofit walls</td>
-              <td>R-3.2 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Fiberglass Batt</strong></td>
-              <td>$0.43–$1.27</td>
-              <td>Open wall cavities, attics</td>
-              <td>R-3.1 to R-3.4</td>
-            </tr>
-            <tr>
-              <td><strong>Open-Cell Spray Foam</strong></td>
-              <td>$1.53–$2.38</td>
-              <td>Walls, crawl spaces</td>
-              <td>R-3.5 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Closed-Cell Spray Foam</strong></td>
-              <td>$2.38–$3.83</td>
-              <td>Rim joists, tight spaces</td>
-              <td>R-6.0 to R-6.5</td>
-            </tr>
+            <tr><td>Heating degree days</td><td>4,353</td><td>4,321</td><td>4,964</td><td>4,814</td></tr>
+            <tr><td>Cooling degree days</td><td>1,162</td><td>1,234</td><td>930</td><td>1,179</td></tr>
+            <tr><td>Average January low</td><td>26°F</td><td>26°F</td><td>24°F</td><td>24°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>86°F</td><td>86°F</td><td>84°F</td><td>87°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>94</td><td>90</td><td>102</td><td>105</td></tr>
+            <tr><td>Days at or above 90°F</td><td>24</td><td>25</td><td>13</td><td>29</td></tr>
+            <tr><td>Snowfall (inches)</td><td>32</td><td>20</td><td>n/a</td><td>11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Stations: Charleston Yeager Airport; Huntington Tri State Airport; Morgantown Hart Field; Parkersburg.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in West Virginia Homes</h2>
+      <p>On a West Virginia hillside the insulation plan starts with water. Runoff reaches the uphill foundation wall and keeps crawl spaces and basements damp, and no insulation survives that for long. Dig a drain, extend the downspouts, then insulate. Cold air settles in hollows overnight, so a house on the valley floor may run its heat longer than one on the ridge above. Older company-town houses often have thin walls and little or nothing in the attic, which makes blown insulation very effective there. In coalfield areas, check for past subsidence cracks before sealing a basement. Income-qualified owners should ask about the federal Weatherization Assistance Program.</p>
+
+      <!-- Cost by Material Table -->
+      <h2>West Virginia Insulation Cost by Material (2026)</h2>
+      <p>Installed prices in West Virginia run about 15% below the national average. Totals are for the area being insulated.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$0.85–$1.62</td><td>$850–$1,620</td><td>$1,280–$2,430</td><td>$1,700–$3,240</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$0.94–$1.70</td><td>$940–$1,700</td><td>$1,410–$2,550</td><td>$1,880–$3,400</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.43–$1.27</td><td>$430–$1,270</td><td>$650–$1,910</td><td>$860–$2,540</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.53–$2.38</td><td>$1,530–$2,380</td><td>$2,300–$3,570</td><td>$3,060–$4,760</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.38–$3.83</td><td>$2,380–$3,830</td><td>$3,570–$5,750</td><td>$4,760–$7,660</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- Climate Zone Table -->
-      <h2>West Virginia Climate Zones and DOE R-Value Requirements</h2>
-      <p>West Virginia's cold winters make attic insulation one of the highest-return home improvements available. Most of West Virginia falls in Zone 5, where the DOE recommends R-49 for attics and R-21 for exterior walls — upgrading from R-19 to R-49 can cut heating costs by 20–30%.</p>
+      <h2>R-Value Targets and Attic Heat Loss in West Virginia</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>City</th>
-              <th>IECC Climate Zone</th>
-              <th>Attic R-Value</th>
-              <th>Wall R-Value</th>
-            </tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-                      <tr>
-            <td>Charleston</td>
-            <td>Zone 5</td>
-            <td>R-49</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Huntington</td>
-            <td>Zone 5</td>
-            <td>R-49</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Morgantown</td>
-            <td>Zone 5</td>
-            <td>R-49</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Parkersburg</td>
-            <td>Zone 5</td>
-            <td>R-49</td>
-            <td>R-21</td>
-          </tr>
+            <tr><td>Charleston</td><td>Zone 4</td><td>R-49</td><td>R-20</td><td>8.2</td><td>3.2</td></tr>
+            <tr><td>Huntington</td><td>Zone 4</td><td>R-49</td><td>R-20</td><td>8.2</td><td>3.2</td></tr>
+            <tr><td>Morgantown</td><td>Zone 5</td><td>R-49</td><td>R-21</td><td>9.4</td><td>3.6</td></tr>
+            <tr><td>Parkersburg</td><td>Zone 4</td><td>R-49</td><td>R-20</td><td>9.1</td><td>3.5</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
-<!-- Calculator CTA -->
       <div class="cta-block">
         <p><strong>Get an instant estimate for your West Virginia project.</strong>Enter your square footage and climate zone to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
@@ -1109,46 +1083,28 @@
         </div>
       </div>
 
-      <!-- Cost Drivers -->
-      <h2>What Drives Insulation Costs in West Virginia?</h2>
-      <p>Labor is the biggest variable between West Virginia and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much by state. Contractor wages, demand cycles, and distance from distribution centers drive the gap.</p>
-      <p>Three things move the quote up or down the most in West Virginia:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-49 in West Virginia adds depth — more bags, more time, higher total cost. But the energy savings usually justify it within 4–7 years.</li>
-      </ul>
-
       <!-- Rebates & Incentives -->
       <h2>West Virginia Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
         <strong>Save on Your Project</strong>
-        <p>Appalachian Power (AEP) customers in West Virginia can access the AEP Appalachian Power Residential Energy Efficiency Rebate Program with $75–$200 on qualifying insulation — Appalachian Power serves most of the state. FirstEnergy (Monongahela Power) customers in central and northern West Virginia have a parallel rebate program. West Virginia's income-qualified households can access extensive free weatherization through the state's Weatherization Assistance Program, which has historically served a high percentage of eligible households given the state's income demographics. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.</p>
+        <p>Appalachian Power (AEP) customers in West Virginia can access the AEP Appalachian Power Residential Energy Efficiency Rebate Program with $75–$200 on qualifying insulation — Appalachian Power serves most of the state. FirstEnergy (Monongahela Power) customers in central and northern West Virginia have a parallel rebate program. West Virginia's income-qualified households can access extensive free weatherization through the state's Weatherization Assistance Program, which has historically served a high percentage of eligible households given the state's income demographics. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <!-- Local Considerations -->
-      <h2>Insulation in West Virginia: Local Considerations</h2>
-      <p>West Virginia's Appalachian Mountains create a terrain-dominated climate where valleys can be 10-15°F colder than nearby ridgetops on calm winter nights due to cold air drainage — homeowners in mountain hollows face heating loads significantly higher than state averages even within Zone 5. The state has one of the highest percentages of older housing in the country (many homes built 1900-1960) and historically low household incomes that have led to widespread deferred maintenance including insulation — West Virginia homes on average have some of the worst insulation levels of any Zone 5 state. The coal mining history means many West Virginia homes have unusual construction — some with concrete block or cinder block foundation walls that are completely uninsulated and represent a major heat loss pathway. Spray foam inside block walls is the definitive solution for this regional construction type.</p>
-
       <!-- FAQ Section -->
-      <h2>Frequently Asked Questions — Insulation in West Virginia</h2>
+      <h2>West Virginia Insulation Questions</h2>
 
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>Is there help paying for insulation in West Virginia?</h3>
+          <p>The Weatherization Assistance Program provides free work to households that meet its income limits, through local agencies. There may be a waiting list. Utility rebates vary, so check with your electric and gas providers before starting.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>How do I insulate a basement wall that is partly underground?</h3>
+          <p>Solve any seepage first. Then fix foam board to the concrete, seal the joints and cover it with a fire-rated finish where code requires one. The part above ground loses the most heat, so do not stop at the soil line.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in West Virginia?</h3>
-          <p>Insulation in West Virginia costs $0.43–$3.83 per square foot installed, depending on material. Blown fiberglass runs $0.85–$1.62/sq ft; closed-cell spray foam reaches $2.38–$3.83/sq ft. West Virginia contractor labor is about 15% below the national average, which is the primary driver of the difference from national averages.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in West Virginia?</h3>
-          <p>Most of West Virginia falls in IECC Climate Zone 5, where the DOE recommends R-49 for attics and R-21 for exterior walls. The city table above shows the climate zone for major cities in the state.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is West Virginia above or below average for insulation costs?</h3>
-          <p>West Virginia insulation costs are about 15% below the national average. Lower contractor wage rates in this market keep installed prices below the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in West Virginia?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.43–$1.27/sq ft installed in West Virginia, best for open wall cavities and accessible attic floors. Blown fiberglass ($0.85–$1.62/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $1,280–$2,430 with blown fiberglass or $1,410–$2,550 with blown cellulose in West Virginia. Across all materials, installed prices run from $0.43 to $3.83 per square foot.</p>
         </div>
       </div>
 

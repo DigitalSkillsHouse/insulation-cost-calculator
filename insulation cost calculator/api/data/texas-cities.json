@@ -8,9 +8,38 @@
     "modifier": 1.05,
     "climate_type": "cooling",
     "region": "Gulf Coast",
-    "rebates_text": "Houston falls in Texas's deregulated electricity market, so rebates vary by retail electric provider. Most major providers serving Houston (Reliant, Direct Energy, TXU) offer limited home efficiency programs — check your provider's website or the Texas SECO database for current offers. Income-qualified Houston homeowners may qualify for free weatherization through the City of Houston's Housing and Community Development department. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Houston's Zone 2 heat combined with Gulf Coast humidity (average 75% relative humidity year-round) makes vapor control the most critical insulation decision here. Spray foam under the roof deck to create a conditioned attic is the fastest-growing insulation product in the Houston market — it eliminates the moisture problem on HVAC equipment inside hot unconditioned attics, extends equipment lifespan by 3–5 years, and cuts summer cooling bills by 15–25%. After Winter Storm Uri in February 2021, Houston homeowners increasingly upgrade to R-38 or higher attic insulation — the extra depth retained heat significantly longer during the power outages.",
-    "nearby_cities": ["dallas", "san-antonio", "austin", "corpus-christi", "beaumont"]
+    "rebates_text": "Houston falls in Texas's deregulated electricity market, so rebates vary by retail electric provider. Most major providers serving Houston (Reliant, Direct Energy, TXU) offer limited home efficiency programs — check your provider's website or the Texas SECO database for current offers. Income-qualified Houston homeowners may qualify for free weatherization through the City of Houston's Housing and Community Development department. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Humid outdoor air is what separates Houston from Dallas or El Paso. If a wall has plastic or vinyl on the room side, moisture moving inward condenses behind it, so leave interior surfaces able to breathe. Attic ducts that sweat are normally leaking or under-insulated. After Hurricane Harvey, many owners learned that wet fiberglass and cellulose have to be removed; in homes that have flooded, consider closed-cell foam or rigid board in the lower part of the walls. Homes in the Heights and other older areas often sit on piers, and the open floor beneath needs a material that blocks humid air.",
+    "nearby_cities": [
+      "dallas",
+      "san-antonio",
+      "austin",
+      "corpus-christi",
+      "beaumont"
+    ],
+    "insight_title": "Houston attics fight sun, ducts and damp air",
+    "climate_note": "At Hobby Airport, NOAA records about 101 days a year above 90°F, 56 inches of rain and only four freezing nights. Cooling demand is three times heating demand. With numbers like that, the goal is to keep roof heat and humid air away from rooms and ductwork, and winter savings are a small bonus.",
+    "faqs": [
+      {
+        "q": "Why do my attic ducts sweat in Houston?",
+        "a": "Humid attic air is touching a surface cooled by the air conditioning. Leaks at the joints and thin duct wrap are the usual reasons. Seal the joints and restore the wrap. Burying ducts in blown insulation needs care here, because the outer jacket must stay vapor tight."
+      },
+      {
+        "q": "What should I do with insulation after a flood?",
+        "a": "Remove wet fiberglass and cellulose from walls quickly, and let the framing dry until a moisture meter confirms it. Closed-cell foam may survive, but the space behind it still has to be checked. Take photographs for your insurer first."
+      }
+    ],
+    "climate": {
+      "station": "Houston Hobby Airport",
+      "station_id": "USW00012918",
+      "hdd": 1098,
+      "cdd": 3362,
+      "winter_low": 46,
+      "summer_high": 94,
+      "freeze_nights": 4,
+      "hot_days": 100,
+      "snow_in": null
+    }
   },
   {
     "name": "Dallas",
@@ -21,9 +50,38 @@
     "modifier": 1.05,
     "climate_type": "mixed",
     "region": "DFW Metroplex",
-    "rebates_text": "Dallas falls in Oncor Electric Delivery territory. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current program availability and requirements. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Dallas sits in Climate Zone 3 with both hot summers exceeding 100°F and periodic hard winters. The 2021 Winter Storm Uri was particularly damaging to poorly insulated Dallas-area homes — demand for attic insulation upgrades surged 40%+ in the aftermath. Contractor labor in Dallas runs slightly above the national average due to the active DFW construction market. Ice storm risk means attic insulation (to retain heat during outages) and pipe protection in exterior walls are both priorities.",
-    "nearby_cities": ["fort-worth", "plano", "garland", "irving", "mckinney"]
+    "rebates_text": "Dallas falls in Oncor Electric Delivery territory. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current program availability and requirements. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Older homes in East Dallas and Oak Cliff often stand on pier-and-beam foundations, with an uninsulated floor and wall cavities that may be empty. Newer houses to the north are on slabs, with tall ceilings and air handlers in the attic. The first group benefits from floor and wall work; the second gains most from duct sealing and even attic depth. North Texas clay shrinks in dry summers, opening cracks around windows and along the top of walls, so reseal these before judging the insulation. The February 2021 freeze burst many attic pipes here, and crews should cover them on the attic side.",
+    "nearby_cities": [
+      "fort-worth",
+      "plano",
+      "garland",
+      "irving",
+      "mckinney"
+    ],
+    "insight_title": "Dallas needs cooling depth and freeze protection",
+    "climate_note": "Love Field averages 108 days a year above 90°F and about 23 freezing nights. July and August highs average around 97°F. Cooling demand is over 3,100 degree days, against about 2,000 for heating, so summer sets the budget, but winter is long enough for a thin attic to be felt.",
+    "faqs": [
+      {
+        "q": "Is a pier-and-beam house in Dallas worth insulating underneath?",
+        "a": "Yes if floors feel cold in winter or the space is damp. Cover the soil, fix drainage, then use rigid board or closed-cell foam. Dallas is less humid than Houston, but batts still sag when the ground below them stays wet."
+      },
+      {
+        "q": "My Dallas home has 16-foot ceilings. Does that change the cost?",
+        "a": "The attic area is the same, but reaching it may not be. Stepped ceilings create several attic levels joined by short vertical walls, which need batts with a backing. Ask the installer to list those walls separately, because they are often missed."
+      }
+    ],
+    "climate": {
+      "station": "Dallas Love Field",
+      "station_id": "USW00013960",
+      "hdd": 1992,
+      "cdd": 3125,
+      "winter_low": 38,
+      "summer_high": 97,
+      "freeze_nights": 23,
+      "hot_days": 108,
+      "snow_in": 2
+    }
   },
   {
     "name": "San Antonio",
@@ -34,22 +92,80 @@
     "modifier": 0.95,
     "climate_type": "cooling",
     "region": "South Texas",
-    "rebates_text": "San Antonio is served by CPS Energy, which offers the CPS Energy Home Improvement Loan Program with rebates of $100–$300 on qualifying insulation upgrades. CPS Energy also offers free home energy assessments. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "San Antonio's Zone 2 climate means the primary insulation goal is reducing summer cooling costs — the city averages over 100 days above 90°F per year. Homes built before 1990 in older San Antonio neighborhoods often have R-11 or less in attics, well below the current R-38 recommendation. CPS Energy's utility rebates and the federal tax credit together can offset $300–$700 of a typical attic upgrade.",
-    "nearby_cities": ["austin", "houston", "laredo", "corpus-christi", "killeen"]
+    "rebates_text": "San Antonio is served by CPS Energy, which offers the CPS Energy Home Improvement Loan Program with rebates of $100–$300 on qualifying insulation upgrades. CPS Energy also offers free home energy assessments. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "The city has a wide mix of houses: limestone and stucco homes near downtown, small frame houses on the south and west sides, and large newer subdivisions beyond Loop 1604. Older frame houses often have little in the walls and almost nothing overhead, so basic blown insulation changes them the most. Stone walls hold afternoon heat and release it in the evening; shade and attic depth help more than trying to fill them. CPS Energy is the municipal gas and electric utility for nearly everyone here, which means one place to ask about current rebates before work begins.",
+    "nearby_cities": [
+      "austin",
+      "houston",
+      "laredo",
+      "corpus-christi",
+      "killeen"
+    ],
+    "insight_title": "More hot days than Houston, much less rain",
+    "climate_note": "San Antonio's Stinson station records about 134 days a year above 90°F, a third more than Houston, but only 30 inches of rain. Freezing nights average 13 or 14. The long run of hot, sunny days makes the attic the clear priority, and moderate humidity gives you more freedom in choosing materials.",
+    "faqs": [
+      {
+        "q": "Should I insulate or replace windows first in San Antonio?",
+        "a": "Insulate the attic and seal ducts first in most cases, since the cost is much lower for the comfort gained. West-facing glass is the exception. Exterior shades or solar screens can solve that without replacing the windows."
+      },
+      {
+        "q": "Do limestone houses in San Antonio need wall insulation?",
+        "a": "If the stone is a veneer over framing, the cavity may already be filled. Solid stone walls are hard to insulate without losing interior space. Check an outlet box on an outside wall, with the power off, to see what is there."
+      }
+    ],
+    "climate": {
+      "station": "San Antonio Stinson Airport",
+      "station_id": "USW00012970",
+      "hdd": 1241,
+      "cdd": 3474,
+      "winter_low": 42,
+      "summer_high": 98,
+      "freeze_nights": 14,
+      "hot_days": 134,
+      "snow_in": null
+    }
   },
   {
     "name": "Austin",
     "slug": "austin",
-    "zone": 3,
+    "zone": 2,
     "attic_r": "R-38",
     "wall_r": "R-13",
     "modifier": 1.08,
-    "climate_type": "mixed",
+    "climate_type": "cooling",
     "region": "Central Texas",
-    "rebates_text": "Austin Energy serves most Austin addresses and offers one of the most robust rebate programs in Texas. The Austin Energy Home Performance with ENERGY STAR program provides rebates up to $500 on qualifying insulation upgrades for standard residential customers. Austin Energy's Power Saver program is a separate free weatherization program for income-qualified customers — it can cover 100% of insulation costs for qualifying households. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Austin's tech economy has pushed contractor labor to some of the highest rates in Texas — expect quotes running 8–12% above the statewide average. Radiant barriers are especially cost-effective in Austin's hot summers: a foil radiant barrier installed alongside blown-in insulation reduces attic temperatures by 20–30°F, cutting cooling bills more than insulation alone. New construction in Austin has largely shifted to spray foam under the roof deck to meet newer energy codes. Austin Energy's rebates can offset $300–$500 of a typical project.",
-    "nearby_cities": ["san-antonio", "houston", "waco", "killeen", "dallas"]
+    "rebates_text": "Austin Energy serves most Austin addresses and offers one of the most robust rebate programs in Texas. The Austin Energy Home Performance with ENERGY STAR program provides rebates up to $500 on qualifying insulation upgrades for standard residential customers. Austin Energy's Power Saver program is a separate free weatherization program for income-qualified customers — it can cover 100% of insulation costs for qualifying households. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Central Austin's pre-war bungalows usually have pier-and-beam floors, low attics and original wood siding. Working room is tight, so labor makes up more of the quote than it does on a suburban slab home. Newer houses in the east and north often have foam under the roof deck; these need mechanical ventilation and dehumidification, and adding blown insulation on the attic floor as well can cause moisture trouble. The city requires an energy audit on many older homes at the time of sale, so ask the seller for that report. Austin Energy customers should check program rules before hiring anyone.",
+    "nearby_cities": [
+      "san-antonio",
+      "houston",
+      "waco",
+      "killeen",
+      "dallas"
+    ],
+    "insight_title": "Austin: radiant heat, tight new homes and older bungalows",
+    "climate_note": "Camp Mabry in west Austin averages 123 days above 90°F and highs near 98°F at the summer peak. Only about 12 nights a year freeze. Cooling demand of roughly 3,300 degree days is more than double the heating demand, so every dollar should be judged by what it does on an August afternoon.",
+    "faqs": [
+      {
+        "q": "What is Austin's energy audit rule for home sales?",
+        "a": "Austin's ECAD ordinance requires an energy audit for many homes that are ten or more years old and served by Austin Energy when they are sold, with some exemptions. The report lists attic depth and duct leakage, which makes it a handy starting point for quotes."
+      },
+      {
+        "q": "Can I add blown insulation under a foamed roof in Austin?",
+        "a": "Normally no. A foamed roof deck makes the attic part of the conditioned house. Insulating its floor separates the two again and can leave the attic humid. If the house is still hot, have the foam's thickness and coverage checked instead."
+      }
+    ],
+    "climate": {
+      "station": "Austin-Camp Mabry",
+      "station_id": "USW00013958",
+      "hdd": 1442,
+      "cdd": 3290,
+      "winter_low": 42,
+      "summer_high": 98,
+      "freeze_nights": 12,
+      "hot_days": 123,
+      "snow_in": 0
+    }
   },
   {
     "name": "Fort Worth",
@@ -60,9 +176,38 @@
     "modifier": 1.02,
     "climate_type": "mixed",
     "region": "DFW Metroplex",
-    "rebates_text": "Fort Worth is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current availability. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Fort Worth's Zone 3 climate brings hot summers and occasional hard winters. Labor rates in Fort Worth run slightly below central Dallas but remain above the national average in the active DFW construction market. Many Fort Worth homes built in the 1970s–1990s have R-19 or less in attics — upgrading to R-38 typically pays back in 5–8 years through reduced utility bills. After the 2021 winter storm, attic insulation upgrades in Fort Worth saw a 40%+ surge in demand.",
-    "nearby_cities": ["dallas", "arlington", "plano", "garland", "mckinney"]
+    "rebates_text": "Fort Worth is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current availability. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Neighborhoods such as Fairmount and Ryan Place have early 1900s houses with plank sheathing, which leaks air at every board. Dense-packed walls help, but only after the wiring is checked. The ranch-style brick homes farther out have simple attics where a crew can seal and blow in a single day. Foundation movement on local clay is common; if doors stick and cracks return every summer, get the foundation assessed before paying for wall insulation. North of the city, new subdivisions grow quickly and builder-installed attic insulation is not always even, so measure it before a warranty ends.",
+    "nearby_cities": [
+      "dallas",
+      "arlington",
+      "plano",
+      "garland",
+      "mckinney"
+    ],
+    "insight_title": "Fort Worth's clay soil, wind and older brick homes",
+    "climate_note": "The Meacham Field station averages 114 days a year above 90°F, a few more than Dallas Love Field, and about 30 freezing nights compared with 23. Heating demand is around 2,000 degree days. The extra cold nights and the open country to the west make draft control slightly more important on this side of the Metroplex.",
+    "faqs": [
+      {
+        "q": "How can I check a builder's insulation in a new Fort Worth home?",
+        "a": "Look for the attic card that states the installed R-value and depth, then compare it with the depth markers in several places. Check the far corners and above the garage entry. Report thin areas in writing before the warranty expires."
+      },
+      {
+        "q": "Does foundation movement affect insulation?",
+        "a": "Indirectly. Movement opens gaps around windows, doors and the tops of walls, and air leaks through them. Insulation will not close those gaps. Stabilize the foundation if it needs it, then seal, then insulate."
+      }
+    ],
+    "climate": {
+      "station": "Fort Worth Meacham Field NAAF",
+      "station_id": "USW00093904",
+      "hdd": 2026,
+      "cdd": 2963,
+      "winter_low": 37,
+      "summer_high": 97,
+      "freeze_nights": 30,
+      "hot_days": 114,
+      "snow_in": null
+    }
   },
   {
     "name": "El Paso",
@@ -70,12 +215,41 @@
     "zone": 3,
     "attic_r": "R-38",
     "wall_r": "R-13",
-    "modifier": 0.90,
+    "modifier": 0.9,
     "climate_type": "mixed",
     "region": "West Texas",
-    "rebates_text": "El Paso is served by El Paso Electric (EPE), which offers the EPE Home Energy Efficiency Rebate Program with rebates on qualifying insulation and weatherization upgrades — check epelectric.com for current rebate amounts and requirements. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "El Paso's high altitude (3,700+ feet) creates significant temperature swings: summer days above 100°F and winter nights below freezing — yet the desert climate means vapor management is far less critical than in Houston or the Gulf Coast. Labor rates in El Paso run 10–15% below the statewide Texas average, making this one of the most affordable Texas markets for insulation work. The dry desert air means standard blown fiberglass performs well without special vapor management.",
-    "nearby_cities": ["midland", "odessa", "lubbock", "amarillo", "san-antonio"]
+    "rebates_text": "El Paso is served by El Paso Electric (EPE), which offers the EPE Home Energy Efficiency Rebate Program with rebates on qualifying insulation and weatherization upgrades — check epelectric.com for current rebate amounts and requirements. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Dry air removes most of the moisture questions that complicate East Texas projects. Blown fiberglass and cellulose both do well, and the choice can be made on price. Many homes use evaporative coolers, which need windows or ceiling vents open to work. Those openings leak heat all winter unless they have insulated covers, a cheap item worth adding to the job. Flat and low-slope roofs are common, along with adobe and block walls in older districts. Flat roofs are best insulated on top when the surface is renewed. Blowing dust also makes air sealing worthwhile for indoor cleanliness.",
+    "nearby_cities": [
+      "midland",
+      "odessa",
+      "lubbock",
+      "amarillo",
+      "san-antonio"
+    ],
+    "insight_title": "High desert rules apply in El Paso",
+    "climate_note": "El Paso is the driest city in our Texas guide, with under nine inches of rain. It passes 90°F on 117 days a year but freezes on about 42 nights, more than Dallas. Heating demand of 2,200 degree days is close to the cooling demand of about 2,700, so both seasons matter in a way they do not in San Antonio.",
+    "faqs": [
+      {
+        "q": "Does an evaporative cooler change how I should insulate?",
+        "a": "Yes. It relies on air flowing out of the house, so ceiling relief vents are often installed, and they need insulated covers for winter. If you plan to switch to refrigerated air, seal the house and attic first so the new system can be smaller."
+      },
+      {
+        "q": "How do I insulate a flat roof in El Paso?",
+        "a": "The usual method is foam above the deck, finished with a reflective coating. It adds R-value and seals small leaks in one step. If the roof is in good condition, the ceiling cavity can sometimes be blown instead, depending on its depth."
+      }
+    ],
+    "climate": {
+      "station": "El Paso International Airport",
+      "station_id": "USW00023044",
+      "hdd": 2206,
+      "cdd": 2662,
+      "winter_low": 34,
+      "summer_high": 97,
+      "freeze_nights": 42,
+      "hot_days": 117,
+      "snow_in": 3
+    }
   },
   {
     "name": "Arlington",
@@ -86,9 +260,38 @@
     "modifier": 1.02,
     "climate_type": "mixed",
     "region": "DFW Metroplex",
-    "rebates_text": "Arlington is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Arlington sits between Dallas and Fort Worth in the heart of the DFW Metroplex in Climate Zone 3. The city has a large stock of 1970s–1990s homes that commonly have R-11 to R-19 attic insulation — upgrading to R-38 is typically the highest-return home improvement available. Oncor's rebate program and the federal tax credit can together offset $300–$500 of a typical attic upgrade.",
-    "nearby_cities": ["fort-worth", "dallas", "irving", "garland", "plano"]
+    "rebates_text": "Arlington is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "The city filled in rapidly between the 1960s and the 1990s, so whole streets share the same floor plan and the same shortfalls. Typical finds are thin, settled attic insulation, open space above lowered kitchen ceilings and a fireplace chase that runs straight into the attic. Those chases should be capped with sheet metal and fire-rated sealant before insulation is added. If neighbors with the same plan have had work done, ask what their crew found. Near the entertainment district, contractor scheduling can be affected by event traffic, so morning weekday slots are easier.",
+    "nearby_cities": [
+      "fort-worth",
+      "dallas",
+      "irving",
+      "garland",
+      "plano"
+    ],
+    "insight_title": "Arlington's 1970s and 1980s houses have the most to gain",
+    "climate_note": "Arlington's municipal airport averages 106 days a year above 90°F and about 36 freezing nights. That is more frost than either Dallas or central Fort Worth records at its in-town station. Cooling demand is around 2,800 degree days and heating about 2,100, a fairly even split for North Texas.",
+    "faqs": [
+      {
+        "q": "What are the hidden leaks in a 1970s Arlington house?",
+        "a": "Lowered ceilings above kitchen cabinets, the space around the fireplace flue, bathtub drain holes and the attic stair. Each one connects the rooms to the attic. Sealing them takes a crew an hour or two and should be done before blowing insulation."
+      },
+      {
+        "q": "How often should attic insulation be replaced in Arlington?",
+        "a": "There is no fixed schedule. Dry, clean insulation can stay for decades and be topped up. Replace it if it has been soaked by a roof leak, damaged by rodents or badly flattened by foot traffic and storage."
+      }
+    ],
+    "climate": {
+      "station": "Arlington Municipal Airport",
+      "station_id": "USW00053907",
+      "hdd": 2126,
+      "cdd": 2824,
+      "winter_low": 37,
+      "summer_high": 96,
+      "freeze_nights": 36,
+      "hot_days": 106,
+      "snow_in": null
+    }
   },
   {
     "name": "Corpus Christi",
@@ -99,9 +302,38 @@
     "modifier": 0.93,
     "climate_type": "cooling",
     "region": "Texas Gulf Coast",
-    "rebates_text": "Corpus Christi is served by AEP Texas. Check AEP Texas's website or the Texas SECO portal for current energy efficiency rebate programs available to Corpus Christi residential customers. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Corpus Christi's Gulf Coast location means high humidity and salt air — both critical factors in insulation selection. Zone 2 means attic insulation primarily serves cooling reduction: the city averages 260+ sunny days per year. Fiberglass batts without vapor retarders are a mold risk in this climate — spray foam or vapor-retarder-faced batts are safer long-term. Many Corpus Christi homeowners prefer closed-cell spray foam specifically because it performs well after water events — a key consideration in a hurricane-prone coastal city.",
-    "nearby_cities": ["san-antonio", "houston", "laredo", "beaumont", "austin"]
+    "rebates_text": "Corpus Christi is served by AEP Texas. Check AEP Texas's website or the Texas SECO portal for current energy efficiency rebate programs available to Corpus Christi residential customers. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Salt air corrodes metal, including staples, duct straps and foil-faced products near the water, so ask for coated fasteners. Wind-driven rain is the bigger concern. A roof or window leak that dries out in El Paso can stay wet here, and any insulation around it will hold the water. Fix the outside of the house first. Walls must be able to dry toward the rooms, so avoid interior plastic. On Padre Island and in low bayfront areas, raised homes have exposed floors that need closed-cell foam or sealed board with a protective cover. Check windstorm rules before changing the roof structure.",
+    "nearby_cities": [
+      "san-antonio",
+      "houston",
+      "laredo",
+      "beaumont",
+      "austin"
+    ],
+    "insight_title": "Salt air, storms and year-round humidity in Corpus Christi",
+    "climate_note": "Corpus Christi averages 123 days a year above 90°F and fewer than four freezing nights. Heating demand is only about 800 degree days, the lowest of the Texas cities on this site, while cooling demand passes 3,700. Winter savings are close to nothing, so judge every upgrade by comfort and humidity.",
+    "faqs": [
+      {
+        "q": "Does spray foam affect windstorm insurance in Corpus Christi?",
+        "a": "It might. Foam on the roof deck is not a substitute for certified roof attachment, and an inspector may need to see the framing. Ask your agent and the Texas windstorm program what they need before the work starts, and keep all paperwork."
+      },
+      {
+        "q": "What insulation works under a raised house on Padre Island?",
+        "a": "Closed-cell foam, or rigid board with sealed joints, covered with sheathing that resists wind and spray. Ordinary batts absorb damp air and drop out. Use corrosion-resistant fasteners throughout, and keep plumbing above the insulated layer."
+      }
+    ],
+    "climate": {
+      "station": "Corpus Christi",
+      "station_id": "USW00012924",
+      "hdd": 801,
+      "cdd": 3737,
+      "winter_low": 48,
+      "summer_high": 95,
+      "freeze_nights": 4,
+      "hot_days": 123,
+      "snow_in": 0
+    }
   },
   {
     "name": "Plano",
@@ -112,22 +344,80 @@
     "modifier": 1.05,
     "climate_type": "mixed",
     "region": "DFW Metroplex",
-    "rebates_text": "Plano is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current availability. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Plano is a high-income Dallas suburb in Climate Zone 3 with a large stock of well-maintained 1980s–2000s homes. Contractor demand is strong and labor runs near the Dallas average. Many Plano homes still have R-19 to R-25 attic insulation from original construction — upgrading to R-38 provides meaningful savings given the long cooling season. The DFW construction market keeps contractor availability high year-round.",
-    "nearby_cities": ["dallas", "mckinney", "garland", "irving", "fort-worth"]
+    "rebates_text": "Plano is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current availability. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Much of Plano was built from the late 1970s to the 1990s with steep roofs, several ceiling heights and two or more air conditioning systems. The attic is really several attics, linked by short walls and platforms. Insulation is often missing behind those walls, beneath the equipment platform and over bay windows. A crew that quotes from floor area alone may miss them, so insist on a visit. Two-storey homes with a game room above the garage usually have one hot room; the fix lies in the floor edges and side attic, not in the thermostat.",
+    "nearby_cities": [
+      "dallas",
+      "mckinney",
+      "garland",
+      "irving",
+      "fort-worth"
+    ],
+    "insight_title": "Large, complex attics are the Plano challenge",
+    "climate_note": "The nearest long-record station, at McKinney's airport, averages 97 days a year above 90°F and 48 freezing nights. That is about twice the frost recorded at Dallas Love Field. Heating demand of roughly 2,500 degree days nearly equals cooling demand, so a Plano home gains from insulation in both seasons.",
+    "faqs": [
+      {
+        "q": "Why is the upstairs game room so hot in my Plano house?",
+        "a": "It normally has roof, garage and side attic on several sides. Check for batts that have fallen from the attic-side walls, and for a floor that is open to the garage roof. Covering those walls with a rigid backing keeps the insulation in place."
+      },
+      {
+        "q": "How are attic quotes measured in a house with many ceiling levels?",
+        "a": "Flat areas are priced by the square foot, and vertical attic walls separately. Ask for both quantities in writing. If a quote gives only the home's floor area, the installer may not have looked at the walls or the vaulted sections."
+      }
+    ],
+    "climate": {
+      "station": "McKinney Municipal Airport",
+      "station_id": "USW00053914",
+      "hdd": 2498,
+      "cdd": 2531,
+      "winter_low": 34,
+      "summer_high": 96,
+      "freeze_nights": 48,
+      "hot_days": 97,
+      "snow_in": null
+    }
   },
   {
     "name": "Lubbock",
     "slug": "lubbock",
-    "zone": 4,
-    "attic_r": "R-49",
-    "wall_r": "R-20",
+    "zone": 3,
+    "attic_r": "R-38",
+    "wall_r": "R-13",
     "modifier": 0.92,
     "climate_type": "mixed",
     "region": "West Texas",
-    "rebates_text": "Lubbock is served by Xcel Energy (Southwestern Public Service). Xcel Energy customers in Lubbock can access the Home Efficiency Rebates program with rebates on qualifying insulation upgrades — check xcelenergy.com for current Lubbock-specific program details. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Lubbock sits in Climate Zone 4, which requires R-49 attic insulation — significantly more material than the R-38 required in most of Texas. West Texas winters are harsh: Lubbock averages 20+ days below freezing per year and sees periodic ice storms from the Panhandle. Despite the colder climate, contractor labor in Lubbock runs 8–10% below the statewide Texas average, keeping overall project costs competitive. The higher R-value requirement means noticeably more material cost per square foot compared to Zone 3 cities like Dallas or Austin.",
-    "nearby_cities": ["amarillo", "midland", "odessa", "el-paso", "waco"]
+    "rebates_text": "Lubbock is served by Xcel Energy (Southwestern Public Service). Xcel Energy customers in Lubbock can access the Home Efficiency Rebates program with rebates on qualifying insulation upgrades — check xcelenergy.com for current Lubbock-specific program details. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Because of those winters, R-49 deserves a price alongside the R-38 used for Zone 3. Dust and wind are the local extras. Fine soil blows through soffit vents and settles on the attic floor, and gusts can push loose fiberglass away from the eaves. Baffles with blocking and a denser material solve both. Dry air means moisture is seldom a worry. Older homes near Texas Tech are often rentals with little insulation, and low local labor rates make basic attic work affordable for landlords. Schedule outside the spring dust season if your attic must be open for a day.",
+    "nearby_cities": [
+      "amarillo",
+      "midland",
+      "odessa",
+      "el-paso",
+      "waco"
+    ],
+    "insight_title": "Lubbock is Zone 3 on paper and colder in practice",
+    "climate_note": "Lubbock freezes on about 84 nights a year, more than three times as often as Dallas, yet both are listed in Zone 3. Heating demand is about 3,200 degree days, well above the cooling demand of around 1,950. It also gets seven inches of snow. This is one of the few Texas cities where winter leads the decision.",
+    "faqs": [
+      {
+        "q": "Should I choose R-49 over R-38 in Lubbock?",
+        "a": "Get both priced. Lubbock's heating demand is about 60 percent higher than that of Dallas, so the added depth earns more here than elsewhere in Zone 3. Labor hardly changes; the difference is mostly the number of bags."
+      },
+      {
+        "q": "How do I stop dust entering my Lubbock home?",
+        "a": "Seal the gaps that insulation alone does not close: attic hatch, recessed lights, outlets on outside walls and window trim. A tighter ceiling also reduces the dirt drawn down from the attic. Check the return-air duct for leaks, since it pulls dust in strongly."
+      }
+    ],
+    "climate": {
+      "station": "Lubbock",
+      "station_id": "USW00023042",
+      "hdd": 3243,
+      "cdd": 1950,
+      "winter_low": 27,
+      "summer_high": 93,
+      "freeze_nights": 84,
+      "hot_days": 92,
+      "snow_in": 7
+    }
   },
   {
     "name": "Laredo",
@@ -138,9 +428,38 @@
     "modifier": 0.87,
     "climate_type": "cooling",
     "region": "South Texas",
-    "rebates_text": "Laredo is served by AEP Texas. Check AEP Texas's website or the Texas SECO database for current energy efficiency rebate programs available to Laredo residential customers. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Laredo is one of the hottest cities in Texas — summer temperatures regularly exceed 105°F and the city averages only 18 nights per year below freezing. Zone 2 insulation requirements focus entirely on cooling cost reduction. Contractor labor in Laredo runs 13–17% below the statewide Texas average, making this one of the most affordable Texas markets for insulation work. The arid south Texas climate means vapor management is less critical than on the Gulf Coast — standard blown fiberglass performs well here.",
-    "nearby_cities": ["san-antonio", "corpus-christi", "houston", "el-paso", "midland"]
+    "rebates_text": "Laredo is served by AEP Texas. Check AEP Texas's website or the Texas SECO database for current energy efficiency rebate programs available to Laredo residential customers. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "With heat this constant, the roof should be treated first and from both sides: a light or reflective surface above, full depth below. Many homes here are concrete block or masonry with stucco, which soak up sun and pass it inside during the evening. Shading the west wall or adding insulated stucco can help where there is no cavity to fill. Rain is modest at about 21 inches, so moisture is less of a concern than on the coast, but the air is not desert-dry and interior plastic is still a poor idea. Schedule attic crews at dawn or in winter.",
+    "nearby_cities": [
+      "san-antonio",
+      "corpus-christi",
+      "houston",
+      "el-paso",
+      "midland"
+    ],
+    "insight_title": "Laredo has the longest cooling season in our Texas guide",
+    "climate_note": "Laredo passes 90°F on about 185 days a year, which is half the calendar, and average highs peak near 101°F. NOAA records only about two freezing nights. Cooling demand is over 4,300 degree days against about 800 for heating. No other Texas city on this site comes close to that load.",
+    "faqs": [
+      {
+        "q": "What helps a concrete block house in Laredo stay cool?",
+        "a": "Insulate above the ceiling, use a light-colored roof and shade the west side. Block walls can be improved with foam board under new stucco. That is best combined with a repaint or repair, since the finish is a large part of the price."
+      },
+      {
+        "q": "Does a white roof replace attic insulation in Laredo?",
+        "a": "No, but they work well together. A reflective roof lowers the attic temperature and insulation slows the heat that remains. If you must choose and the attic is thin, insulate first and change the roof color when it is next replaced."
+      }
+    ],
+    "climate": {
+      "station": "Laredo AFB",
+      "station_id": "USW00012907",
+      "hdd": 811,
+      "cdd": 4340,
+      "winter_low": 46,
+      "summer_high": 101,
+      "freeze_nights": 2,
+      "hot_days": 184,
+      "snow_in": null
+    }
   },
   {
     "name": "Garland",
@@ -151,9 +470,38 @@
     "modifier": 1.02,
     "climate_type": "mixed",
     "region": "DFW Metroplex",
-    "rebates_text": "Garland Power &amp; Light (GP&amp;L) serves the city's electric customers — check Garland Power &amp; Light's website for current energy efficiency rebate programs. Oncor Electric Delivery serves some surrounding areas. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Garland is an eastern Dallas suburb in Climate Zone 3 with a large stock of 1960s–1980s homes that frequently have inadequate attic insulation from original construction. Garland Power &amp; Light operates independently from Oncor in the city center — verify which utility serves your address before applying for rebates. Labor rates track the broader DFW market. The older housing stock means Garland has a higher proportion of homes that benefit significantly from attic upgrades compared to newer DFW suburbs.",
-    "nearby_cities": ["dallas", "plano", "irving", "arlington", "fort-worth"]
+    "rebates_text": "Garland Power &amp; Light (GP&amp;L) serves the city's electric customers — check Garland Power &amp; Light's website for current energy efficiency rebate programs. Oncor Electric Delivery serves some surrounding areas. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Garland grew fast in the 1950s, 1960s and 1970s, and many of its brick ranch homes have a low roof pitch. That leaves little height at the eaves, where the insulation is thinnest and the ceiling warmest. Crews can use baffles with higher R-value material along the edges. Low roofs also slow the work, so expect access to show up in the quote. Much of the city is served by Garland Power & Light, a municipal utility, and not by the competitive retail market. Check who sends your bill before relying on a rebate advertised for the wider Dallas area.",
+    "nearby_cities": [
+      "dallas",
+      "plano",
+      "irving",
+      "arlington",
+      "fort-worth"
+    ],
+    "insight_title": "Mid-century Garland homes and a city-owned utility",
+    "climate_note": "The closest full NOAA record, at Dallas Love Field, shows 108 days a year above 90°F and 23 freezing nights. Garland lies on the northeast edge of the city, away from the densest streets, so its nights are likely a little cooler. Cooling is the larger cost, and winter still needs about 2,000 heating degree days.",
+    "faqs": [
+      {
+        "q": "How do you insulate a low-slope attic in Garland?",
+        "a": "Blow to full depth in the middle, and use baffles plus denser material near the eaves, where space runs out. Some crews lay batts by hand along the edge. If the attic is too low to crawl through, insulation can be blown from openings in the roof or soffit."
+      },
+      {
+        "q": "Do Oncor rebates apply in Garland?",
+        "a": "Only if Oncor delivers your power. Many Garland addresses belong to Garland Power & Light, which has its own programs. Your bill names the utility. Confirm before signing, because an installer's rebate estimate may assume Oncor."
+      }
+    ],
+    "climate": {
+      "station": "Dallas Love Field",
+      "station_id": "USW00013960",
+      "hdd": 1992,
+      "cdd": 3125,
+      "winter_low": 38,
+      "summer_high": 97,
+      "freeze_nights": 23,
+      "hot_days": 108,
+      "snow_in": 2
+    }
   },
   {
     "name": "Irving",
@@ -164,9 +512,38 @@
     "modifier": 1.05,
     "climate_type": "mixed",
     "region": "DFW Metroplex",
-    "rebates_text": "Irving is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Irving sits between Dallas and Fort Worth near DFW Airport — a high-demand market for insulation contractors serving the corporate corridor. Zone 3 mixed climate means insulation needs to perform in both summer heat and winter cold. Many older Irving homes from the 1970s–1990s era have R-11 to R-19 in attics — upgrading to R-38 has a typical payback of 5–8 years through reduced utility bills. The airport corridor drives significant commercial insulation activity in this market.",
-    "nearby_cities": ["dallas", "fort-worth", "arlington", "garland", "plano"]
+    "rebates_text": "Irving is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "South Irving has small post-war frame and brick houses with simple attics, often easy one-day jobs. Las Colinas is different, with townhomes and condominiums where the association may own the roof and attic space. Get written permission before ordering work there. Shared walls need little insulation for heat, though dense material in them cuts noise between units. Aircraft noise is a common reason for insulating in Irving: sealing gaps and filling cavities reduces it somewhat, but windows and doors are usually the weak point, so do not expect attic insulation alone to silence a flight path.",
+    "nearby_cities": [
+      "dallas",
+      "fort-worth",
+      "arlington",
+      "garland",
+      "plano"
+    ],
+    "insight_title": "Irving mixes post-war cottages with Las Colinas townhomes",
+    "climate_note": "DFW Airport's weather station is on Irving's doorstep. It averages 106 days a year above 90°F, about 29 freezing nights and 37 inches of rain. Heating demand is about 2,200 degree days, a little higher than at Love Field, while cooling demand is a little lower at 2,800.",
+    "faqs": [
+      {
+        "q": "Will insulation reduce airport noise in an Irving home?",
+        "a": "A little. Sound enters through the same gaps as air, so sealing helps, and dense cellulose or mineral wool dampens more than light fiberglass. Windows, doors and vents let in the most. For a clear improvement, treat those as well."
+      },
+      {
+        "q": "Can I insulate the attic of a Las Colinas townhome?",
+        "a": "Check your association documents. The roof and attic may be common property, in which case the board must approve or arrange the work. If the space is yours, ask about fire separation walls, which must not be cut or blocked open."
+      }
+    ],
+    "climate": {
+      "station": "Dallas Fort Worth Airport",
+      "station_id": "USW00003927",
+      "hdd": 2220,
+      "cdd": 2824,
+      "winter_low": 36,
+      "summer_high": 96,
+      "freeze_nights": 29,
+      "hot_days": 106,
+      "snow_in": 2
+    }
   },
   {
     "name": "McKinney",
@@ -177,9 +554,38 @@
     "modifier": 1.05,
     "climate_type": "mixed",
     "region": "DFW Metroplex",
-    "rebates_text": "McKinney is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current availability. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "McKinney is one of the fastest-growing cities in the country — massive new construction drives high contractor demand in Collin County. New McKinney homes built to current energy codes generally have adequate insulation, but older neighborhoods from the 1990s and early 2000s commonly need attic upgrades. The strong North DFW construction market keeps labor rates near the Dallas average and contractor availability high.",
-    "nearby_cities": ["plano", "dallas", "garland", "fort-worth", "arlington"]
+    "rebates_text": "McKinney is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current availability. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "The town has two housing markets. Around the old square are Victorian and early 1900s homes with high ceilings, empty walls and historic-district rules that affect the outside. Insulation there is normally blown from inside or beneath the siding by a specialist. The large newer neighborhoods were built to modern codes, and owners there should inspect before buying more. Common faults are bare patches left by cable and alarm installers, and attic stairs without a cover. Rapid building also keeps crews busy in Collin County, so quotes and waiting times vary more than usual.",
+    "nearby_cities": [
+      "plano",
+      "dallas",
+      "garland",
+      "fort-worth",
+      "arlington"
+    ],
+    "insight_title": "New subdivisions and a historic center in McKinney",
+    "climate_note": "McKinney's own airport station records about 97 days a year above 90°F and 48 freezing nights. Its January low of 34°F is about four degrees colder than at Dallas Love Field. Heating and cooling demand are almost equal at around 2,500 degree days each, an unusual balance for Texas.",
+    "faqs": [
+      {
+        "q": "Does a newer McKinney home need more attic insulation?",
+        "a": "Perhaps not. Measure the depth in several places and look for disturbed patches. If it is even and near the level on the attic card, an insulated stair cover and sealed ducts will do more for less money."
+      },
+      {
+        "q": "What should I know about insulating a historic home in McKinney?",
+        "a": "Work inside walls and attics is generally simpler to approve than changes outside, but ask the city's preservation office first. Have the wiring inspected, protect original plaster and trim, and avoid foam in walls where future repairs may be needed."
+      }
+    ],
+    "climate": {
+      "station": "McKinney Municipal Airport",
+      "station_id": "USW00053914",
+      "hdd": 2498,
+      "cdd": 2531,
+      "winter_low": 34,
+      "summer_high": 96,
+      "freeze_nights": 48,
+      "hot_days": 97,
+      "snow_in": null
+    }
   },
   {
     "name": "Amarillo",
@@ -190,9 +596,38 @@
     "modifier": 0.91,
     "climate_type": "heating",
     "region": "Texas Panhandle",
-    "rebates_text": "Amarillo is served by Xcel Energy (Southwestern Public Service). Xcel Energy customers can access the Home Efficiency Rebates program with rebates on qualifying insulation upgrades — check xcelenergy.com for current Amarillo-specific details. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Amarillo's Panhandle location means significantly more heating demand than most of Texas — the city averages 3,700 heating degree days per year compared to Houston's 1,400. Zone 4 requires R-49 attic insulation. Wind-driven cold is a major factor: Amarillo averages 14 mph winds year-round, making air sealing alongside insulation as important as raw R-value. Labor rates run 9–12% below the state average, partially offsetting the higher material cost of Zone 4 requirements.",
-    "nearby_cities": ["lubbock", "midland", "odessa", "el-paso", "waco"]
+    "rebates_text": "Amarillo is served by Xcel Energy (Southwestern Public Service). Xcel Energy customers can access the Home Efficiency Rebates program with rebates on qualifying insulation upgrades — check xcelenergy.com for current Amarillo-specific details. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "The Panhandle is among the windiest parts of the country, so air sealing belongs at the top of the quote. Check the rim joist in homes with basements, which are more common here than elsewhere in Texas, along with the sill, outlets and soffits. Gusts can move loose attic insulation, so ask for baffles with blocking at every eave. A vapor retarder on the warm side of walls is suitable here, unlike in Houston. Hail is frequent; when a roof is replaced, use the chance to look for wet insulation and blocked vents.",
+    "nearby_cities": [
+      "lubbock",
+      "midland",
+      "odessa",
+      "el-paso",
+      "waco"
+    ],
+    "insight_title": "Amarillo is a heating city",
+    "climate_note": "Amarillo needs about 3,900 heating degree days, more than twice its cooling demand and over three times what Houston needs. It freezes on 108 nights a year and gets about 17 inches of snow. January lows average 25°F. It is the one city in our Texas guide in Zone 4, and the attic target rises to R-49.",
+    "faqs": [
+      {
+        "q": "Why does Amarillo use R-49 when most of Texas uses R-38?",
+        "a": "It is in a colder climate zone. Heating demand is roughly double that of Dallas, so more heat escapes through the ceiling over a winter. The extra depth costs more in material but adds little labor if done in one visit."
+      },
+      {
+        "q": "Should an Amarillo basement be insulated?",
+        "a": "Yes, if it is dry and used or holds pipes and ducts. Start with the rim joist, then add foam board to the upper part of the walls. Leave no bare fiberglass against the concrete, even in a dry climate."
+      }
+    ],
+    "climate": {
+      "station": "Amarillo",
+      "station_id": "USW00023047",
+      "hdd": 3872,
+      "cdd": 1609,
+      "winter_low": 25,
+      "summer_high": 93,
+      "freeze_nights": 108,
+      "hot_days": 72,
+      "snow_in": 17
+    }
   },
   {
     "name": "Beaumont",
@@ -203,9 +638,38 @@
     "modifier": 0.92,
     "climate_type": "cooling",
     "region": "Southeast Texas",
-    "rebates_text": "Beaumont is served by Entergy Texas. Entergy Texas offers the Entergy Solutions program with rebates on qualifying insulation and weatherization upgrades — check entergy.com/texas for current program details and rebate amounts. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Beaumont's Southeast Texas location puts it in one of the most humid corridors in the country — the city averages over 55 inches of rainfall per year and humidity frequently exceeds 80%. Zone 2 means insulation primarily serves cooling, but vapor management is equally critical. Fiberglass batts without proper vapor retarders are a mold risk in this climate. After Hurricane Harvey in 2017 caused catastrophic flooding, many Beaumont homeowners shifted to closed-cell spray foam that performs better after water events. Entergy Texas rebates and the federal tax credit can offset $200–$500 of a typical project.",
-    "nearby_cities": ["houston", "corpus-christi", "dallas", "san-antonio", "austin"]
+    "rebates_text": "Beaumont is served by Entergy Texas. Entergy Texas offers the Entergy Solutions program with rebates on qualifying insulation and weatherization upgrades — check entergy.com/texas for current program details and rebate amounts. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Harvey in 2017 and Imelda in 2019 both flooded homes here, and that experience should shape any project. In rooms that have flooded, use materials that can be cleaned and dried, and avoid cellulose or paper-faced products low in the wall. Many older homes stand on piers over wet ground. Their floors need a sealed layer such as closed-cell foam or foil-faced board, along with a ground cover and working drainage. Never fit an interior vapor barrier. Before insulating an attic, look for stains on the decking, because a small roof leak rarely dries out by itself in this climate.",
+    "nearby_cities": [
+      "houston",
+      "corpus-christi",
+      "dallas",
+      "san-antonio",
+      "austin"
+    ],
+    "insight_title": "The wettest city in our Texas guide",
+    "climate_note": "Beaumont gets about 65 inches of rain a year, nine more than Houston. It passes 90°F on 95 days and freezes on nine nights. Cooling demand is just over 3,000 degree days. The rain and the damp air behind it matter more to your choice of insulation than the temperature does.",
+    "faqs": [
+      {
+        "q": "Which insulation is best for a Beaumont home that has flooded?",
+        "a": "Closed-cell foam or rigid foam board in the lower walls, since they absorb little water. Fiberglass and cellulose must be removed after a flood. No product makes a wall flood-proof, so the framing behind it still has to be dried and inspected."
+      },
+      {
+        "q": "Is it better to seal or vent a crawl space in Beaumont?",
+        "a": "It depends on flood rules. Outside flood zones, sealing with a liner and dehumidifier keeps floors drier. Inside them, vents may be mandatory, and the floor above should be protected with closed-cell foam or sealed board instead."
+      }
+    ],
+    "climate": {
+      "station": "Beaumont City",
+      "station_id": "USC00410611",
+      "hdd": 1356,
+      "cdd": 3034,
+      "winter_low": 43,
+      "summer_high": 93,
+      "freeze_nights": 9,
+      "hot_days": 95,
+      "snow_in": 0
+    }
   },
   {
     "name": "Midland",
@@ -216,35 +680,122 @@
     "modifier": 0.97,
     "climate_type": "mixed",
     "region": "West Texas",
-    "rebates_text": "Midland is served by Oncor Electric Delivery (Permian Basin region). Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Midland's Permian Basin oil economy creates unusual labor dynamics — when oil prices are high, skilled labor is drawn to oilfield work, pushing up construction and insulation contractor wages. Zone 3 dry desert climate means insulation manages extreme temperature swings (100°F+ summers and freezing winters) without the humidity concerns of the Gulf Coast. The dry climate makes blown fiberglass a particularly good choice here: no moisture management concerns and straightforward installation.",
-    "nearby_cities": ["odessa", "lubbock", "amarillo", "el-paso", "laredo"]
+    "rebates_text": "Midland is served by Oncor Electric Delivery (Permian Basin region). Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "What makes Midland different is labor. When the oilfield is busy, trades are scarce, prices rise and schedules slip; in quiet periods the same job is easier to book. If your project can wait, get quotes at two different times of year. Blown fiberglass and cellulose are both good options in this climate. Caliche and hard soil mean slab foundations are the norm, so nearly all the work is overhead. Wide day-to-night temperature swings make a leaky house uncomfortable at both ends of the day, which is a good reason to include air sealing.",
+    "nearby_cities": [
+      "odessa",
+      "lubbock",
+      "amarillo",
+      "el-paso",
+      "laredo"
+    ],
+    "insight_title": "Dry heat, cold nights and oilfield labor in Midland",
+    "climate_note": "The airport station between Midland and Odessa averages 115 days a year above 90°F and 58 freezing nights. Rainfall is under 14 inches. Heating demand of about 2,400 degree days is close to cooling demand of 2,700, so insulation works in both directions, and dry air keeps the choice of materials simple.",
+    "faqs": [
+      {
+        "q": "Why do insulation quotes in Midland vary so much?",
+        "a": "Local wages follow the oil business. A busy field pulls workers away from construction, so installers charge more or book further ahead. Ask how long a quote is valid, and compare at least three written for the same R-value and sealing work."
+      },
+      {
+        "q": "Is spray foam necessary in Midland's dry climate?",
+        "a": "Rarely. Its moisture resistance is worth less here than on the Gulf Coast. It still makes sense for rim areas, metal buildings and attics full of ducts. For an ordinary attic floor, blown insulation reaches the same R-value for much less."
+      }
+    ],
+    "climate": {
+      "station": "Midland Odessa",
+      "station_id": "USW00023023",
+      "hdd": 2367,
+      "cdd": 2671,
+      "winter_low": 33,
+      "summer_high": 96,
+      "freeze_nights": 58,
+      "hot_days": 115,
+      "snow_in": 4
+    }
   },
   {
     "name": "Killeen",
     "slug": "killeen",
-    "zone": 3,
+    "zone": 2,
     "attic_r": "R-38",
     "wall_r": "R-13",
     "modifier": 0.92,
-    "climate_type": "mixed",
+    "climate_type": "cooling",
     "region": "Central Texas",
-    "rebates_text": "Killeen is served by Oncor Electric Delivery in most areas. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Killeen's proximity to Fort Cavazos (formerly Fort Hood) means high military family turnover and a large rental housing stock — both factors driving insulation upgrade activity. Zone 3 Central Texas climate is moderate compared to the Gulf Coast or Panhandle. Labor rates in Killeen run below the state average. Many rental properties near the military base have inadequate insulation that landlords upgrade to reduce energy costs and improve tenant retention.",
-    "nearby_cities": ["austin", "waco", "san-antonio", "dallas", "houston"]
+    "rebates_text": "Killeen is served by Oncor Electric Delivery in most areas. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Fort Cavazos brings steady turnover, and many houses are owned by landlords or by families who expect to move within a few years. In that situation, simple measures make the most sense: attic top-up, hatch cover and duct sealing. Keep the invoice and the R-value certificate, as they help when renting or selling. Homes from the 1970s and 1980s are common, usually on slabs with straightforward attics. Killeen is listed in Zone 2, but its frost count is closer to that of Fort Worth, so cover attic pipes before winter.",
+    "nearby_cities": [
+      "austin",
+      "waco",
+      "san-antonio",
+      "dallas",
+      "houston"
+    ],
+    "insight_title": "Rental homes and frequent moves shape Killeen projects",
+    "climate_note": "Killeen's station records about 105 days a year above 90°F, 31 freezing nights and 35 inches of rain. Heating demand is about 2,100 degree days and cooling about 2,700. It is noticeably cooler than Austin, an hour to the south, where there are 123 hot days and only 12 freezing nights.",
+    "faqs": [
+      {
+        "q": "Is insulating worthwhile if I will sell my Killeen house in a few years?",
+        "a": "Keep it modest. A blown top-up and air sealing improve comfort at once and are easy to show to a buyer. Expensive work such as a foamed roof deck is harder to recover over a short stay."
+      },
+      {
+        "q": "Can a tenant ask a landlord to insulate?",
+        "a": "You can ask, and evidence helps: photographs of a thin attic and copies of high summer bills. Landlords may be able to use utility programs. Get written permission before making any change yourself, including attic work."
+      }
+    ],
+    "climate": {
+      "station": "Killeen",
+      "station_id": "USC00414792",
+      "hdd": 2072,
+      "cdd": 2682,
+      "winter_low": 36,
+      "summer_high": 97,
+      "freeze_nights": 31,
+      "hot_days": 105,
+      "snow_in": 0
+    }
   },
   {
     "name": "Waco",
     "slug": "waco",
-    "zone": 3,
+    "zone": 2,
     "attic_r": "R-38",
     "wall_r": "R-13",
     "modifier": 0.93,
-    "climate_type": "mixed",
+    "climate_type": "cooling",
     "region": "Central Texas",
-    "rebates_text": "Waco is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Waco sits at the geographic center of Texas in Climate Zone 3 — experiencing both summer heat above 100°F and winter cold. The city has seen significant population growth since 2015 with an active home renovation market. Labor rates run slightly below the Dallas/Fort Worth average. The Brazos River valley location adds humidity compared to West Texas, making vapor management more relevant than in drier Panhandle or West Texas markets.",
-    "nearby_cities": ["austin", "dallas", "killeen", "houston", "san-antonio"]
+    "rebates_text": "Waco is served by Oncor Electric Delivery. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Renovated older homes are a large part of the local market, and insulation is often the hidden gap in a freshly finished house. If you are buying one, ask for photographs taken before the drywall went up. In pre-war houses, walls covered with wooden shiplap and no sheathing leak air through every joint, so removing the drywall to expose the boards makes the house draftier unless a membrane is added behind. Homes near the Brazos and Bosque rivers may have damp crawl spaces that need drainage. Student rentals around Baylor often have low attics and old ducts.",
+    "nearby_cities": [
+      "austin",
+      "dallas",
+      "killeen",
+      "houston",
+      "san-antonio"
+    ],
+    "insight_title": "Waco sits between Dallas winters and Austin summers",
+    "climate_note": "Waco averages 115 days a year above 90°F and about 34 freezing nights, nearly three times as many as Austin. Highs peak around 97°F. Heating demand is close to 2,100 degree days, similar to Dallas, while cooling demand is about 2,900. It is listed in Zone 2, but plan for cold snaps.",
+    "faqs": [
+      {
+        "q": "Does exposed shiplap make a Waco house drafty?",
+        "a": "It can. The boards have gaps, and in old homes the drywall or paper was what slowed the air. Before exposing them, fill the cavity and add an airtight layer behind the boards. Otherwise expect dust and drafts along with the look."
+      },
+      {
+        "q": "What should I check in a renovated Waco home?",
+        "a": "Look in the attic for even depth, sealed holes and ducts that are connected. Ask whether the walls were insulated and for proof. New finishes do not show any of this. An energy audit before closing costs little compared with fixing it later."
+      }
+    ],
+    "climate": {
+      "station": "Waco Regional Airport",
+      "station_id": "USW00013959",
+      "hdd": 2080,
+      "cdd": 2868,
+      "winter_low": 36,
+      "summer_high": 97,
+      "freeze_nights": 34,
+      "hot_days": 115,
+      "snow_in": 1
+    }
   },
   {
     "name": "Odessa",
@@ -255,8 +806,37 @@
     "modifier": 0.95,
     "climate_type": "mixed",
     "region": "West Texas",
-    "rebates_text": "Odessa is served by Oncor Electric Delivery (Permian Basin region). Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Odessa shares the Permian Basin oil economy with neighboring Midland — contractor availability and pricing fluctuate with oil prices. Zone 3 dry desert climate means insulation focuses on extreme temperature management without vapor concerns. The flat West Texas terrain means significant wind exposure, making air sealing alongside blown-in insulation strongly recommended. Odessa's labor rates run slightly below Midland due to slightly lower overall wage pressures.",
-    "nearby_cities": ["midland", "lubbock", "amarillo", "el-paso", "laredo"]
+    "rebates_text": "Odessa is served by Oncor Electric Delivery (Permian Basin region). Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Odessa has more industrial and workshop space than most cities its size, and many owners ask about metal buildings. These sweat when a warm day follows a cold night, even in dry country, so the insulation must stick to the metal or have a sealed facing. Closed-cell foam does this well. Houses are mostly on slabs with modest attics. Wind carries dust through every opening, so seal before you blow. Manufactured homes are common on the edges of town and lose most of their heat through the floor and worn skirting. As in Midland, oil activity affects wages and waiting times.",
+    "nearby_cities": [
+      "midland",
+      "lubbock",
+      "amarillo",
+      "el-paso",
+      "laredo"
+    ],
+    "insight_title": "Odessa: wind, dust and metal buildings",
+    "climate_note": "Odessa's Schlemeyer Field averages 115 days a year above 90°F, 49 freezing nights and under 13 inches of rain. Heating and cooling demand are almost the same, at about 2,500 degree days each. The airport station shared with Midland is slightly warmer in summer, but the two cities can use the same insulation plan.",
+    "faqs": [
+      {
+        "q": "How should I insulate a metal shop building in Odessa?",
+        "a": "Closed-cell foam sprayed directly on the panels stops both heat and condensation. Faced blanket insulation is cheaper but must be installed while the building goes up, or behind a liner. Foam needs a protective coating wherever code asks for a fire barrier."
+      },
+      {
+        "q": "Do Odessa and Midland need different insulation?",
+        "a": "No. Both are dry Zone 3 cities with an R-38 attic target and similar temperatures. Differences in quotes come from contractor workload and the house itself, so it is reasonable to invite bids from both cities."
+      }
+    ],
+    "climate": {
+      "station": "Odessa Schlemeyer Field",
+      "station_id": "USW00003031",
+      "hdd": 2512,
+      "cdd": 2478,
+      "winter_low": 32,
+      "summer_high": 95,
+      "freeze_nights": 49,
+      "hot_days": 115,
+      "snow_in": null
+    }
   }
 ]

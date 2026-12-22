@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", function () {
     '/spray-foam-insulation-calculator',
     '/spray-foam-insulation-calculator/index.html',
     '/blown-in-insulation-calculator',
-    '/blown-in-insulation-calculator/index.html'
+    '/blown-in-insulation-calculator/index.html',
+    '/wall-insulation-calculator',
+    '/wall-insulation-calculator/index.html'
   ];
 
   const isCalcPage = calcPaths.includes(path);
@@ -151,12 +153,9 @@ if (typeof window !== 'undefined') {
 
   var STORAGE_KEY = 'ica_cookie_consent';
 
-  try {
-    if (localStorage.getItem(STORAGE_KEY)) return;
-  } catch (e) { /* private browsing — show banner anyway */ }
-
   function dismiss(choice) {
     try { localStorage.setItem(STORAGE_KEY, choice); } catch (e) {}
+    if (window.icaUpdateConsent) window.icaUpdateConsent(choice);
     var banner = document.getElementById('icaCookieBanner');
     if (banner) {
       banner.style.transform = 'translateY(120%)';
@@ -166,6 +165,7 @@ if (typeof window !== 'undefined') {
   }
 
   function createBanner() {
+    if (document.getElementById('icaCookieBanner')) return;
     var banner = document.createElement('div');
     banner.id = 'icaCookieBanner';
     banner.setAttribute('role', 'dialog');
@@ -195,7 +195,7 @@ if (typeof window !== 'undefined') {
 
     var text = document.createElement('p');
     text.style.cssText = 'margin:0;flex:1;min-width:200px;color:#cbd5e1;';
-    text.innerHTML = 'We use cookies and analytics to improve your experience. See our <a href="/privacy" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a>.';
+    text.innerHTML = 'We use cookies for analytics and, where ads are shown, advertising. See our <a href="/privacy" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a>.';
 
     var btnRow = document.createElement('div');
     btnRow.style.cssText = 'display:flex;gap:8px;flex-shrink:0;';
@@ -216,6 +216,13 @@ if (typeof window !== 'undefined') {
     banner.appendChild(btnRow);
     document.body.appendChild(banner);
   }
+
+  // Lets visitors change their choice later (linked from the Privacy Policy)
+  window.icaOpenCookieSettings = createBanner;
+
+  try {
+    if (localStorage.getItem(STORAGE_KEY)) return;
+  } catch (e) { /* private browsing — show banner anyway */ }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', createBanner);
@@ -266,4 +273,13 @@ if (typeof window !== 'undefined') {
   window.showToast = showToast;
 }
 
-
+/**
+ * IECC climate zone by 3-digit ZIP prefix (index = prefix, 0 = unknown).
+ * Majority zone per prefix, from the ZCTA metadata in the open-source eeweather package.
+ */
+(function () {
+  var ZONES = '0000001111555555555555555555555566566656666666676666666066665555555555444455545544444454540000000000444444444544444444445555655666555666666655555556655555555565555555565655544555555555655564440445544444444444444440444444444444444444444444444444444445444444445554555545504444444433333333444433333333333333343433303222233322222222221101222222022020220233303333333333322333444440444433434433333333323330444444444444444444404444444400555555555555555555555445554550555555555544454444555555555655555555666755556666506566655000565555555066606606666666676676660660777666667777006666656600777776677066666666665555555555555555555540454555444404554444440055544044444444404440444445444444554455055555555555000000220222222033323033333333344433330033333433033333333333333322333332223320222222222222222222443333333355557555555675556000675666666677656555505506555500222203320550043500005405550544343440000033055505503033333330333333333333333333303333333303330333333333333433333500000111444444555544444440555555577877';
+  window.icaZoneForZip = function (zip) {
+    return parseInt(ZONES.charAt(parseInt(String(zip).slice(0, 3), 10)), 10) || null;
+  };
+}());

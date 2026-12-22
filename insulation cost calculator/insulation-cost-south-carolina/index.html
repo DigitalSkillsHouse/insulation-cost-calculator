@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
+  <script src="/assets/js/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4083132987699578"
+     crossorigin="anonymous"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -61,7 +64,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-south-carolina",
     "datePublished": "2026-10-20",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -86,18 +89,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Why does my Charleston floor feel damp or cupped in summer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Humid air under the house is wetting the cool subfloor, and wood floors swell from below. Setting the thermostat very low makes it worse. The cure is drying and sealing the crawl space, not simply adding more fiberglass between the joists."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Upstate need more insulation than the coast?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The page target is the same, R-38 in Zone 3. Greenville has about 1,000 more heating degree days than downtown Charleston, so deeper attics return more there. On the coast, spend first on moisture control and duct sealing."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in South Carolina?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in South Carolina costs $0.46–$4.14 per square foot installed, depending on material. Blown fiberglass runs $0.92–$1.75/sq ft; closed-cell spray foam reaches $2.58–$4.14/sq ft. South Carolina contractor labor is slightly below the national average, which is the primary driver of the difference from national averages." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in South Carolina?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most of South Carolina falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls. The city table above shows the climate zone for major cities in the state." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is South Carolina above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "South Carolina insulation costs track close to the national average. Contractor labor rates here are near the U.S. median, so expect prices in line with the national benchmarks: $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $1,380–$2,630 with blown fiberglass or $1,520–$2,760 with blown cellulose in South Carolina. Across all materials, installed prices run from $0.46 to $4.14 per square foot."
+        }
       }
     ]
   }
@@ -486,6 +498,7 @@
         padding: 20px 16px;
       }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -542,7 +555,7 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
@@ -777,9 +790,9 @@
                 <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
                 <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
                 <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
-                <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
-                <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
-                <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+                <option value="6">Zone 6 — Cold (Minneapolis, Milwaukee)</option>
+                <option value="7">Zone 7 — Very Cold (Duluth, Anchorage)</option>
+                <option value="8">Zone 8 — Subarctic (Fairbanks, Northern Alaska)</option>
               </select>
             </div>
 
@@ -823,7 +836,7 @@
           <!-- STEP 3: Advisor Consultation (In-screen step) -->
           <div class="step" data-step="3">
             <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
-            <p class="step-sub">Connect directly with certified South Carolina insulation experts for free guidance, or skip to view your estimate.</p>
+            <p class="step-sub">Call for free guidance on your project, or skip ahead to your estimate.</p>
 
             <div style="text-align: center; margin: 28px 0 20px;">
               <div style="display: flex; justify-content: center; margin-bottom: 20px;">
@@ -858,19 +871,19 @@
                   <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
               </div>
-              <span class="step-title" style="font-size: 19px;">Formulating Your Savings Report...</span>
+              <span class="step-title" style="font-size: 19px;">Preparing Your Estimate...</span>
               <div class="loading-bar-container">
                 <div class="loading-bar-fill"></div>
               </div>
-              <div class="loading-status-text" id="loadingStatusText">Analyzing local contractor databases...</div>
+              <div class="loading-status-text" id="loadingStatusText">Calculating your estimate...</div>
             </div>
           </div>
 
           <!-- STEP 4: Contact (lead capture) -->
           <div class="step" data-step="4">
             <div class="contact-form-wrap" id="contactFormWrap">
-              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Fill in the form to get your estimate in your email</span>
-              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">We'll send your detailed savings report — no spam, no obligation.</p>
+              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Enter your details to see your estimate</span>
+              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">Your estimate appears on the next screen. We may contact you about your project; see our <a href="/privacy">Privacy Policy</a>.</p>
 
               <div class="contact-field">
                 <label for="leadName">Full name</label>
@@ -917,8 +930,8 @@
             <!-- ═══ SECTION 2: CONTRACTOR FINDER ═══ -->
             <div class="contractor-finder">
               <div class="cf-header">
-                <span class="step-title">Find Verified Contractors Near You</span>
-                <p class="cf-sub">Enter your ZIP code to see insulation pros serving your area</p>
+                <span class="step-title">Request Contractor Quotes</span>
+                <p class="cf-sub">Enter your ZIP code to request quotes for your project</p>
               </div>
 
               <div class="cf-search-row">
@@ -937,26 +950,17 @@
           <!-- STEP 6: Contractor Directory (Full Width, No Sidebar) -->
           <div class="step" data-step="6">
 
-            <!-- Served ZIP: Contractor Results -->
-            <div id="contractorServedView" style="display: none;">
-              <div class="cf-step-header">
-                <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                <span class="cf-live-badge">&#10003; Live Contractor Database</span>
-              </div>
-              <span class="cf-results-title step-title">Verified Insulation Contractors Serving <span id="cfCityName">your area</span> (<span id="cfZipCode"></span>)</span>
-              <p class="cf-results-sub">Connect directly with certified local installers or request instant bids for your insulation project.</p>
-              <div class="business-grid" id="step6BusinessGrid"></div>
-            </div>
+            
 
             <!-- Unserved ZIP: Lead Capture Form -->
             <div id="unservedZipLeadCard" style="display: none;">
               <div class="unserved-card">
                 <div class="cf-step-header">
                   <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                  <span class="cf-custom-badge">Custom Direct Matching</span>
+                  <span class="cf-custom-badge">Quote Request</span>
                 </div>
-                <span class="unserved-headline step-title">Please Fill Out Your Details Below - Our Verified Contractors in Your Area Will Contact You Directly</span>
-                <p class="unserved-sub">We don't have instant online listings for ZIP <strong id="unservedZipSpan"></strong> yet, but our local partner network will review your estimate details and send you free custom bids.</p>
+                <span class="unserved-headline step-title">Request Insulation Quotes</span>
+                <p class="unserved-sub">Send us your project details for ZIP <strong id="unservedZipSpan"></strong>. If an insulation contractor is available in your area, we will share your details with them so they can contact you. We may receive a referral fee. See our <a href="/privacy">Privacy Policy</a>.</p>
 
                 <form id="unservedLeadForm" class="unserved-form">
                   <div class="unserved-form-row">
@@ -983,8 +987,8 @@
                     <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
                     <div>Service: <strong id="unservedServiceText">Attic Insulation</strong></div>
                   </div>
-                  <button type="submit" class="btn btn-primary unserved-submit">Request Free Custom Contractor Quotes &rarr;</button>
-                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. Verified contractors serving your area will reach out to you shortly.</div>
+                  <button type="submit" class="btn btn-primary unserved-submit">Request Quotes &rarr;</button>
+                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. We will be in touch if a contractor is available in your area.</div>
                 </form>
               </div>
             </div>
@@ -1007,99 +1011,69 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
-      <!-- Cost by Material Table -->
-      <h2>South Carolina Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for South Carolina contractor pricing, which runs slightly below the national average. Labor makes up 40–60% of the installed price depending on material — so a state-level labor difference shifts the full installed range, not just the labor portion.</p>
+      <!-- Local Insight -->
+      <h2>Upstate, Midlands and Lowcountry compared</h2>
+      <p>Columbia is the hot spot, with 83 days a year above 90°F. Downtown Charleston has only 25, thanks to sea breezes, but its airport a few miles inland has 64. Greenville has the coolest winters of the group, with 44 freezing nights. Rainfall runs from 44 to 53 inches in the cities listed, and the air is humid all summer.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>South Carolina Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Per year</th><th>Columbia</th><th>Charleston</th><th>Greenville</th><th>North Charleston</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Blown Fiberglass</strong></td>
-              <td>$0.92–$1.75</td>
-              <td>Attic floors</td>
-              <td>R-2.2 to R-2.7</td>
-            </tr>
-            <tr>
-              <td><strong>Blown Cellulose</strong></td>
-              <td>$1.01–$1.84</td>
-              <td>Attic floors, retrofit walls</td>
-              <td>R-3.2 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Fiberglass Batt</strong></td>
-              <td>$0.46–$1.38</td>
-              <td>Open wall cavities, attics</td>
-              <td>R-3.1 to R-3.4</td>
-            </tr>
-            <tr>
-              <td><strong>Open-Cell Spray Foam</strong></td>
-              <td>$1.66–$2.58</td>
-              <td>Walls, crawl spaces</td>
-              <td>R-3.5 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Closed-Cell Spray Foam</strong></td>
-              <td>$2.58–$4.14</td>
-              <td>Rim joists, tight spaces</td>
-              <td>R-6.0 to R-6.5</td>
-            </tr>
+            <tr><td>Heating degree days</td><td>2,210</td><td>1,623</td><td>2,646</td><td>1,844</td></tr>
+            <tr><td>Cooling degree days</td><td>2,418</td><td>2,448</td><td>2,035</td><td>2,434</td></tr>
+            <tr><td>Average January low</td><td>37°F</td><td>44°F</td><td>35°F</td><td>39°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>93°F</td><td>88°F</td><td>91°F</td><td>91°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>33</td><td>6</td><td>44</td><td>22</td></tr>
+            <tr><td>Days at or above 90°F</td><td>83</td><td>24</td><td>52</td><td>64</td></tr>
+            <tr><td>Snowfall (inches)</td><td>n/a</td><td>n/a</td><td>n/a</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Stations: Columbia Owens Downtown Airport; Charleston City; Greenville Downtown Airport; Charleston International Airport.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in South Carolina Homes</h2>
+      <p>In the Lowcountry, many houses stand on raised foundations above damp ground. Air that enters the crawl space in July condenses under a cooled floor, so sealed foam board, closed-cell foam or a fully closed crawl space outlasts hanging batts. Follow the flood rules for your lot before closing vents. Historic Charleston homes with plaster walls were built to dry and should not be filled without expert advice. Upstate houses near Greenville can follow a simpler path of ceiling sealing, blown attic insulation and basement or crawl space walls. Termite inspection gaps are needed statewide wherever foam meets the foundation.</p>
+
+      <!-- Cost by Material Table -->
+      <h2>South Carolina Insulation Cost by Material (2026)</h2>
+      <p>Installed prices in South Carolina run slightly below the national average. Totals are for the area being insulated.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$0.92–$1.75</td><td>$920–$1,750</td><td>$1,380–$2,630</td><td>$1,840–$3,500</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$1.01–$1.84</td><td>$1,010–$1,840</td><td>$1,520–$2,760</td><td>$2,020–$3,680</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.46–$1.38</td><td>$460–$1,380</td><td>$690–$2,070</td><td>$920–$2,760</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.66–$2.58</td><td>$1,660–$2,580</td><td>$2,490–$3,870</td><td>$3,320–$5,160</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.58–$4.14</td><td>$2,580–$4,140</td><td>$3,870–$6,210</td><td>$5,160–$8,280</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- Climate Zone Table -->
-      <h2>South Carolina Climate Zones and DOE R-Value Requirements</h2>
-      <p>South Carolina's mixed climate requires insulation that performs in both summer heat and winter cold. The state spans Zone 3; R-value requirements vary by zone — most of the state (Zone 3) calls for R-38 attics and R-13 walls. See the city table below for your specific area.</p>
+      <h2>R-Value Targets and Attic Heat Loss in South Carolina</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>City</th>
-              <th>IECC Climate Zone</th>
-              <th>Attic R-Value</th>
-              <th>Wall R-Value</th>
-            </tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-                      <tr>
-            <td>Columbia</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>Charleston</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>Greenville</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>North Charleston</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
+            <tr><td>Columbia</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>4.2</td><td>2.1</td></tr>
+            <tr><td>Charleston</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>3.1</td><td>1.5</td></tr>
+            <tr><td>Greenville</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>5.0</td><td>2.5</td></tr>
+            <tr><td>North Charleston</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>3.5</td><td>1.7</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
-<!-- Calculator CTA -->
       <div class="cta-block">
         <p><strong>Get an instant estimate for your South Carolina project.</strong>Enter your square footage and climate zone to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
@@ -1109,46 +1083,28 @@
         </div>
       </div>
 
-      <!-- Cost Drivers -->
-      <h2>What Drives Insulation Costs in South Carolina?</h2>
-      <p>Labor is the biggest variable between South Carolina and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much by state. Contractor wages, demand cycles, and distance from distribution centers drive the gap.</p>
-      <p>Three things move the quote up or down the most in South Carolina:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-38 in South Carolina adds depth — more bags, more time, higher total cost. But the energy savings usually justify it within 4–7 years.</li>
-      </ul>
-
       <!-- Rebates & Incentives -->
       <h2>South Carolina Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
         <strong>Save on Your Project</strong>
-        <p>Dominion Energy South Carolina customers can access rebates of up to $300 on qualifying duct insulation and sealing through the Dominion Energy EnergyWise program — attic and wall insulation rebate availability varies; verify current eligible measures at dominionenergy.com/sc before scheduling. Duke Energy Carolinas customers in the Upstate (Greenville, Spartanburg) have access to a parallel rebate structure. South Carolina Energy Office administers the Low-Income Home Energy Assistance Program (LIHEAP) with a weatherization component. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.</p>
+        <p>Dominion Energy South Carolina customers can access rebates of up to $300 on qualifying duct insulation and sealing through the Dominion Energy EnergyWise program — attic and wall insulation rebate availability varies; verify current eligible measures at dominionenergy.com/sc before scheduling. Duke Energy Carolinas customers in the Upstate (Greenville, Spartanburg) have access to a parallel rebate structure. South Carolina Energy Office administers the Low-Income Home Energy Assistance Program (LIHEAP) with a weatherization component. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <!-- Local Considerations -->
-      <h2>Insulation in South Carolina: Local Considerations</h2>
-      <p>South Carolina's coastal areas (Charleston, Myrtle Beach) combine subtropical humidity with increasing hurricane exposure — a combination that mandates moisture-resistant insulation choices as a first principle. Charleston recorded direct hurricane hits in 1752, 1885, 1893, 1940, and has had near-misses from multiple major storms since; homes in coastal Lowcountry counties built after 2004 must meet Florida-level wind codes. The state's Piedmont region (Greenville, Spartanburg, Zone 3) has a cooler climate than the coast — winters can see 20°F cold snaps — while the coast stays above freezing almost all winter. Columbia, the capital, sits in a heat island effect that can add 5-8°F to summer highs compared to rural areas, making attic insulation more valuable for cooling load reduction in city neighborhoods.</p>
-
       <!-- FAQ Section -->
-      <h2>Frequently Asked Questions — Insulation in South Carolina</h2>
+      <h2>South Carolina Insulation Questions</h2>
 
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>Why does my Charleston floor feel damp or cupped in summer?</h3>
+          <p>Humid air under the house is wetting the cool subfloor, and wood floors swell from below. Setting the thermostat very low makes it worse. The cure is drying and sealing the crawl space, not simply adding more fiberglass between the joists.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>Does the Upstate need more insulation than the coast?</h3>
+          <p>The page target is the same, R-38 in Zone 3. Greenville has about 1,000 more heating degree days than downtown Charleston, so deeper attics return more there. On the coast, spend first on moisture control and duct sealing.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in South Carolina?</h3>
-          <p>Insulation in South Carolina costs $0.46–$4.14 per square foot installed, depending on material. Blown fiberglass runs $0.92–$1.75/sq ft; closed-cell spray foam reaches $2.58–$4.14/sq ft. South Carolina contractor labor is slightly below the national average, which is the primary driver of the difference from national averages.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in South Carolina?</h3>
-          <p>Most of South Carolina falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls. The city table above shows the climate zone for major cities in the state.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is South Carolina above or below average for insulation costs?</h3>
-          <p>South Carolina insulation costs track close to the national average. Contractor labor rates here are near the U.S. median, so expect prices in line with the national benchmarks: $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in South Carolina?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.46–$1.38/sq ft installed in South Carolina, best for open wall cavities and accessible attic floors. Blown fiberglass ($0.92–$1.75/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $1,380–$2,630 with blown fiberglass or $1,520–$2,760 with blown cellulose in South Carolina. Across all materials, installed prices run from $0.46 to $4.14 per square foot.</p>
         </div>
       </div>
 

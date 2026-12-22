@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
+  <script src="/assets/js/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4083132987699578"
+     crossorigin="anonymous"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -61,7 +64,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-minnesota",
     "datePublished": "2026-10-20",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -86,18 +89,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "What stops ice dams on a Minneapolis story-and-a-half?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sealing the leaks into the side attics and insulating the slopes as fully as the rafters allow. Where rafters are shallow, some owners add rigid insulation above the deck when they reroof. Raking snow off the lower roof helps in the meantime."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a blower door test in Minnesota?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is worth requesting, before and after. It measures how much air leaks and shows where, and the second reading proves the sealing was done. In a tight house, also confirm that fuel-burning appliances still draft safely."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in Minnesota?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in Minnesota costs $0.56–$5.04 per square foot installed, depending on material. Blown fiberglass runs $1.12–$2.13/sq ft; closed-cell spray foam reaches $3.14–$5.04/sq ft. Minnesota contractor labor is moderately above the national average, which is the primary driver of the difference from national averages." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in Minnesota?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most of Minnesota falls in IECC Climate Zone 6, where the DOE recommends R-60 for attics and R-21 for exterior walls. Note that Minnesota spans Zones 6 and 7 — cities in different zones have different R-value minimums. Check the city table above to find your specific zone and R-value requirement." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Minnesota above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Minnesota insulation costs run moderately above the national average. Higher contractor wages and stronger demand in this market push installed prices above the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $1,680–$3,200 with blown fiberglass or $1,850–$3,360 with blown cellulose in Minnesota. Across all materials, installed prices run from $0.56 to $5.04 per square foot."
+        }
       }
     ]
   }
@@ -486,6 +498,7 @@
         padding: 20px 16px;
       }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -542,7 +555,7 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
@@ -777,9 +790,9 @@
                 <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
                 <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
                 <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
-                <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
-                <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
-                <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+                <option value="6">Zone 6 — Cold (Minneapolis, Milwaukee)</option>
+                <option value="7">Zone 7 — Very Cold (Duluth, Anchorage)</option>
+                <option value="8">Zone 8 — Subarctic (Fairbanks, Northern Alaska)</option>
               </select>
             </div>
 
@@ -823,7 +836,7 @@
           <!-- STEP 3: Advisor Consultation (In-screen step) -->
           <div class="step" data-step="3">
             <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
-            <p class="step-sub">Connect directly with certified Minnesota insulation experts for free guidance, or skip to view your estimate.</p>
+            <p class="step-sub">Call for free guidance on your project, or skip ahead to your estimate.</p>
 
             <div style="text-align: center; margin: 28px 0 20px;">
               <div style="display: flex; justify-content: center; margin-bottom: 20px;">
@@ -858,19 +871,19 @@
                   <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
               </div>
-              <span class="step-title" style="font-size: 19px;">Formulating Your Savings Report...</span>
+              <span class="step-title" style="font-size: 19px;">Preparing Your Estimate...</span>
               <div class="loading-bar-container">
                 <div class="loading-bar-fill"></div>
               </div>
-              <div class="loading-status-text" id="loadingStatusText">Analyzing local contractor databases...</div>
+              <div class="loading-status-text" id="loadingStatusText">Calculating your estimate...</div>
             </div>
           </div>
 
           <!-- STEP 4: Contact (lead capture) -->
           <div class="step" data-step="4">
             <div class="contact-form-wrap" id="contactFormWrap">
-              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Fill in the form to get your estimate in your email</span>
-              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">We'll send your detailed savings report — no spam, no obligation.</p>
+              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Enter your details to see your estimate</span>
+              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">Your estimate appears on the next screen. We may contact you about your project; see our <a href="/privacy">Privacy Policy</a>.</p>
 
               <div class="contact-field">
                 <label for="leadName">Full name</label>
@@ -917,8 +930,8 @@
             <!-- ═══ SECTION 2: CONTRACTOR FINDER ═══ -->
             <div class="contractor-finder">
               <div class="cf-header">
-                <span class="step-title">Find Verified Contractors Near You</span>
-                <p class="cf-sub">Enter your ZIP code to see insulation pros serving your area</p>
+                <span class="step-title">Request Contractor Quotes</span>
+                <p class="cf-sub">Enter your ZIP code to request quotes for your project</p>
               </div>
 
               <div class="cf-search-row">
@@ -937,26 +950,17 @@
           <!-- STEP 6: Contractor Directory (Full Width, No Sidebar) -->
           <div class="step" data-step="6">
 
-            <!-- Served ZIP: Contractor Results -->
-            <div id="contractorServedView" style="display: none;">
-              <div class="cf-step-header">
-                <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                <span class="cf-live-badge">&#10003; Live Contractor Database</span>
-              </div>
-              <span class="cf-results-title step-title">Verified Insulation Contractors Serving <span id="cfCityName">your area</span> (<span id="cfZipCode"></span>)</span>
-              <p class="cf-results-sub">Connect directly with certified local installers or request instant bids for your insulation project.</p>
-              <div class="business-grid" id="step6BusinessGrid"></div>
-            </div>
+            
 
             <!-- Unserved ZIP: Lead Capture Form -->
             <div id="unservedZipLeadCard" style="display: none;">
               <div class="unserved-card">
                 <div class="cf-step-header">
                   <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                  <span class="cf-custom-badge">Custom Direct Matching</span>
+                  <span class="cf-custom-badge">Quote Request</span>
                 </div>
-                <span class="unserved-headline step-title">Please Fill Out Your Details Below - Our Verified Contractors in Your Area Will Contact You Directly</span>
-                <p class="unserved-sub">We don't have instant online listings for ZIP <strong id="unservedZipSpan"></strong> yet, but our local partner network will review your estimate details and send you free custom bids.</p>
+                <span class="unserved-headline step-title">Request Insulation Quotes</span>
+                <p class="unserved-sub">Send us your project details for ZIP <strong id="unservedZipSpan"></strong>. If an insulation contractor is available in your area, we will share your details with them so they can contact you. We may receive a referral fee. See our <a href="/privacy">Privacy Policy</a>.</p>
 
                 <form id="unservedLeadForm" class="unserved-form">
                   <div class="unserved-form-row">
@@ -983,8 +987,8 @@
                     <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
                     <div>Service: <strong id="unservedServiceText">Attic Insulation</strong></div>
                   </div>
-                  <button type="submit" class="btn btn-primary unserved-submit">Request Free Custom Contractor Quotes &rarr;</button>
-                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. Verified contractors serving your area will reach out to you shortly.</div>
+                  <button type="submit" class="btn btn-primary unserved-submit">Request Quotes &rarr;</button>
+                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. We will be in touch if a contractor is available in your area.</div>
                 </form>
               </div>
             </div>
@@ -1007,99 +1011,69 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
-      <!-- Cost by Material Table -->
-      <h2>Minnesota Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for Minnesota contractor pricing, which runs moderately above the national average. Labor makes up 40–60% of the installed price depending on material — so a state-level labor difference shifts the full installed range, not just the labor portion.</p>
+      <!-- Local Insight -->
+      <h2>Twin Cities versus the North Shore</h2>
+      <p>Duluth averages a January low of 2°F, 177 freezing nights and 90 inches of snow. Minneapolis is warmer but still sees a January low near 9°F and about 7,400 heating degree days. Rochester sits between them. These are among the highest heating demands of any large cities in the lower 48, so small flaws in a ceiling have a large cost.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>Minnesota Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Per year</th><th>Minneapolis</th><th>Saint Paul</th><th>Rochester</th><th>Duluth</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Blown Fiberglass</strong></td>
-              <td>$1.12–$2.13</td>
-              <td>Attic floors</td>
-              <td>R-2.2 to R-2.7</td>
-            </tr>
-            <tr>
-              <td><strong>Blown Cellulose</strong></td>
-              <td>$1.23–$2.24</td>
-              <td>Attic floors, retrofit walls</td>
-              <td>R-3.2 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Fiberglass Batt</strong></td>
-              <td>$0.56–$1.68</td>
-              <td>Open wall cavities, attics</td>
-              <td>R-3.1 to R-3.4</td>
-            </tr>
-            <tr>
-              <td><strong>Open-Cell Spray Foam</strong></td>
-              <td>$2.02–$3.14</td>
-              <td>Walls, crawl spaces</td>
-              <td>R-3.5 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Closed-Cell Spray Foam</strong></td>
-              <td>$3.14–$5.04</td>
-              <td>Rim joists, tight spaces</td>
-              <td>R-6.0 to R-6.5</td>
-            </tr>
+            <tr><td>Heating degree days</td><td>7,399</td><td>7,443</td><td>7,856</td><td>9,115</td></tr>
+            <tr><td>Cooling degree days</td><td>830</td><td>724</td><td>533</td><td>255</td></tr>
+            <tr><td>Average January low</td><td>9°F</td><td>9°F</td><td>7°F</td><td>2°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>83°F</td><td>83°F</td><td>80°F</td><td>78°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>147</td><td>146</td><td>156</td><td>177</td></tr>
+            <tr><td>Days at or above 90°F</td><td>12</td><td>12</td><td>5</td><td>2</td></tr>
+            <tr><td>Snowfall (inches)</td><td>51</td><td>n/a</td><td>53</td><td>90</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Stations: Minneapolis/St Paul Airport; St Paul Downtown Airport; Rochester International Airport; Duluth.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in Minnesota Homes</h2>
+      <p>Air sealing is the first half of any Minnesota attic job. Moist indoor air that leaks into a cold attic freezes on the roof nails and sheathing, then drips during a thaw. After sealing, blow to full depth and keep the soffit vents clear with baffles. Minnesota walls need a vapor retarder on the inside, and basement walls need rigid or spray foam against the concrete instead of bare fiberglass. Story-and-a-half houses, common in Minneapolis and Saint Paul, are the hardest homes to protect from ice dams because the slopes leave so little space.</p>
+
+      <!-- Cost by Material Table -->
+      <h2>Minnesota Insulation Cost by Material (2026)</h2>
+      <p>Installed prices in Minnesota run about 12% above the national average. Totals are for the area being insulated.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$1.12–$2.13</td><td>$1,120–$2,130</td><td>$1,680–$3,200</td><td>$2,240–$4,260</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$1.23–$2.24</td><td>$1,230–$2,240</td><td>$1,850–$3,360</td><td>$2,460–$4,480</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.56–$1.68</td><td>$560–$1,680</td><td>$840–$2,520</td><td>$1,120–$3,360</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$2.02–$3.14</td><td>$2,020–$3,140</td><td>$3,030–$4,710</td><td>$4,040–$6,280</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$3.14–$5.04</td><td>$3,140–$5,040</td><td>$4,710–$7,560</td><td>$6,280–$10,080</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- Climate Zone Table -->
-      <h2>Minnesota Climate Zones and DOE R-Value Requirements</h2>
-      <p>Minnesota's cold winters make attic insulation one of the highest-return home improvements available. Most of Minnesota falls in Zones 6 and 7, where the DOE recommends R-60 for attics and R-21 for exterior walls — upgrading from R-19 to R-60 can cut heating costs by 20–30%.</p>
+      <h2>R-Value Targets and Attic Heat Loss in Minnesota</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>City</th>
-              <th>IECC Climate Zone</th>
-              <th>Attic R-Value</th>
-              <th>Wall R-Value</th>
-            </tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-                      <tr>
-            <td>Minneapolis</td>
-            <td>Zone 6</td>
-            <td>R-49 to R-60</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Saint Paul</td>
-            <td>Zone 6</td>
-            <td>R-49 to R-60</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Rochester</td>
-            <td>Zone 6</td>
-            <td>R-49 to R-60</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Duluth</td>
-            <td>Zone 7</td>
-            <td>R-60</td>
-            <td>R-21</td>
-          </tr>
+            <tr><td>Minneapolis</td><td>Zone 6</td><td>R-49 to R-60</td><td>R-21</td><td>14.0</td><td>5.4</td></tr>
+            <tr><td>Saint Paul</td><td>Zone 6</td><td>R-49 to R-60</td><td>R-21</td><td>14.1</td><td>5.5</td></tr>
+            <tr><td>Rochester</td><td>Zone 6</td><td>R-49 to R-60</td><td>R-21</td><td>14.9</td><td>5.8</td></tr>
+            <tr><td>Duluth</td><td>Zone 7</td><td>R-60</td><td>R-21</td><td>17.3</td><td>5.5</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
-<!-- Calculator CTA -->
       <div class="cta-block">
         <p><strong>Get an instant estimate for your Minnesota project.</strong>Enter your square footage and climate zone to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
@@ -1109,46 +1083,28 @@
         </div>
       </div>
 
-      <!-- Cost Drivers -->
-      <h2>What Drives Insulation Costs in Minnesota?</h2>
-      <p>Labor is the biggest variable between Minnesota and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much by state. Contractor wages, demand cycles, and distance from distribution centers drive the gap.</p>
-      <p>Three things move the quote up or down the most in Minnesota:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-60 in Minnesota adds depth — more bags, more time, higher total cost. But the energy savings usually justify it within 4–7 years.</li>
-      </ul>
-
       <!-- Rebates & Incentives -->
       <h2>Minnesota Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
         <strong>Save on Your Project</strong>
-        <p>Xcel Energy's Home Energy Squad program is one of the most comprehensive utility offerings in the country — for $100, Xcel sends a team to seal air leaks and add attic insulation up to a specified level, with the rebate covering most of the labor. Customers completing the Home Energy Squad visit are then eligible for additional rebates of $200–$600 on larger insulation projects. CenterPoint Energy customers receive natural gas efficiency rebates of $100–$300. Minnesota's Commerce Department Weatherization Assistance Program provides free insulation to qualifying low-income households. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.</p>
+        <p>Xcel Energy's Home Energy Squad program is one of the most comprehensive utility offerings in the country — for $100, Xcel sends a team to seal air leaks and add attic insulation up to a specified level, with the rebate covering most of the labor. Customers completing the Home Energy Squad visit are then eligible for additional rebates of $200–$600 on larger insulation projects. CenterPoint Energy customers receive natural gas efficiency rebates of $100–$300. Minnesota's Commerce Department Weatherization Assistance Program provides free insulation to qualifying low-income households. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <!-- Local Considerations -->
-      <h2>Insulation in Minnesota: Local Considerations</h2>
-      <p>Duluth (Zone 7) has a mean January temperature of approximately 11°F (average lows near 3°F), making it one of the coldest major cities in the lower 48 and is one of the coldest major cities in the lower 48 — R-60 attic insulation is the practical minimum, and many energy auditors recommend R-70 to R-80 for homes in the Duluth area. Minnesota's ice dam problem is so prevalent that the state has become one of the leading sources of research on ice dam prevention — the Minnesota Department of Commerce recommends a specific sequence: air seal first, then insulate to R-60, then verify with a blower door test showing 3 ACH50 or better. Minneapolis's bungalow neighborhoods (mostly 1910-1930s construction) are the source of most ice dam damage claims — their low-pitched roofs and complex attic geometries make thorough air sealing difficult but are exactly where the payback is highest.</p>
-
       <!-- FAQ Section -->
-      <h2>Frequently Asked Questions — Insulation in Minnesota</h2>
+      <h2>Minnesota Insulation Questions</h2>
 
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>What stops ice dams on a Minneapolis story-and-a-half?</h3>
+          <p>Sealing the leaks into the side attics and insulating the slopes as fully as the rafters allow. Where rafters are shallow, some owners add rigid insulation above the deck when they reroof. Raking snow off the lower roof helps in the meantime.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>Do I need a blower door test in Minnesota?</h3>
+          <p>It is worth requesting, before and after. It measures how much air leaks and shows where, and the second reading proves the sealing was done. In a tight house, also confirm that fuel-burning appliances still draft safely.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in Minnesota?</h3>
-          <p>Insulation in Minnesota costs $0.56–$5.04 per square foot installed, depending on material. Blown fiberglass runs $1.12–$2.13/sq ft; closed-cell spray foam reaches $3.14–$5.04/sq ft. Minnesota contractor labor is moderately above the national average, which is the primary driver of the difference from national averages.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in Minnesota?</h3>
-          <p>Most of Minnesota falls in IECC Climate Zone 6, where the DOE recommends R-60 for attics and R-21 for exterior walls. Note that Minnesota spans Zones 6 and 7 — cities in different zones have different R-value minimums. Check the city table above to find your specific zone and R-value requirement.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is Minnesota above or below average for insulation costs?</h3>
-          <p>Minnesota insulation costs run moderately above the national average. Higher contractor wages and stronger demand in this market push installed prices above the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in Minnesota?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.56–$1.68/sq ft installed in Minnesota, best for open wall cavities and accessible attic floors. Blown fiberglass ($1.12–$2.13/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $1,680–$3,200 with blown fiberglass or $1,850–$3,360 with blown cellulose in Minnesota. Across all materials, installed prices run from $0.56 to $5.04 per square foot.</p>
         </div>
       </div>
 

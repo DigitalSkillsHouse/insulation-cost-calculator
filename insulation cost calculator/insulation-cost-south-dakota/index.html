@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
+  <script src="/assets/js/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4083132987699578"
+     crossorigin="anonymous"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -61,7 +64,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-south-dakota",
     "datePublished": "2026-10-20",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -86,18 +89,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "What is the best way to find leaks in an old South Dakota farmhouse?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A blower door test combined with an infrared camera in cold weather. The fan pulls outside air through every gap and the camera shows it. Pay attention to where additions meet the original house, and to the sill above the foundation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I insulate a Black Hills cabin that is only used part-time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, but plan for freezing. Insulation slows heat loss and cannot replace heat, so drain the plumbing if the cabin will be left unheated. Closed-cell foam or mineral wool copes better with repeated damp than bare fiberglass does."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in South Dakota?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in South Dakota costs $0.45–$4.05 per square foot installed, depending on material. Blown fiberglass runs $0.90–$1.71/sq ft; closed-cell spray foam reaches $2.52–$4.05/sq ft. South Dakota contractor labor is slightly below the national average, which is the primary driver of the difference from national averages." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in South Dakota?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most of South Dakota falls in IECC Climate Zone 6, where the DOE recommends R-49 for attics and R-21 for exterior walls. Note that South Dakota spans Zones 6 and 7 — cities in different zones have different R-value minimums. Check the city table above to find your specific zone and R-value requirement." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is South Dakota above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "South Dakota insulation costs are slightly below the national average. Lower contractor wage rates in this market keep installed prices below the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $1,350–$2,570 with blown fiberglass or $1,490–$2,700 with blown cellulose in South Dakota. Across all materials, installed prices run from $0.45 to $4.05 per square foot."
+        }
       }
     ]
   }
@@ -486,6 +498,7 @@
         padding: 20px 16px;
       }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -542,7 +555,7 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
@@ -777,9 +790,9 @@
                 <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
                 <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
                 <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
-                <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
-                <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
-                <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+                <option value="6">Zone 6 — Cold (Minneapolis, Milwaukee)</option>
+                <option value="7">Zone 7 — Very Cold (Duluth, Anchorage)</option>
+                <option value="8">Zone 8 — Subarctic (Fairbanks, Northern Alaska)</option>
               </select>
             </div>
 
@@ -823,7 +836,7 @@
           <!-- STEP 3: Advisor Consultation (In-screen step) -->
           <div class="step" data-step="3">
             <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
-            <p class="step-sub">Connect directly with certified South Dakota insulation experts for free guidance, or skip to view your estimate.</p>
+            <p class="step-sub">Call for free guidance on your project, or skip ahead to your estimate.</p>
 
             <div style="text-align: center; margin: 28px 0 20px;">
               <div style="display: flex; justify-content: center; margin-bottom: 20px;">
@@ -858,19 +871,19 @@
                   <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
               </div>
-              <span class="step-title" style="font-size: 19px;">Formulating Your Savings Report...</span>
+              <span class="step-title" style="font-size: 19px;">Preparing Your Estimate...</span>
               <div class="loading-bar-container">
                 <div class="loading-bar-fill"></div>
               </div>
-              <div class="loading-status-text" id="loadingStatusText">Analyzing local contractor databases...</div>
+              <div class="loading-status-text" id="loadingStatusText">Calculating your estimate...</div>
             </div>
           </div>
 
           <!-- STEP 4: Contact (lead capture) -->
           <div class="step" data-step="4">
             <div class="contact-form-wrap" id="contactFormWrap">
-              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Fill in the form to get your estimate in your email</span>
-              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">We'll send your detailed savings report — no spam, no obligation.</p>
+              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Enter your details to see your estimate</span>
+              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">Your estimate appears on the next screen. We may contact you about your project; see our <a href="/privacy">Privacy Policy</a>.</p>
 
               <div class="contact-field">
                 <label for="leadName">Full name</label>
@@ -917,8 +930,8 @@
             <!-- ═══ SECTION 2: CONTRACTOR FINDER ═══ -->
             <div class="contractor-finder">
               <div class="cf-header">
-                <span class="step-title">Find Verified Contractors Near You</span>
-                <p class="cf-sub">Enter your ZIP code to see insulation pros serving your area</p>
+                <span class="step-title">Request Contractor Quotes</span>
+                <p class="cf-sub">Enter your ZIP code to request quotes for your project</p>
               </div>
 
               <div class="cf-search-row">
@@ -937,26 +950,17 @@
           <!-- STEP 6: Contractor Directory (Full Width, No Sidebar) -->
           <div class="step" data-step="6">
 
-            <!-- Served ZIP: Contractor Results -->
-            <div id="contractorServedView" style="display: none;">
-              <div class="cf-step-header">
-                <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                <span class="cf-live-badge">&#10003; Live Contractor Database</span>
-              </div>
-              <span class="cf-results-title step-title">Verified Insulation Contractors Serving <span id="cfCityName">your area</span> (<span id="cfZipCode"></span>)</span>
-              <p class="cf-results-sub">Connect directly with certified local installers or request instant bids for your insulation project.</p>
-              <div class="business-grid" id="step6BusinessGrid"></div>
-            </div>
+            
 
             <!-- Unserved ZIP: Lead Capture Form -->
             <div id="unservedZipLeadCard" style="display: none;">
               <div class="unserved-card">
                 <div class="cf-step-header">
                   <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                  <span class="cf-custom-badge">Custom Direct Matching</span>
+                  <span class="cf-custom-badge">Quote Request</span>
                 </div>
-                <span class="unserved-headline step-title">Please Fill Out Your Details Below - Our Verified Contractors in Your Area Will Contact You Directly</span>
-                <p class="unserved-sub">We don't have instant online listings for ZIP <strong id="unservedZipSpan"></strong> yet, but our local partner network will review your estimate details and send you free custom bids.</p>
+                <span class="unserved-headline step-title">Request Insulation Quotes</span>
+                <p class="unserved-sub">Send us your project details for ZIP <strong id="unservedZipSpan"></strong>. If an insulation contractor is available in your area, we will share your details with them so they can contact you. We may receive a referral fee. See our <a href="/privacy">Privacy Policy</a>.</p>
 
                 <form id="unservedLeadForm" class="unserved-form">
                   <div class="unserved-form-row">
@@ -983,8 +987,8 @@
                     <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
                     <div>Service: <strong id="unservedServiceText">Attic Insulation</strong></div>
                   </div>
-                  <button type="submit" class="btn btn-primary unserved-submit">Request Free Custom Contractor Quotes &rarr;</button>
-                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. Verified contractors serving your area will reach out to you shortly.</div>
+                  <button type="submit" class="btn btn-primary unserved-submit">Request Quotes &rarr;</button>
+                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. We will be in touch if a contractor is available in your area.</div>
                 </form>
               </div>
             </div>
@@ -1007,99 +1011,69 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
-      <!-- Cost by Material Table -->
-      <h2>South Dakota Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for South Dakota contractor pricing, which runs slightly below the national average. Labor makes up 40–60% of the installed price depending on material — so a state-level labor difference shifts the full installed range, not just the labor portion.</p>
+      <!-- Local Insight -->
+      <h2>Prairie cold and Black Hills swings</h2>
+      <p>Aberdeen and Brookings are the cold end of South Dakota, with January lows of 2 to 4°F and more than 8,200 heating degree days. Rapid City is milder in winter and has twice as many days over 90°F as Sioux Falls, 32 against 15. Snowfall is similar across the state, between 36 and 49 inches.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>South Dakota Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Per year</th><th>Sioux Falls</th><th>Rapid City</th><th>Aberdeen</th><th>Brookings</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Blown Fiberglass</strong></td>
-              <td>$0.90–$1.71</td>
-              <td>Attic floors</td>
-              <td>R-2.2 to R-2.7</td>
-            </tr>
-            <tr>
-              <td><strong>Blown Cellulose</strong></td>
-              <td>$0.99–$1.80</td>
-              <td>Attic floors, retrofit walls</td>
-              <td>R-3.2 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Fiberglass Batt</strong></td>
-              <td>$0.45–$1.35</td>
-              <td>Open wall cavities, attics</td>
-              <td>R-3.1 to R-3.4</td>
-            </tr>
-            <tr>
-              <td><strong>Open-Cell Spray Foam</strong></td>
-              <td>$1.62–$2.52</td>
-              <td>Walls, crawl spaces</td>
-              <td>R-3.5 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Closed-Cell Spray Foam</strong></td>
-              <td>$2.52–$4.05</td>
-              <td>Rim joists, tight spaces</td>
-              <td>R-6.0 to R-6.5</td>
-            </tr>
+            <tr><td>Heating degree days</td><td>7,248</td><td>7,252</td><td>8,222</td><td>8,378</td></tr>
+            <tr><td>Cooling degree days</td><td>847</td><td>607</td><td>630</td><td>524</td></tr>
+            <tr><td>Average January low</td><td>8°F</td><td>13°F</td><td>2°F</td><td>4°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>85°F</td><td>86°F</td><td>85°F</td><td>81°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>162</td><td>174</td><td>179</td><td>177</td></tr>
+            <tr><td>Days at or above 90°F</td><td>15</td><td>32</td><td>15</td><td>8</td></tr>
+            <tr><td>Snowfall (inches)</td><td>45</td><td>48</td><td>43</td><td>36</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Stations: Sioux Falls; Rapid City Regional Airport; Aberdeen; Brookings 2 NE.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in South Dakota Homes</h2>
+      <p>Rapid City's warm downslope winds can melt a roof's snow at midday and refreeze it by evening, so even insulation and steady roof temperatures matter there. On the eastern prairie the challenge is long exposure to wind and cold. Farmhouses often have additions from several decades, each insulated differently, and the joints between them leak most. An infrared scan on a cold day finds those joints quickly. Cabins in the Black Hills that are heated only at weekends should have pipes kept inside the insulated shell and a vapor retarder that is properly sealed, because warm-up periods release a lot of moisture.</p>
+
+      <!-- Cost by Material Table -->
+      <h2>South Dakota Insulation Cost by Material (2026)</h2>
+      <p>Installed prices in South Dakota run slightly below the national average. Totals are for the area being insulated.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$0.90–$1.71</td><td>$900–$1,710</td><td>$1,350–$2,570</td><td>$1,800–$3,420</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$0.99–$1.80</td><td>$990–$1,800</td><td>$1,490–$2,700</td><td>$1,980–$3,600</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.45–$1.35</td><td>$450–$1,350</td><td>$680–$2,030</td><td>$900–$2,700</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.62–$2.52</td><td>$1,620–$2,520</td><td>$2,430–$3,780</td><td>$3,240–$5,040</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.52–$4.05</td><td>$2,520–$4,050</td><td>$3,780–$6,080</td><td>$5,040–$8,100</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- Climate Zone Table -->
-      <h2>South Dakota Climate Zones and DOE R-Value Requirements</h2>
-      <p>South Dakota's cold winters make attic insulation one of the highest-return home improvements available. Most of South Dakota falls in Zones 6 and 7, where the DOE recommends R-49 for attics and R-21 for exterior walls — upgrading from R-19 to R-49 can cut heating costs by 20–30%.</p>
+      <h2>R-Value Targets and Attic Heat Loss in South Dakota</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>City</th>
-              <th>IECC Climate Zone</th>
-              <th>Attic R-Value</th>
-              <th>Wall R-Value</th>
-            </tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-                      <tr>
-            <td>Sioux Falls</td>
-            <td>Zone 6</td>
-            <td>R-49 to R-60</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Rapid City</td>
-            <td>Zone 6</td>
-            <td>R-49 to R-60</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Aberdeen</td>
-            <td>Zone 7</td>
-            <td>R-60</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Brookings</td>
-            <td>Zone 6</td>
-            <td>R-49 to R-60</td>
-            <td>R-21</td>
-          </tr>
+            <tr><td>Sioux Falls</td><td>Zone 6</td><td>R-49 to R-60</td><td>R-21</td><td>13.7</td><td>5.3</td></tr>
+            <tr><td>Rapid City</td><td>Zone 6</td><td>R-49 to R-60</td><td>R-21</td><td>13.7</td><td>5.3</td></tr>
+            <tr><td>Aberdeen</td><td>Zone 6</td><td>R-49 to R-60</td><td>R-21</td><td>15.6</td><td>6.0</td></tr>
+            <tr><td>Brookings</td><td>Zone 6</td><td>R-49 to R-60</td><td>R-21</td><td>15.9</td><td>6.2</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
-<!-- Calculator CTA -->
       <div class="cta-block">
         <p><strong>Get an instant estimate for your South Dakota project.</strong>Enter your square footage and climate zone to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
@@ -1109,46 +1083,28 @@
         </div>
       </div>
 
-      <!-- Cost Drivers -->
-      <h2>What Drives Insulation Costs in South Dakota?</h2>
-      <p>Labor is the biggest variable between South Dakota and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much by state. Contractor wages, demand cycles, and distance from distribution centers drive the gap.</p>
-      <p>Three things move the quote up or down the most in South Dakota:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-49 in South Dakota adds depth — more bags, more time, higher total cost. But the energy savings usually justify it within 4–7 years.</li>
-      </ul>
-
       <!-- Rebates & Incentives -->
       <h2>South Dakota Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
         <strong>Save on Your Project</strong>
-        <p>Black Hills Energy customers in western South Dakota can access rebates of $100–$200 on qualifying insulation through the Black Hills Energy Home Energy Rebate program. Otter Tail Power and Northwestern Energy customers in eastern South Dakota have separate rebate programs. Most South Dakota rural cooperatives offer modest insulation rebates of $50–$150. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.</p>
+        <p>Black Hills Energy customers in western South Dakota can access rebates of $100–$200 on qualifying insulation through the Black Hills Energy Home Energy Rebate program. Otter Tail Power and Northwestern Energy customers in eastern South Dakota have separate rebate programs. Most South Dakota rural cooperatives offer modest insulation rebates of $50–$150. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <!-- Local Considerations -->
-      <h2>Insulation in South Dakota: Local Considerations</h2>
-      <p>The Black Hills region of western South Dakota (Rapid City, Zone 6) experiences a dramatically different climate from the eastern prairies: warm Chinook winds descending from the Rockies can raise temperatures 30-40°F in hours, while the same area sees violent blizzards that block roads for days. This temperature volatility drives rapid moisture cycling through building envelopes — particularly in cabins and vacation homes around the Black Hills that are not occupied continuously through winter. Aberdeen (Zone 7) in northeastern South Dakota regularly records the coldest temperatures in the continental U.S. outside of northern Montana; -40°F readings occur most winters, making proper air sealing and R-49+ attic insulation essential rather than aspirational.</p>
-
       <!-- FAQ Section -->
-      <h2>Frequently Asked Questions — Insulation in South Dakota</h2>
+      <h2>South Dakota Insulation Questions</h2>
 
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>What is the best way to find leaks in an old South Dakota farmhouse?</h3>
+          <p>A blower door test combined with an infrared camera in cold weather. The fan pulls outside air through every gap and the camera shows it. Pay attention to where additions meet the original house, and to the sill above the foundation.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>Should I insulate a Black Hills cabin that is only used part-time?</h3>
+          <p>Yes, but plan for freezing. Insulation slows heat loss and cannot replace heat, so drain the plumbing if the cabin will be left unheated. Closed-cell foam or mineral wool copes better with repeated damp than bare fiberglass does.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in South Dakota?</h3>
-          <p>Insulation in South Dakota costs $0.45–$4.05 per square foot installed, depending on material. Blown fiberglass runs $0.90–$1.71/sq ft; closed-cell spray foam reaches $2.52–$4.05/sq ft. South Dakota contractor labor is slightly below the national average, which is the primary driver of the difference from national averages.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in South Dakota?</h3>
-          <p>Most of South Dakota falls in IECC Climate Zone 6, where the DOE recommends R-49 for attics and R-21 for exterior walls. Note that South Dakota spans Zones 6 and 7 — cities in different zones have different R-value minimums. Check the city table above to find your specific zone and R-value requirement.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is South Dakota above or below average for insulation costs?</h3>
-          <p>South Dakota insulation costs are slightly below the national average. Lower contractor wage rates in this market keep installed prices below the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in South Dakota?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.45–$1.35/sq ft installed in South Dakota, best for open wall cavities and accessible attic floors. Blown fiberglass ($0.90–$1.71/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $1,350–$2,570 with blown fiberglass or $1,490–$2,700 with blown cellulose in South Dakota. Across all materials, installed prices run from $0.45 to $4.05 per square foot.</p>
         </div>
       </div>
 

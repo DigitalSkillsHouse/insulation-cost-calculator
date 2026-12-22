@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
+  <script src="/assets/js/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4083132987699578"
+     crossorigin="anonymous"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -61,7 +64,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-alaska",
     "datePublished": "2026-10-20",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -86,18 +89,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "What attic R-value makes sense in Fairbanks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The table targets start at the code level for Zone 8. With more than 13,000 heating degree days, Fairbanks has over twice the heating load of Denver, so many owners go past the minimum while the crew is already there. Check first that the eaves have enough height for full depth without blocking ventilation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should insulation work be scheduled in Alaska?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Late spring to early fall. Spray foam has minimum surface temperatures printed on its data sheet, and air-seal caulks also need warmth to cure. Blown attic work can be done in the cold, but opening the ceiling hatch for hours in January is expensive."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in Alaska?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in Alaska costs $0.73–$6.53 per square foot installed, depending on material. Blown fiberglass runs $1.45–$2.76/sq ft; closed-cell spray foam reaches $4.06–$6.53/sq ft. Alaska contractor labor is about 45% above the national average, which is the primary driver of the difference from national averages." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in Alaska?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most of Alaska falls in IECC Climate Zone 7, where the DOE recommends R-60 for attics and R-21 for exterior walls. Note that Alaska spans Zones 7 and 8 — cities in different zones have different R-value minimums. Check the city table above to find your specific zone and R-value requirement." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Alaska above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Alaska insulation costs run about 45% above the national average. Higher contractor wages and stronger demand in this market push installed prices above the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $2,180–$4,140 with blown fiberglass or $2,400–$4,350 with blown cellulose in Alaska. Across all materials, installed prices run from $0.73 to $6.53 per square foot."
+        }
       }
     ]
   }
@@ -486,6 +498,7 @@
         padding: 20px 16px;
       }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -542,7 +555,7 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
@@ -777,9 +790,9 @@
                 <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
                 <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
                 <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
-                <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
-                <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
-                <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+                <option value="6">Zone 6 — Cold (Minneapolis, Milwaukee)</option>
+                <option value="7">Zone 7 — Very Cold (Duluth, Anchorage)</option>
+                <option value="8">Zone 8 — Subarctic (Fairbanks, Northern Alaska)</option>
               </select>
             </div>
 
@@ -823,7 +836,7 @@
           <!-- STEP 3: Advisor Consultation (In-screen step) -->
           <div class="step" data-step="3">
             <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
-            <p class="step-sub">Connect directly with certified Alaska insulation experts for free guidance, or skip to view your estimate.</p>
+            <p class="step-sub">Call for free guidance on your project, or skip ahead to your estimate.</p>
 
             <div style="text-align: center; margin: 28px 0 20px;">
               <div style="display: flex; justify-content: center; margin-bottom: 20px;">
@@ -858,19 +871,19 @@
                   <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
               </div>
-              <span class="step-title" style="font-size: 19px;">Formulating Your Savings Report...</span>
+              <span class="step-title" style="font-size: 19px;">Preparing Your Estimate...</span>
               <div class="loading-bar-container">
                 <div class="loading-bar-fill"></div>
               </div>
-              <div class="loading-status-text" id="loadingStatusText">Analyzing local contractor databases...</div>
+              <div class="loading-status-text" id="loadingStatusText">Calculating your estimate...</div>
             </div>
           </div>
 
           <!-- STEP 4: Contact (lead capture) -->
           <div class="step" data-step="4">
             <div class="contact-form-wrap" id="contactFormWrap">
-              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Fill in the form to get your estimate in your email</span>
-              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">We'll send your detailed savings report — no spam, no obligation.</p>
+              <span class="step-title" style="font-size:18px; margin-bottom:4px;">Enter your details to see your estimate</span>
+              <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">Your estimate appears on the next screen. We may contact you about your project; see our <a href="/privacy">Privacy Policy</a>.</p>
 
               <div class="contact-field">
                 <label for="leadName">Full name</label>
@@ -917,8 +930,8 @@
             <!-- ═══ SECTION 2: CONTRACTOR FINDER ═══ -->
             <div class="contractor-finder">
               <div class="cf-header">
-                <span class="step-title">Find Verified Contractors Near You</span>
-                <p class="cf-sub">Enter your ZIP code to see insulation pros serving your area</p>
+                <span class="step-title">Request Contractor Quotes</span>
+                <p class="cf-sub">Enter your ZIP code to request quotes for your project</p>
               </div>
 
               <div class="cf-search-row">
@@ -937,26 +950,17 @@
           <!-- STEP 6: Contractor Directory (Full Width, No Sidebar) -->
           <div class="step" data-step="6">
 
-            <!-- Served ZIP: Contractor Results -->
-            <div id="contractorServedView" style="display: none;">
-              <div class="cf-step-header">
-                <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                <span class="cf-live-badge">&#10003; Live Contractor Database</span>
-              </div>
-              <span class="cf-results-title step-title">Verified Insulation Contractors Serving <span id="cfCityName">your area</span> (<span id="cfZipCode"></span>)</span>
-              <p class="cf-results-sub">Connect directly with certified local installers or request instant bids for your insulation project.</p>
-              <div class="business-grid" id="step6BusinessGrid"></div>
-            </div>
+            
 
             <!-- Unserved ZIP: Lead Capture Form -->
             <div id="unservedZipLeadCard" style="display: none;">
               <div class="unserved-card">
                 <div class="cf-step-header">
                   <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                  <span class="cf-custom-badge">Custom Direct Matching</span>
+                  <span class="cf-custom-badge">Quote Request</span>
                 </div>
-                <span class="unserved-headline step-title">Please Fill Out Your Details Below - Our Verified Contractors in Your Area Will Contact You Directly</span>
-                <p class="unserved-sub">We don't have instant online listings for ZIP <strong id="unservedZipSpan"></strong> yet, but our local partner network will review your estimate details and send you free custom bids.</p>
+                <span class="unserved-headline step-title">Request Insulation Quotes</span>
+                <p class="unserved-sub">Send us your project details for ZIP <strong id="unservedZipSpan"></strong>. If an insulation contractor is available in your area, we will share your details with them so they can contact you. We may receive a referral fee. See our <a href="/privacy">Privacy Policy</a>.</p>
 
                 <form id="unservedLeadForm" class="unserved-form">
                   <div class="unserved-form-row">
@@ -983,8 +987,8 @@
                     <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
                     <div>Service: <strong id="unservedServiceText">Attic Insulation</strong></div>
                   </div>
-                  <button type="submit" class="btn btn-primary unserved-submit">Request Free Custom Contractor Quotes &rarr;</button>
-                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. Verified contractors serving your area will reach out to you shortly.</div>
+                  <button type="submit" class="btn btn-primary unserved-submit">Request Quotes &rarr;</button>
+                  <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. We will be in touch if a contractor is available in your area.</div>
                 </form>
               </div>
             </div>
@@ -1007,101 +1011,71 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
-      <!-- Cost by Material Table -->
-      <h2>Alaska Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for Alaska contractor pricing, which runs about 45% above the national average. Labor makes up 40–60% of the installed price depending on material — so a state-level labor difference shifts the full installed range, not just the labor portion.</p>
+      <!-- Local Insight -->
+      <h2>Insulating for Fairbanks is not the same job as insulating for Juneau</h2>
+      <p>The gap inside Alaska is wider than the gap between most states. Fairbanks averages a January low of 17°F below zero and about 114 nights a year at or below 0°F. Juneau's January low is near 24°F, but its airport receives around 67 inches of precipitation. Interior homes fight pure heat loss; Southeast homes fight heat loss and water together.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>Alaska Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Per year</th><th>Anchorage, Wasilla</th><th>Fairbanks</th><th>Juneau</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Blown Fiberglass</strong></td>
-              <td>$1.45–$2.76</td>
-              <td>Attic floors</td>
-              <td>R-2.2 to R-2.7</td>
-            </tr>
-            <tr>
-              <td><strong>Blown Cellulose</strong></td>
-              <td>$1.60–$2.90</td>
-              <td>Attic floors, retrofit walls</td>
-              <td>R-3.2 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Fiberglass Batt</strong></td>
-              <td>$0.73–$2.17</td>
-              <td>Open wall cavities, attics</td>
-              <td>R-3.1 to R-3.4</td>
-            </tr>
-            <tr>
-              <td><strong>Open-Cell Spray Foam</strong></td>
-              <td>$2.61–$4.06</td>
-              <td>Walls, crawl spaces</td>
-              <td>R-3.5 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Closed-Cell Spray Foam</strong></td>
-              <td>$4.06–$6.53</td>
-              <td>Rim joists, tight spaces</td>
-              <td>R-6.0 to R-6.5</td>
-            </tr>
+            <tr><td>Heating degree days</td><td>9,902</td><td>13,420</td><td>8,335</td></tr>
+            <tr><td>Cooling degree days</td><td>20</td><td>68</td><td>3</td></tr>
+            <tr><td>Average January low</td><td>8°F</td><td>−17°F</td><td>24°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>68°F</td><td>73°F</td><td>64°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>184</td><td>222</td><td>128</td></tr>
+            <tr><td>Days at or above 90°F</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Snowfall (inches)</td><td>n/a</td><td>65</td><td>88</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Stations: Anchorage Merrill Field; Fairbanks International Airport; Juneau International Airport.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in Alaska Homes</h2>
+      <p>In Interior Alaska the drive of moisture is always outward in winter, so a carefully sealed vapor retarder on the warm side of the wall and ceiling is essential. Each gap around a light or pipe lets indoor humidity reach cold sheathing and freeze there until spring. Standard stud cavities cannot reach the wall values these winters reward, which is why cold-climate builders add rigid insulation outside the framing or build double walls. Freight is a real part of any quote off the road system, so dense products that ship compressed, such as blown insulation, can beat bulky foam board.</p>
+
+      <!-- Cost by Material Table -->
+      <h2>Alaska Insulation Cost by Material (2026)</h2>
+      <p>Installed prices in Alaska run about 45% above the national average. Totals are for the area being insulated.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$1.45–$2.76</td><td>$1,450–$2,760</td><td>$2,180–$4,140</td><td>$2,900–$5,520</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$1.60–$2.90</td><td>$1,600–$2,900</td><td>$2,400–$4,350</td><td>$3,200–$5,800</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.73–$2.17</td><td>$730–$2,170</td><td>$1,100–$3,260</td><td>$1,460–$4,340</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$2.61–$4.06</td><td>$2,610–$4,060</td><td>$3,920–$6,090</td><td>$5,220–$8,120</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$4.06–$6.53</td><td>$4,060–$6,530</td><td>$6,090–$9,800</td><td>$8,120–$13,060</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- Climate Zone Table -->
-      <h2>Alaska Climate Zones and DOE R-Value Requirements</h2>
-      <p>Alaska's cold winters make attic insulation one of the highest-return home improvements available. Most of Alaska falls in Zones 7 and 8, where the DOE recommends R-60 for attics and R-21 for exterior walls — upgrading from R-19 to R-60 can cut heating costs by 20–30%.</p>
+      <h2>R-Value Targets and Attic Heat Loss in Alaska</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>City</th>
-              <th>IECC Climate Zone</th>
-              <th>Attic R-Value</th>
-              <th>Wall R-Value</th>
-            </tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-                      <tr>
-            <td>Anchorage</td>
-            <td>Zone 7</td>
-            <td>R-60</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Fairbanks</td>
-            <td>Zone 8</td>
-            <td>R-60+</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Juneau</td>
-            <td>Zone 7</td>
-            <td>R-60</td>
-            <td>R-21</td>
-          </tr>
-          <tr>
-            <td>Wasilla</td>
-            <td>Zone 7</td>
-            <td>R-60</td>
-            <td>R-21</td>
-          </tr>
+            <tr><td>Anchorage</td><td>Zone 7</td><td>R-60</td><td>R-21</td><td>18.8</td><td>5.9</td></tr>
+            <tr><td>Fairbanks</td><td>Zone 8</td><td>R-60+</td><td>R-21</td><td>25.4</td><td>8.1</td></tr>
+            <tr><td>Juneau</td><td>Zone 7</td><td>R-60</td><td>R-21</td><td>15.8</td><td>5.0</td></tr>
+            <tr><td>Wasilla</td><td>Zone 7</td><td>R-60</td><td>R-21</td><td>18.8</td><td>5.9</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
-            <div class="energy-note"><strong>State Energy Code Note</strong>Alaska's extreme cold in Zone 8 areas requires R-60+ attics and additional air sealing beyond standard DOE recommendations.</div>
+      <div class="energy-note"><strong>State Energy Code Note</strong>Alaska's extreme cold in Zone 8 areas requires R-60+ attics and additional air sealing beyond the national model code.</div>
 
-      <!-- Calculator CTA -->
       <div class="cta-block">
         <p><strong>Get an instant estimate for your Alaska project.</strong>Enter your square footage and climate zone to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
@@ -1111,46 +1085,28 @@
         </div>
       </div>
 
-      <!-- Cost Drivers -->
-      <h2>What Drives Insulation Costs in Alaska?</h2>
-      <p>Labor is the biggest variable between Alaska and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much by state. Contractor wages, demand cycles, and distance from distribution centers drive the gap.</p>
-      <p>Three things move the quote up or down the most in Alaska:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-60 in Alaska adds depth — more bags, more time, higher total cost. But the energy savings usually justify it within 4–7 years.</li>
-      </ul>
-
       <!-- Rebates & Incentives -->
       <h2>Alaska Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
         <strong>Save on Your Project</strong>
-        <p>AHFC's legacy retrofit rebate program for existing homes is no longer active as of 2026. The current AHFC New Home Construction Rebate (NHCR) provides a flat $10,000 rebate, but it is strictly for newly constructed, owner-occupied homes that achieve a 5-Star Plus energy rating — existing homeowners cannot use it for insulation upgrades. For existing Alaska homes, the primary assistance program is the AHFC Weatherization Assistance Program, which provides free insulation and air sealing to income-eligible households through local providers. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.</p>
+        <p>AHFC's legacy retrofit rebate program for existing homes is no longer active as of 2026. The current AHFC New Home Construction Rebate (NHCR) provides a flat $10,000 rebate, but it is strictly for newly constructed, owner-occupied homes that achieve a 5-Star Plus energy rating — existing homeowners cannot use it for insulation upgrades. For existing Alaska homes, the primary assistance program is the AHFC Weatherization Assistance Program, which provides free insulation and air sealing to income-eligible households through local providers. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <!-- Local Considerations -->
-      <h2>Insulation in Alaska: Local Considerations</h2>
-      <p>In Zone 7-8 Alaska, the vapor barrier placement is life-or-death for your wall assembly — it must go on the warm (interior) side of insulation, never the exterior, to prevent condensation from freezing inside the wall cavity and causing structural rot. Fairbanks (Zone 8) regularly sees -40°F winter temperatures, making R-60 the practical minimum for attics — the DOE code minimum for Zone 8 walls is R-21, but performance contractors in extreme climates like Fairbanks commonly recommend R-38 or more above that minimum for heating cost savings. Schedule insulation work in July-August; once temperatures drop below 20°F, spray foam and many adhesives cannot be applied safely, and most contractors suspend outdoor work.</p>
-
       <!-- FAQ Section -->
-      <h2>Frequently Asked Questions — Insulation in Alaska</h2>
+      <h2>Alaska Insulation Questions</h2>
 
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>What attic R-value makes sense in Fairbanks?</h3>
+          <p>The table targets start at the code level for Zone 8. With more than 13,000 heating degree days, Fairbanks has over twice the heating load of Denver, so many owners go past the minimum while the crew is already there. Check first that the eaves have enough height for full depth without blocking ventilation.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>When should insulation work be scheduled in Alaska?</h3>
+          <p>Late spring to early fall. Spray foam has minimum surface temperatures printed on its data sheet, and air-seal caulks also need warmth to cure. Blown attic work can be done in the cold, but opening the ceiling hatch for hours in January is expensive.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in Alaska?</h3>
-          <p>Insulation in Alaska costs $0.73–$6.53 per square foot installed, depending on material. Blown fiberglass runs $1.45–$2.76/sq ft; closed-cell spray foam reaches $4.06–$6.53/sq ft. Alaska contractor labor is about 45% above the national average, which is the primary driver of the difference from national averages.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in Alaska?</h3>
-          <p>Most of Alaska falls in IECC Climate Zone 7, where the DOE recommends R-60 for attics and R-21 for exterior walls. Note that Alaska spans Zones 7 and 8 — cities in different zones have different R-value minimums. Check the city table above to find your specific zone and R-value requirement.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is Alaska above or below average for insulation costs?</h3>
-          <p>Alaska insulation costs run about 45% above the national average. Higher contractor wages and stronger demand in this market push installed prices above the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in Alaska?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.73–$2.17/sq ft installed in Alaska, best for open wall cavities and accessible attic floors. Blown fiberglass ($1.45–$2.76/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $2,180–$4,140 with blown fiberglass or $2,400–$4,350 with blown cellulose in Alaska. Across all materials, installed prices run from $0.73 to $6.53 per square foot.</p>
         </div>
       </div>
 
