@@ -62,7 +62,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-texas",
     "datePublished": "2026-10-20",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -87,18 +87,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Do Texas homes need R-38 or R-49 in the attic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This site uses R-38 for Zones 2 and 3 and R-49 for the Panhandle's Zone 4. The 2021 edition of the national code raised the Zone 2 and 3 figure to R-49 for new homes. For an existing attic, R-38 is a sound minimum and R-49 is worth pricing on the same visit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a foamed roof deck or blown attic better in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Blown insulation is far cheaper and works well when ducts are tight. A foamed roof deck suits homes with complex duct runs or air handlers in the attic, because it moves them into cooler space. The house then needs proper humidity control, mostly in the eastern half of the state."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in Texas?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in Texas costs $0.50–$4.50 per square foot installed, depending on material. Blown fiberglass runs $1.00–$1.90/sq ft; closed-cell spray foam reaches $2.80–$4.50/sq ft. Texas contractor labor is at or near the national average, which is the primary driver of the difference from national averages." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in Texas?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most of Texas falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls. The city table above shows the climate zone for major cities in the state." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Texas above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Texas insulation costs track close to the national average. Contractor labor rates here are near the U.S. median, so expect prices in line with the national benchmarks: $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $1,500–$2,850 with blown fiberglass or $1,650–$3,000 with blown cellulose in Texas. Across all materials, installed prices run from $0.50 to $4.50 per square foot."
+        }
       }
     ]
   }
@@ -490,6 +499,7 @@
         padding: 20px 16px;
       }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -546,7 +556,7 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
@@ -1000,111 +1010,71 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
-      <!-- Cost by Material Table -->
-      <h2>Texas Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for Texas contractor pricing, which runs at or near the national average. Labor makes up 40–60% of the installed price depending on material — so a state-level labor difference shifts the full installed range, not just the labor portion.</p>
+      <!-- Local Insight -->
+      <h2>Five climates on one Texas map</h2>
+      <p>San Antonio passes 90°F on about 134 days a year, more than Houston's 101. El Paso gets under nine inches of rain and Houston about 56. Dallas and Fort Worth freeze on 23 to 30 nights, and El Paso on 42. North to the Panhandle, Amarillo has more heating demand than cooling demand. Choose your city below for figures that fit.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>Texas Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Per year</th><th>Houston</th><th>San Antonio</th><th>Dallas</th><th>Austin</th><th>Fort Worth</th><th>El Paso</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Blown Fiberglass</strong></td>
-              <td>$1.00–$1.90</td>
-              <td>Attic floors</td>
-              <td>R-2.2 to R-2.7</td>
-            </tr>
-            <tr>
-              <td><strong>Blown Cellulose</strong></td>
-              <td>$1.10–$2.00</td>
-              <td>Attic floors, retrofit walls</td>
-              <td>R-3.2 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Fiberglass Batt</strong></td>
-              <td>$0.50–$1.50</td>
-              <td>Open wall cavities, attics</td>
-              <td>R-3.1 to R-3.4</td>
-            </tr>
-            <tr>
-              <td><strong>Open-Cell Spray Foam</strong></td>
-              <td>$1.80–$2.80</td>
-              <td>Walls, crawl spaces</td>
-              <td>R-3.5 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Closed-Cell Spray Foam</strong></td>
-              <td>$2.80–$4.50</td>
-              <td>Rim joists, tight spaces</td>
-              <td>R-6.0 to R-6.5</td>
-            </tr>
+            <tr><td>Heating degree days</td><td>1,098</td><td>1,241</td><td>1,992</td><td>1,442</td><td>2,026</td><td>2,206</td></tr>
+            <tr><td>Cooling degree days</td><td>3,362</td><td>3,474</td><td>3,125</td><td>3,290</td><td>2,963</td><td>2,662</td></tr>
+            <tr><td>Average January low</td><td>46°F</td><td>42°F</td><td>38°F</td><td>42°F</td><td>37°F</td><td>34°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>94°F</td><td>98°F</td><td>97°F</td><td>98°F</td><td>97°F</td><td>97°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>4</td><td>14</td><td>23</td><td>12</td><td>30</td><td>42</td></tr>
+            <tr><td>Days at or above 90°F</td><td>100</td><td>134</td><td>108</td><td>123</td><td>114</td><td>117</td></tr>
+            <tr><td>Snowfall (inches)</td><td>n/a</td><td>n/a</td><td>2</td><td>0</td><td>n/a</td><td>3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Stations: Houston Hobby Airport; San Antonio Stinson Airport; Dallas Love Field; Austin-Camp Mabry; Fort Worth Meacham Field NAAF; El Paso International Airport.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in Texas Homes</h2>
+      <p>Most Texas homes have a slab floor and an attic full of ducts, so the attic is where nearly all the money goes. Sealing ducts and ceiling gaps should be in the quote alongside the blown insulation. East of Interstate 35, humidity rules out interior vapor barriers; in the west, dry air makes material choice simpler. Winter Storm Uri in February 2021 showed how quickly thinly insulated homes lose heat in a blackout, and how exposed attic plumbing is. Electricity is deregulated in much of the state, so look at your own rate per kilowatt-hour when working out savings.</p>
+
+      <!-- Cost by Material Table -->
+      <h2>Texas Insulation Cost by Material (2026)</h2>
+      <p>Installed prices in Texas run at or near the national average. Totals are for the area being insulated.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$1.00–$1.90</td><td>$1,000–$1,900</td><td>$1,500–$2,850</td><td>$2,000–$3,800</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$1.10–$2.00</td><td>$1,100–$2,000</td><td>$1,650–$3,000</td><td>$2,200–$4,000</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.50–$1.50</td><td>$500–$1,500</td><td>$750–$2,250</td><td>$1,000–$3,000</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.80–$2.80</td><td>$1,800–$2,800</td><td>$2,700–$4,200</td><td>$3,600–$5,600</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.80–$4.50</td><td>$2,800–$4,500</td><td>$4,200–$6,750</td><td>$5,600–$9,000</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- Climate Zone Table -->
-      <h2>Texas Climate Zones and DOE R-Value Requirements</h2>
-      <p>Texas's mixed climate requires insulation that performs in both summer heat and winter cold. The state spans Zones 2, 3, and 4; R-value requirements vary by zone — most of the state (Zone 3) calls for R-38 attics and R-13 walls. See the city table below for your specific area.</p>
+      <h2>R-Value Targets and Attic Heat Loss in Texas</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>City</th>
-              <th>IECC Climate Zone</th>
-              <th>Attic R-Value</th>
-              <th>Wall R-Value</th>
-            </tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-                      <tr>
-            <td>Houston</td>
-            <td>Zone 2</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>San Antonio</td>
-            <td>Zone 2</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>Dallas</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>Austin</td>
-            <td>Zone 2</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>Fort Worth</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>El Paso</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
+            <tr><td>Houston</td><td>Zone 2</td><td>R-38</td><td>R-13</td><td>2.1</td><td>1.0</td></tr>
+            <tr><td>San Antonio</td><td>Zone 2</td><td>R-38</td><td>R-13</td><td>2.4</td><td>1.2</td></tr>
+            <tr><td>Dallas</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>3.8</td><td>1.9</td></tr>
+            <tr><td>Austin</td><td>Zone 2</td><td>R-38</td><td>R-13</td><td>2.7</td><td>1.4</td></tr>
+            <tr><td>Fort Worth</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>3.8</td><td>1.9</td></tr>
+            <tr><td>El Paso</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>4.2</td><td>2.1</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
-      <!-- Calculator CTA -->
       <div class="cta-block">
         <p><strong>Get an instant estimate for your Texas project.</strong>Enter your square footage and climate zone to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
@@ -1115,16 +1085,6 @@
         </div>
       </div>
 
-      <!-- Cost Drivers -->
-      <h2>What Drives Insulation Costs in Texas?</h2>
-      <p>Labor is the biggest variable between Texas and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much by state. Contractor wages, demand cycles, and distance from distribution centers drive the gap.</p>
-      <p>Three things move the quote up or down the most in Texas:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-38 in Texas adds depth — more bags, more time, higher total cost. But the energy savings usually justify it within 4–7 years.</li>
-      </ul>
-
       <!-- Rebates & Incentives -->
       <h2>Texas Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
@@ -1132,29 +1092,21 @@
         <p>Texas's deregulated electricity market means rebates vary significantly by utility and location. Oncor Electric Delivery customers (Dallas-Fort Worth area) can access Oncor Energy Efficiency Rebates of $100–$400 on qualifying insulation. CPS Energy customers in San Antonio offer the CPS Energy Home Improvement Program with rebates of $100–$300. Austin Energy customers have access to insulation rebates and 0% financing through the Austin Energy Home Energy Savings program (for standard residential customers) — Power Saver is Austin Energy's separate free weatherization program for income-qualified households. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <!-- Local Considerations -->
-      <h2>Insulation in Texas: Local Considerations</h2>
-      <p>The 2021 Winter Storm Uri, which left 4.5 million Texas homes without power for days during record-breaking temperatures as low as -2°F to -15°F (air temperature; wind chills reached -20°F in some areas), fundamentally changed how Texans think about insulation. Homes with R-38 attic insulation and air-sealed attic floors performed dramatically better than homes with R-13 or less during the storm — both in terms of how long they retained heat and whether pipes froze. Houston and San Antonio (Zone 2) have a different insulation priority: summer humidity management. Spray foam under the roof deck to create a conditioned attic is the fastest-growing insulation product category in Houston because it addresses the moisture on HVAC equipment inside hot unconditioned attics, extends equipment lifespan, and reduces the humidity infiltration that strains AC systems. The Panhandle region (Zone 4) has heating needs that most other Texas homeowners don't face.</p>
-
       <!-- FAQ Section -->
-      <h2>Frequently Asked Questions — Insulation in Texas</h2>
+      <h2>Texas Insulation Questions</h2>
 
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>Do Texas homes need R-38 or R-49 in the attic?</h3>
+          <p>This site uses R-38 for Zones 2 and 3 and R-49 for the Panhandle's Zone 4. The 2021 edition of the national code raised the Zone 2 and 3 figure to R-49 for new homes. For an existing attic, R-38 is a sound minimum and R-49 is worth pricing on the same visit.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>Is a foamed roof deck or blown attic better in Texas?</h3>
+          <p>Blown insulation is far cheaper and works well when ducts are tight. A foamed roof deck suits homes with complex duct runs or air handlers in the attic, because it moves them into cooler space. The house then needs proper humidity control, mostly in the eastern half of the state.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in Texas?</h3>
-          <p>Insulation in Texas costs $0.50–$4.50 per square foot installed, depending on material. Blown fiberglass runs $1.00–$1.90/sq ft; closed-cell spray foam reaches $2.80–$4.50/sq ft. Texas contractor labor is at or near the national average, which is the primary driver of the difference from national averages.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in Texas?</h3>
-          <p>Most of Texas falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls. The city table above shows the climate zone for major cities in the state.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is Texas above or below average for insulation costs?</h3>
-          <p>Texas insulation costs track close to the national average. Contractor labor rates here are near the U.S. median, so expect prices in line with the national benchmarks: $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in Texas?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.50–$1.50/sq ft installed in Texas, best for open wall cavities and accessible attic floors. Blown fiberglass ($1.00–$1.90/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $1,500–$2,850 with blown fiberglass or $1,650–$3,000 with blown cellulose in Texas. Across all materials, installed prices run from $0.50 to $4.50 per square foot.</p>
         </div>
       </div>
 
@@ -1172,7 +1124,7 @@
           <li><a href="/insulation-cost-texas/arlington">Arlington Insulation Cost</a> — Zone 3, mid-DFW pricing</li>
           <li><a href="/insulation-cost-texas/corpus-christi">Corpus Christi Insulation Cost</a> — Zone 2, AEP Texas rebates</li>
           <li><a href="/insulation-cost-texas/plano">Plano Insulation Cost</a> — Zone 3, Oncor rebates, north DFW suburb</li>
-          <li><a href="/insulation-cost-texas/lubbock">Lubbock Insulation Cost</a> — Zone 4, R-38 attic minimum, Xcel Energy rebates</li>
+          <li><a href="/insulation-cost-texas/lubbock">Lubbock Insulation Cost</a> — Zone 3, cold High Plains winters, Xcel Energy rebates</li>
           <li><a href="/insulation-cost-texas/laredo">Laredo Insulation Cost</a> — Zone 2, AEP Texas service area</li>
           <li><a href="/insulation-cost-texas/garland">Garland Insulation Cost</a> — Zone 3, east DFW, Oncor territory</li>
           <li><a href="/insulation-cost-texas/irving">Irving Insulation Cost</a> — Zone 3, DFW metro, Oncor rebates</li>
@@ -1180,8 +1132,8 @@
           <li><a href="/insulation-cost-texas/amarillo">Amarillo Insulation Cost</a> — Zone 4, R-49 attic required, Xcel Energy</li>
           <li><a href="/insulation-cost-texas/beaumont">Beaumont Insulation Cost</a> — Zone 2, Entergy Texas service area</li>
           <li><a href="/insulation-cost-texas/midland">Midland Insulation Cost</a> — Zone 3, Permian Basin market</li>
-          <li><a href="/insulation-cost-texas/killeen">Killeen Insulation Cost</a> — Zone 3, Central Texas, near Fort Cavazos</li>
-          <li><a href="/insulation-cost-texas/waco">Waco Insulation Cost</a> — Zone 3, Central Texas market</li>
+          <li><a href="/insulation-cost-texas/killeen">Killeen Insulation Cost</a> — Zone 2, Central Texas, near Fort Cavazos</li>
+          <li><a href="/insulation-cost-texas/waco">Waco Insulation Cost</a> — Zone 2, Central Texas market</li>
           <li><a href="/insulation-cost-texas/odessa">Odessa Insulation Cost</a> — Zone 3, West Texas Permian Basin</li>
         </ul>
       </div>

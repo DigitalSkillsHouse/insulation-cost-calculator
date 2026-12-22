@@ -9,6 +9,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { build } = require('./local-sections');
 
 const WEB_DIR   = path.join(__dirname, 'insulation cost calculator');
 const DATA_FILE = path.join(WEB_DIR, 'api', 'data', 'texas-cities.json');
@@ -21,15 +22,6 @@ const BASE = {
   fgb:  { low: 0.50, high: 1.50 },
   oc:   { low: 1.80, high: 2.80 },
   cc:   { low: 2.80, high: 4.50 },
-};
-
-const ZONE_R = {
-  1: { attic: 'R-30',         wall: 'R-13' },
-  2: { attic: 'R-38',         wall: 'R-13' },
-  3: { attic: 'R-38',         wall: 'R-13' },
-  4: { attic: 'R-49',         wall: 'R-20' },
-  5: { attic: 'R-49',         wall: 'R-21' },
-  6: { attic: 'R-49 to R-60', wall: 'R-21' },
 };
 
 function p(base, m) {
@@ -46,25 +38,6 @@ function prices(m) {
   };
 }
 
-function costCompareText(m) {
-  const pct = Math.round(Math.abs(m - 1) * 100);
-  if (m >= 1.08) return `about ${pct}% above the national average`;
-  if (m >= 1.04) return `slightly above the national average`;
-  if (m >= 0.97) return `at or near the national average`;
-  if (m >= 0.90) return `slightly below the national average`;
-  return `about ${pct}% below the national average`;
-}
-
-function climateContext(city) {
-  if (city.climate_type === 'cooling') {
-    return `${city.name}'s Zone ${city.zone} climate means insulation primarily reduces air conditioning costs — a well-insulated attic can cut cooling bills by 15–25%. The DOE recommends ${city.attic_r} for attics and ${city.wall_r} for exterior walls in this zone.`;
-  }
-  if (city.climate_type === 'heating') {
-    return `${city.name}'s Zone ${city.zone} climate means cold winters drive significant heating costs. The DOE recommends ${city.attic_r} for attics and ${city.wall_r} for exterior walls — a meaningful upgrade from the R-19 many older homes have.`;
-  }
-  return `${city.name}'s Zone ${city.zone} mixed climate requires insulation that handles both summer heat and winter cold. The DOE recommends ${city.attic_r} for attics and ${city.wall_r} for exterior walls in this zone.`;
-}
-
 function nearbyCitiesHtml(nearby, allCities) {
   const cityMap = {};
   allCities.forEach(c => { cityMap[c.slug] = c; });
@@ -78,8 +51,6 @@ function nearbyCitiesHtml(nearby, allCities) {
 }
 
 function generatePage(city, pr, allCities) {
-  const compareText  = costCompareText(city.modifier);
-  const climCtx      = climateContext(city);
   const nearbyHtml   = nearbyCitiesHtml(city.nearby_cities, allCities);
 
   const title        = `Insulation Cost in ${city.name}, TX (2026): Prices by Material`;
@@ -87,20 +58,17 @@ function generatePage(city, pr, allCities) {
   const h1           = `Insulation Cost in ${city.name}, TX: 2026 Price Guide`;
   const subtitle     = `City-specific prices by material, IECC Climate Zone ${city.zone} R-value requirements, and local rebate programs for ${city.name} homeowners.`;
 
-  const faqQ1a = `Insulation in ${city.name} costs $${pr.fgb.low}–$${pr.cc.high} per square foot installed, depending on material. Blown fiberglass runs $${pr.bfg.low}–$${pr.bfg.high}/sq ft; closed-cell spray foam reaches $${pr.cc.low}–$${pr.cc.high}/sq ft. ${city.name} contractor labor is ${compareText}.`;
-  const faqQ2a = `${city.name} falls in IECC Climate Zone ${city.zone}, where the DOE recommends ${city.attic_r} for attics and ${city.wall_r} for exterior walls.`;
-  const faqQ3a = (() => {
-    if (city.modifier >= 1.05) return `${city.name} insulation costs run ${compareText}. Higher contractor wages and stronger demand in this market push installed prices above the national average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.`;
-    if (city.modifier <= 0.93) return `${city.name} insulation costs are ${compareText}. Lower contractor wage rates in this market keep installed prices below the national average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.`;
-    return `${city.name} insulation costs track close to the national average. Contractor labor rates here are near the U.S. median, so expect prices in line with national benchmarks: $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.`;
-  })();
-
-  // Material table note
-  const materialTableNote = city.modifier >= 1.04
-    ? `The table below shows installed cost ranges adjusted for ${city.name} contractor pricing, which runs ${compareText}. Labor makes up 40–60% of the installed price depending on material.`
-    : city.modifier <= 0.93
-    ? `The table below shows installed cost ranges adjusted for ${city.name} contractor pricing, which runs ${compareText}. Labor makes up 40–60% of the installed price — lower local wage rates bring the full installed range down.`
-    : `The table below shows installed cost ranges for ${city.name}, where contractor pricing tracks near the national average. Labor makes up 40–60% of the installed price.`;
+  // Reuse the CTA markup below inside the shared local sections.
+  const cta = `<div class="cta-block">
+        <p><strong>Get an instant estimate for your ${city.name} project.</strong>Enter your ZIP code and square footage to see material quantities and total installed cost.</p>
+        <div class="cta-buttons">
+          <a href="#estimator" class="cta-btn-primary">Calculate My Cost &uarr;</a>
+          <a href="/attic-insulation-calculator" class="cta-btn-secondary">Attic Calculator</a>
+          <a href="/blown-in-insulation-calculator" class="cta-btn-secondary">Blown-In Calculator</a>
+          <a href="/spray-foam-insulation-calculator" class="cta-btn-secondary">Spray Foam Calculator</a>
+        </div>
+      </div>`;
+  const { html: localHtml, faqJson } = build({ place: city.name, data: city, cities: [city], cta });
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -167,7 +135,7 @@ function generatePage(city, pr, allCities) {
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-texas/${city.slug}",
     "datePublished": "2026-10-29",
-    "dateModified": "2026-10-29",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -189,23 +157,7 @@ function generatePage(city, pr, allCities) {
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How much does insulation cost in ${city.name}?",
-        "acceptedAnswer": { "@type": "Answer", "text": "${faqQ1a}" }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in ${city.name}?",
-        "acceptedAnswer": { "@type": "Answer", "text": "${faqQ2a}" }
-      },
-      {
-        "@type": "Question",
-        "name": "Is ${city.name} above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "${faqQ3a}" }
-      }
-    ]
+    "mainEntity": ${faqJson}
   }
   </script>
 
@@ -339,6 +291,7 @@ function generatePage(city, pr, allCities) {
       .cta-block { padding: 24px 18px; }
       .cta-buttons { flex-direction: column; }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -395,13 +348,13 @@ function generatePage(city, pr, allCities) {
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
     <div class="quick-answer" style="margin-bottom: 24px;">
       <strong>Quick Answer</strong>
-      <p>Insulation in ${city.name} costs <strong>$${pr.fgb.low}–$${pr.cc.high} per square foot installed</strong>, depending on material. Blown fiberglass runs $${pr.bfg.low}–$${pr.bfg.high}/sq ft; closed-cell spray foam reaches $${pr.cc.low}–$${pr.cc.high}/sq ft. ${climCtx}</p>
+      <p>Insulation in ${city.name} costs <strong>$${pr.fgb.low}–$${pr.cc.high} per square foot installed</strong>, depending on material. Blown fiberglass runs $${pr.bfg.low}–$${pr.bfg.high}/sq ft; closed-cell spray foam reaches $${pr.cc.low}–$${pr.cc.high}/sq ft. The usual attic target for Zone ${city.zone} is ${city.attic_r}.</p>
     </div>
   </div>
 
@@ -759,91 +712,7 @@ function generatePage(city, pr, allCities) {
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
-      <h2>${city.name} Insulation Cost by Material (2026)</h2>
-      <p>${materialTableNote}</p>
-
-      <div class="comparison-table-wrapper">
-        <table class="cost-table">
-          <thead>
-            <tr>
-              <th>Material</th>
-              <th>${city.name} Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Blown Fiberglass</strong></td><td>$${pr.bfg.low}–$${pr.bfg.high}</td><td>Attic floors</td><td>R-2.2 to R-2.7</td></tr>
-            <tr><td><strong>Blown Cellulose</strong></td><td>$${pr.bcel.low}–$${pr.bcel.high}</td><td>Attic floors, retrofit walls</td><td>R-3.2 to R-3.7</td></tr>
-            <tr><td><strong>Fiberglass Batt</strong></td><td>$${pr.fgb.low}–$${pr.fgb.high}</td><td>Open wall cavities, attics</td><td>R-3.1 to R-3.4</td></tr>
-            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$${pr.oc.low}–$${pr.oc.high}</td><td>Walls, crawl spaces</td><td>R-3.5 to R-3.7</td></tr>
-            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$${pr.cc.low}–$${pr.cc.high}</td><td>Rim joists, tight spaces, roof deck</td><td>R-6.0 to R-6.5</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>IECC Climate Zone ${city.zone} — ${city.name} R-Value Requirements</h2>
-      <p>${climCtx}</p>
-
-      <div class="comparison-table-wrapper">
-        <table class="cost-table">
-          <thead>
-            <tr><th>Location</th><th>IECC Climate Zone</th><th>Attic R-Value</th><th>Wall R-Value</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>${city.name}, TX</td><td>Zone ${city.zone}</td><td>${city.attic_r}</td><td>${city.wall_r}</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="cta-block">
-        <p><strong>Get an instant estimate for your ${city.name} project.</strong>Enter your ZIP code and square footage to see material quantities, Zone ${city.zone} R-value targets, and total installed cost.</p>
-        <div class="cta-buttons">
-          <a href="#estimator" class="cta-btn-primary">Calculate My Cost &uarr;</a>
-          <a href="/attic-insulation-calculator" class="cta-btn-secondary">Attic Calculator</a>
-          <a href="/blown-in-insulation-calculator" class="cta-btn-secondary">Blown-In Calculator</a>
-          <a href="/spray-foam-insulation-calculator" class="cta-btn-secondary">Spray Foam Calculator</a>
-        </div>
-      </div>
-
-      <h2>What Drives Insulation Costs in ${city.name}?</h2>
-      <p>Labor is the biggest variable between ${city.name} and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much. Contractor wages, local demand cycles, and distance from distribution centers drive the difference.</p>
-      <p>Three things move the quote up or down the most in ${city.name}:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to ${city.attic_r} adds depth — more bags, more time, higher total cost. The energy savings typically justify it within 4–8 years in ${city.name}'s climate.</li>
-      </ul>
-
-      <h2>${city.name} Insulation Rebates &amp; Incentives (2026)</h2>
-      <div class="rebates-block">
-        <strong>Save on Your Project</strong>
-        <p>${city.rebates_text}</p>
-      </div>
-
-      <h2>Insulation in ${city.name}: Local Considerations</h2>
-      <p>${city.local_considerations}</p>
-
-      <h2>Frequently Asked Questions — Insulation in ${city.name}, TX</h2>
-      <div class="accordion-wrap">
-        <div class="accordion-item">
-          <h3>How much does insulation cost in ${city.name}?</h3>
-          <p>${faqQ1a}</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in ${city.name}?</h3>
-          <p>${faqQ2a}</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is ${city.name} above or below average for insulation costs?</h3>
-          <p>${faqQ3a}</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in ${city.name}?</h3>
-          <p>Fiberglass batt is the least expensive material at $${pr.fgb.low}–$${pr.fgb.high}/sq ft installed in ${city.name}, best for open wall cavities and accessible attic floors. Blown fiberglass ($${pr.bfg.low}–$${pr.bfg.high}/sq ft) is nearly as affordable and covers irregular spaces better.</p>
-        </div>
-      </div>
-
+      ${localHtml}
       <div class="nearby-cities">
         <div class="nc-label">Other Texas Cities</div>
         <div class="nc-links">
@@ -958,7 +827,7 @@ function main() {
     count++;
 
     sitemapEntries.push(
-      `  <url>\n    <loc>https://insulationcostcalculator.com/insulation-cost-texas/${city.slug}</loc>\n    <lastmod>2026-10-29</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.65</priority>\n  </url>`
+      `  <url>\n    <loc>https://insulationcostcalculator.com/insulation-cost-texas/${city.slug}</loc>\n    <lastmod>2026-12-22</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.65</priority>\n  </url>`
     );
   }
 

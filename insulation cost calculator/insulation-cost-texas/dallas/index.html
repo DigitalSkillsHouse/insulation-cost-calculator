@@ -63,7 +63,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-texas/dallas",
     "datePublished": "2026-10-29",
-    "dateModified": "2026-10-29",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -88,18 +88,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Is a pier-and-beam house in Dallas worth insulating underneath?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes if floors feel cold in winter or the space is damp. Cover the soil, fix drainage, then use rigid board or closed-cell foam. Dallas is less humid than Houston, but batts still sag when the ground below them stays wet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My Dallas home has 16-foot ceilings. Does that change the cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The attic area is the same, but reaching it may not be. Stepped ceilings create several attic levels joined by short vertical walls, which need batts with a backing. Ask the installer to list those walls separately, because they are often missed."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in Dallas?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in Dallas costs $0.53–$4.73 per square foot installed, depending on material. Blown fiberglass runs $1.05–$2.00/sq ft; closed-cell spray foam reaches $2.94–$4.73/sq ft. Dallas contractor labor is slightly above the national average." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in Dallas?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Dallas falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Dallas above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Dallas insulation costs run slightly above the national average. Higher contractor wages and stronger demand in this market push installed prices above the national average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $1,580–$3,000 with blown fiberglass or $1,740–$3,150 with blown cellulose in Dallas. Across all materials, installed prices run from $0.53 to $4.73 per square foot."
+        }
       }
     ]
   }
@@ -235,6 +244,7 @@
       .cta-block { padding: 24px 18px; }
       .cta-buttons { flex-direction: column; }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -291,13 +301,13 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
     <div class="quick-answer" style="margin-bottom: 24px;">
       <strong>Quick Answer</strong>
-      <p>Insulation in Dallas costs <strong>$0.53–$4.73 per square foot installed</strong>, depending on material. Blown fiberglass runs $1.05–$2.00/sq ft; closed-cell spray foam reaches $2.94–$4.73/sq ft. Dallas's Zone 3 mixed climate requires insulation that handles both summer heat and winter cold. The DOE recommends R-38 for attics and R-13 for exterior walls in this zone.</p>
+      <p>Insulation in Dallas costs <strong>$0.53–$4.73 per square foot installed</strong>, depending on material. Blown fiberglass runs $1.05–$2.00/sq ft; closed-cell spray foam reaches $2.94–$4.73/sq ft. The usual attic target for Zone 3 is R-38.</p>
     </div>
   </div>
 
@@ -655,45 +665,68 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
+      <!-- Local Insight -->
+      <h2>Dallas needs cooling depth and freeze protection</h2>
+      <p>Love Field averages 108 days a year above 90°F and about 23 freezing nights. July and August highs average around 97°F. Cooling demand is over 3,100 degree days, against about 2,000 for heating, so summer sets the budget, but winter is long enough for a thin attic to be felt.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table" style="min-width:0">
+          <thead>
+            <tr><th>Per year</th><th>Dallas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Heating degree days</td><td>1,992</td></tr>
+            <tr><td>Cooling degree days</td><td>3,125</td></tr>
+            <tr><td>Average January low</td><td>38°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>97°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>23</td></tr>
+            <tr><td>Days at or above 90°F</td><td>108</td></tr>
+            <tr><td>Snowfall (inches)</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Station: Dallas Love Field.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in Dallas Homes</h2>
+      <p>Older homes in East Dallas and Oak Cliff often stand on pier-and-beam foundations, with an uninsulated floor and wall cavities that may be empty. Newer houses to the north are on slabs, with tall ceilings and air handlers in the attic. The first group benefits from floor and wall work; the second gains most from duct sealing and even attic depth. North Texas clay shrinks in dry summers, opening cracks around windows and along the top of walls, so reseal these before judging the insulation. The February 2021 freeze burst many attic pipes here, and crews should cover them on the attic side.</p>
+
+      <!-- Cost by Material Table -->
       <h2>Dallas Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for Dallas contractor pricing, which runs slightly above the national average. Labor makes up 40–60% of the installed price depending on material.</p>
+      <p>Installed prices in Dallas run slightly above the national average. Totals are for the area being insulated.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>Dallas Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Blown Fiberglass</strong></td><td>$1.05–$2.00</td><td>Attic floors</td><td>R-2.2 to R-2.7</td></tr>
-            <tr><td><strong>Blown Cellulose</strong></td><td>$1.16–$2.10</td><td>Attic floors, retrofit walls</td><td>R-3.2 to R-3.7</td></tr>
-            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.53–$1.58</td><td>Open wall cavities, attics</td><td>R-3.1 to R-3.4</td></tr>
-            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.89–$2.94</td><td>Walls, crawl spaces</td><td>R-3.5 to R-3.7</td></tr>
-            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.94–$4.73</td><td>Rim joists, tight spaces, roof deck</td><td>R-6.0 to R-6.5</td></tr>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$1.05–$2.00</td><td>$1,050–$2,000</td><td>$1,580–$3,000</td><td>$2,100–$4,000</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$1.16–$2.10</td><td>$1,160–$2,100</td><td>$1,740–$3,150</td><td>$2,320–$4,200</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.53–$1.58</td><td>$530–$1,580</td><td>$800–$2,370</td><td>$1,060–$3,160</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.89–$2.94</td><td>$1,890–$2,940</td><td>$2,840–$4,410</td><td>$3,780–$5,880</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.94–$4.73</td><td>$2,940–$4,730</td><td>$4,410–$7,100</td><td>$5,880–$9,460</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>IECC Climate Zone 3 — Dallas R-Value Requirements</h2>
-      <p>Dallas's Zone 3 mixed climate requires insulation that handles both summer heat and winter cold. The DOE recommends R-38 for attics and R-13 for exterior walls in this zone.</p>
+      <!-- Climate Zone Table -->
+      <h2>R-Value Targets and Attic Heat Loss in Dallas</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr><th>Location</th><th>IECC Climate Zone</th><th>Attic R-Value</th><th>Wall R-Value</th></tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-            <tr><td>Dallas, TX</td><td>Zone 3</td><td>R-38</td><td>R-13</td></tr>
+            <tr><td>Dallas</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>3.8</td><td>1.9</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
       <div class="cta-block">
-        <p><strong>Get an instant estimate for your Dallas project.</strong>Enter your ZIP code and square footage to see material quantities, Zone 3 R-value targets, and total installed cost.</p>
+        <p><strong>Get an instant estimate for your Dallas project.</strong>Enter your ZIP code and square footage to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
           <a href="#estimator" class="cta-btn-primary">Calculate My Cost &uarr;</a>
           <a href="/attic-insulation-calculator" class="cta-btn-secondary">Attic Calculator</a>
@@ -702,41 +735,28 @@
         </div>
       </div>
 
-      <h2>What Drives Insulation Costs in Dallas?</h2>
-      <p>Labor is the biggest variable between Dallas and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much. Contractor wages, local demand cycles, and distance from distribution centers drive the difference.</p>
-      <p>Three things move the quote up or down the most in Dallas:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-38 adds depth — more bags, more time, higher total cost. The energy savings typically justify it within 4–8 years in Dallas's climate.</li>
-      </ul>
-
+      <!-- Rebates & Incentives -->
       <h2>Dallas Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
         <strong>Save on Your Project</strong>
         <p>Dallas falls in Oncor Electric Delivery territory. Oncor customers can access the Oncor Energy Efficiency Program with rebates of $100–$400 on qualifying insulation upgrades — check oncor.com for current program availability and requirements. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <h2>Insulation in Dallas: Local Considerations</h2>
-      <p>Dallas sits in Climate Zone 3 with both hot summers exceeding 100°F and periodic hard winters. The 2021 Winter Storm Uri was particularly damaging to poorly insulated Dallas-area homes — demand for attic insulation upgrades surged 40%+ in the aftermath. Contractor labor in Dallas runs slightly above the national average due to the active DFW construction market. Ice storm risk means attic insulation (to retain heat during outages) and pipe protection in exterior walls are both priorities.</p>
+      <!-- FAQ Section -->
+      <h2>Dallas Insulation Questions</h2>
 
-      <h2>Frequently Asked Questions — Insulation in Dallas, TX</h2>
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>Is a pier-and-beam house in Dallas worth insulating underneath?</h3>
+          <p>Yes if floors feel cold in winter or the space is damp. Cover the soil, fix drainage, then use rigid board or closed-cell foam. Dallas is less humid than Houston, but batts still sag when the ground below them stays wet.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>My Dallas home has 16-foot ceilings. Does that change the cost?</h3>
+          <p>The attic area is the same, but reaching it may not be. Stepped ceilings create several attic levels joined by short vertical walls, which need batts with a backing. Ask the installer to list those walls separately, because they are often missed.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in Dallas?</h3>
-          <p>Insulation in Dallas costs $0.53–$4.73 per square foot installed, depending on material. Blown fiberglass runs $1.05–$2.00/sq ft; closed-cell spray foam reaches $2.94–$4.73/sq ft. Dallas contractor labor is slightly above the national average.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in Dallas?</h3>
-          <p>Dallas falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is Dallas above or below average for insulation costs?</h3>
-          <p>Dallas insulation costs run slightly above the national average. Higher contractor wages and stronger demand in this market push installed prices above the national average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in Dallas?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.53–$1.58/sq ft installed in Dallas, best for open wall cavities and accessible attic floors. Blown fiberglass ($1.05–$2.00/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $1,580–$3,000 with blown fiberglass or $1,740–$3,150 with blown cellulose in Dallas. Across all materials, installed prices run from $0.53 to $4.73 per square foot.</p>
         </div>
       </div>
 

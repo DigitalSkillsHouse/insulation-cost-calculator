@@ -62,7 +62,7 @@
     "image": "https://insulationcostcalculator.com/assets/images/logo_horizontal.png",
     "url": "https://insulationcostcalculator.com/insulation-cost-arkansas",
     "datePublished": "2026-10-20",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-12-22",
     "publisher": {
       "@type": "Organization",
       "@id": "https://insulationcostcalculator.com/#organization",
@@ -87,18 +87,27 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Do I need R-49 in Arkansas or is R-38 enough?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use R-49 as the target in Fayetteville and the rest of the northwest, and R-38 as the starting point in the Zone 3 cities. Little Rock owners who heat with electric resistance or propane may still find the extra depth worthwhile."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is cellulose or fiberglass better for an Arkansas attic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Either works if it is installed to the rated depth. Cellulose slows air movement a little better and needs fewer inches, while blown fiberglass weighs less and will not hold water if the roof leaks. In this mixed climate, the quality of the air sealing under it matters more than the choice."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How much does insulation cost in Arkansas?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Insulation in Arkansas costs $0.43–$3.83 per square foot installed, depending on material. Blown fiberglass runs $0.85–$1.62/sq ft; closed-cell spray foam reaches $2.38–$3.83/sq ft. Arkansas contractor labor is about 15% below the national average, which is the primary driver of the difference from national averages." }
-      },
-      {
-        "@type": "Question",
-        "name": "What R-value do I need in Arkansas?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Most of Arkansas falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls. Note that Arkansas spans Zones 3 and 4 — cities in different zones have different R-value minimums. Check the city table above to find your specific zone and R-value requirement." }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Arkansas above or below average for insulation costs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Arkansas insulation costs are about 15% below the national average. Lower contractor wage rates in this market keep installed prices below the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Covering a 1,500 sq ft attic costs about $1,280–$2,430 with blown fiberglass or $1,410–$2,550 with blown cellulose in Arkansas. Across all materials, installed prices run from $0.43 to $3.83 per square foot."
+        }
       }
     ]
   }
@@ -487,6 +496,7 @@
         padding: 20px 16px;
       }
     }
+    .data-source { font-size: 13px; color: var(--text-muted); margin-top: -8px; }
   </style>
 </head>
 <body>
@@ -543,7 +553,7 @@
       <div class="article-meta">
         <span>By Insulation Cost Advisor Editorial Team</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </header>
 
@@ -999,99 +1009,69 @@
   <div class="blog-wrap" style="padding-top: 16px;">
     <div class="article-body">
 
-      <!-- Cost by Material Table -->
-      <h2>Arkansas Insulation Cost by Material (2026)</h2>
-      <p>The table below shows installed cost ranges adjusted for Arkansas contractor pricing, which runs about 15% below the national average. Labor makes up 40–60% of the installed price depending on material — so a state-level labor difference shifts the full installed range, not just the labor portion.</p>
+      <!-- Local Insight -->
+      <h2>Two climate zones split Arkansas at the Ozarks</h2>
+      <p>Fayetteville has about 94 freezing nights a year, close to double Little Rock's 50, and it needs roughly 900 more heating degree days. That is why the northwest corner uses the colder Zone 4 targets while Little Rock, Fort Smith and Jonesboro use Zone 3. Summers are hot in all four cities, with 40 to 78 days above 90°F.</p>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>Material</th>
-              <th>Arkansas Cost (per sq ft)</th>
-              <th>Best For</th>
-              <th>R-Value per Inch</th>
-            </tr>
+            <tr><th>Per year</th><th>Little Rock</th><th>Fort Smith</th><th>Fayetteville</th><th>Jonesboro</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Blown Fiberglass</strong></td>
-              <td>$0.85–$1.62</td>
-              <td>Attic floors</td>
-              <td>R-2.2 to R-2.7</td>
-            </tr>
-            <tr>
-              <td><strong>Blown Cellulose</strong></td>
-              <td>$0.94–$1.70</td>
-              <td>Attic floors, retrofit walls</td>
-              <td>R-3.2 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Fiberglass Batt</strong></td>
-              <td>$0.43–$1.27</td>
-              <td>Open wall cavities, attics</td>
-              <td>R-3.1 to R-3.4</td>
-            </tr>
-            <tr>
-              <td><strong>Open-Cell Spray Foam</strong></td>
-              <td>$1.53–$2.38</td>
-              <td>Walls, crawl spaces</td>
-              <td>R-3.5 to R-3.7</td>
-            </tr>
-            <tr>
-              <td><strong>Closed-Cell Spray Foam</strong></td>
-              <td>$2.38–$3.83</td>
-              <td>Rim joists, tight spaces</td>
-              <td>R-6.0 to R-6.5</td>
-            </tr>
+            <tr><td>Heating degree days</td><td>3,165</td><td>3,098</td><td>4,080</td><td>3,451</td></tr>
+            <tr><td>Cooling degree days</td><td>1,989</td><td>2,177</td><td>1,352</td><td>1,994</td></tr>
+            <tr><td>Average January low</td><td>31°F</td><td>30°F</td><td>25°F</td><td>30°F</td></tr>
+            <tr><td>Average high, hottest month</td><td>92°F</td><td>94°F</td><td>89°F</td><td>91°F</td></tr>
+            <tr><td>Nights at or below 32°F</td><td>50</td><td>63</td><td>94</td><td>65</td></tr>
+            <tr><td>Days at or above 90°F</td><td>76</td><td>78</td><td>40</td><td>66</td></tr>
+            <tr><td>Snowfall (inches)</td><td>4</td><td>3</td><td>6</td><td>n/a</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-source">Yearly averages, <a href="/methodology#local-climate-data">NOAA 1991–2020 Climate Normals</a>. Stations: Little Rock Airport Adams Field; Fort Smith Regional Airport; Fayetteville Drake Field; Jonesboro Municipal Airport.</p>
+
+      <!-- Local Considerations -->
+      <h2>What to Watch For in Arkansas Homes</h2>
+      <p>Because Arkansas homes need both heating and cooling, air leaks cost money twice a year. Have the crew seal the tops of interior walls, plumbing chases and the attic hatch before blowing new material, since those spots cannot be reached afterwards. Many houses here sit on crawl spaces. In Ozark hill country the ground often slopes toward the foundation, so fix drainage before insulating the floor. Around Fort Smith and the river valley, kraft-faced batts are fine in walls, but avoid full plastic sheeting, which can trap summer moisture.</p>
+
+      <!-- Cost by Material Table -->
+      <h2>Arkansas Insulation Cost by Material (2026)</h2>
+      <p>Installed prices in Arkansas run about 15% below the national average. Totals are for the area being insulated.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="cost-table">
+          <thead>
+            <tr><th>Material</th><th>Per sq ft</th><th>1,000 sq ft</th><th>1,500 sq ft</th><th>2,000 sq ft</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Blown Fiberglass</strong></td><td>$0.85–$1.62</td><td>$850–$1,620</td><td>$1,280–$2,430</td><td>$1,700–$3,240</td></tr>
+            <tr><td><strong>Blown Cellulose</strong></td><td>$0.94–$1.70</td><td>$940–$1,700</td><td>$1,410–$2,550</td><td>$1,880–$3,400</td></tr>
+            <tr><td><strong>Fiberglass Batt</strong></td><td>$0.43–$1.27</td><td>$430–$1,270</td><td>$650–$1,910</td><td>$860–$2,540</td></tr>
+            <tr><td><strong>Open-Cell Spray Foam</strong></td><td>$1.53–$2.38</td><td>$1,530–$2,380</td><td>$2,300–$3,570</td><td>$3,060–$4,760</td></tr>
+            <tr><td><strong>Closed-Cell Spray Foam</strong></td><td>$2.38–$3.83</td><td>$2,380–$3,830</td><td>$3,570–$5,750</td><td>$4,760–$7,660</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- Climate Zone Table -->
-      <h2>Arkansas Climate Zones and DOE R-Value Requirements</h2>
-      <p>Arkansas's mixed climate requires insulation that performs in both summer heat and winter cold. The state spans Zones 3 and 4; R-value requirements vary by zone — most of the state (Zone 3) calls for R-38 attics and R-13 walls. See the city table below for your specific area.</p>
+      <h2>R-Value Targets and Attic Heat Loss in Arkansas</h2>
 
       <div class="comparison-table-wrapper">
         <table class="cost-table">
           <thead>
-            <tr>
-              <th>City</th>
-              <th>IECC Climate Zone</th>
-              <th>Attic R-Value</th>
-              <th>Wall R-Value</th>
-            </tr>
+            <tr><th>City</th><th>IECC zone</th><th>Attic</th><th>Walls</th><th>Loss at R-19</th><th>Loss at target</th></tr>
           </thead>
           <tbody>
-                      <tr>
-            <td>Little Rock</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>Fort Smith</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
-          <tr>
-            <td>Fayetteville</td>
-            <td>Zone 4</td>
-            <td>R-49</td>
-            <td>R-20</td>
-          </tr>
-          <tr>
-            <td>Jonesboro</td>
-            <td>Zone 3</td>
-            <td>R-38</td>
-            <td>R-13</td>
-          </tr>
+            <tr><td>Little Rock</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>6.0</td><td>3.0</td></tr>
+            <tr><td>Fort Smith</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>5.9</td><td>2.9</td></tr>
+            <tr><td>Fayetteville</td><td>Zone 4</td><td>R-49</td><td>R-20</td><td>7.7</td><td>3.0</td></tr>
+            <tr><td>Jonesboro</td><td>Zone 3</td><td>R-38</td><td>R-13</td><td>6.5</td><td>3.3</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="data-source">Loss is winter heat passing through a 1,500 sq ft attic floor, in million BTU, by our <a href="/methodology#local-climate-data">calculation</a>. Air leaks and summer heat gain are extra.</p>
 
-<!-- Calculator CTA -->
       <div class="cta-block">
         <p><strong>Get an instant estimate for your Arkansas project.</strong>Enter your square footage and climate zone to see material quantities and total installed cost.</p>
         <div class="cta-buttons">
@@ -1101,16 +1081,6 @@
         </div>
       </div>
 
-      <!-- Cost Drivers -->
-      <h2>What Drives Insulation Costs in Arkansas?</h2>
-      <p>Labor is the biggest variable between Arkansas and national pricing. Material costs — bags of blown fiberglass, cellulose, spray foam kits — are set by manufacturers and don't vary much by state. Contractor wages, demand cycles, and distance from distribution centers drive the gap.</p>
-      <p>Three things move the quote up or down the most in Arkansas:</p>
-      <ul>
-        <li><strong>Attic access conditions:</strong> A pull-down stair vs. a small hatch can double labor time on a blown-in job.</li>
-        <li><strong>Old insulation removal:</strong> Removal adds $1.00–$2.00/sq ft to any attic project. Skip it if the existing insulation is clean and dry.</li>
-        <li><strong>Target R-value:</strong> Going from R-19 to R-38 in Arkansas adds depth — more bags, more time, higher total cost. But the energy savings usually justify it within 4–7 years.</li>
-      </ul>
-
       <!-- Rebates & Incentives -->
       <h2>Arkansas Insulation Rebates &amp; Incentives (2026)</h2>
       <div class="rebates-block">
@@ -1118,29 +1088,21 @@
         <p>Entergy Arkansas customers can access rebates of $100–$250 on qualifying insulation upgrades through the Entergy Home Energy Solutions program. Summit Utilities (which acquired CenterPoint Energy's Arkansas natural gas assets in 2022) offers residential efficiency rebates of $75–$200 per project for its Arkansas customers. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.</p>
       </div>
 
-      <!-- Local Considerations -->
-      <h2>Insulation in Arkansas: Local Considerations</h2>
-      <p>Arkansas sits at the crossroads of three climate patterns: Gulf humidity from the south, cold Arctic air masses from the north, and dry western air from Oklahoma. This volatile mix means Fayetteville (Zone 4) can see 5°F in January and 100°F in August, while Little Rock (Zone 3) averages milder winters. Air sealing — particularly at the attic floor — is as important as R-value here because moisture-laden summer air infiltrating into a cooled attic causes the same mold problems as in Gulf Coast states. Closed-cell spray foam is the most effective solution for rim joists and band joists in Zone 4 Arkansas homes.</p>
-
       <!-- FAQ Section -->
-      <h2>Frequently Asked Questions — Insulation in Arkansas</h2>
+      <h2>Arkansas Insulation Questions</h2>
 
       <div class="accordion-wrap">
         <div class="accordion-item">
+          <h3>Do I need R-49 in Arkansas or is R-38 enough?</h3>
+          <p>Use R-49 as the target in Fayetteville and the rest of the northwest, and R-38 as the starting point in the Zone 3 cities. Little Rock owners who heat with electric resistance or propane may still find the extra depth worthwhile.</p>
+        </div>
+        <div class="accordion-item">
+          <h3>Is cellulose or fiberglass better for an Arkansas attic?</h3>
+          <p>Either works if it is installed to the rated depth. Cellulose slows air movement a little better and needs fewer inches, while blown fiberglass weighs less and will not hold water if the roof leaks. In this mixed climate, the quality of the air sealing under it matters more than the choice.</p>
+        </div>
+        <div class="accordion-item">
           <h3>How much does insulation cost in Arkansas?</h3>
-          <p>Insulation in Arkansas costs $0.43–$3.83 per square foot installed, depending on material. Blown fiberglass runs $0.85–$1.62/sq ft; closed-cell spray foam reaches $2.38–$3.83/sq ft. Arkansas contractor labor is about 15% below the national average, which is the primary driver of the difference from national averages.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What R-value do I need in Arkansas?</h3>
-          <p>Most of Arkansas falls in IECC Climate Zone 3, where the DOE recommends R-38 for attics and R-13 for exterior walls. Note that Arkansas spans Zones 3 and 4 — cities in different zones have different R-value minimums. Check the city table above to find your specific zone and R-value requirement.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>Is Arkansas above or below average for insulation costs?</h3>
-          <p>Arkansas insulation costs are about 15% below the national average. Lower contractor wage rates in this market keep installed prices below the U.S. average of $1.00–$1.90/sq ft for blown fiberglass and $2.80–$4.50/sq ft for closed-cell spray foam.</p>
-        </div>
-        <div class="accordion-item">
-          <h3>What's the cheapest insulation option in Arkansas?</h3>
-          <p>Fiberglass batt is the least expensive material at $0.43–$1.27/sq ft installed in Arkansas, best for open wall cavities and accessible attic floors. Blown fiberglass ($0.85–$1.62/sq ft) is nearly as affordable and covers irregular spaces better.</p>
+          <p>Covering a 1,500 sq ft attic costs about $1,280–$2,430 with blown fiberglass or $1,410–$2,550 with blown cellulose in Arkansas. Across all materials, installed prices run from $0.43 to $3.83 per square foot.</p>
         </div>
       </div>
 
