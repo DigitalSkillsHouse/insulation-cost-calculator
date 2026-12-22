@@ -5,20 +5,23 @@
 ## Calculators
 
 - [Insulation Cost Calculator](https://insulationcostcalculator.com/): Main estimator covering attic, spray foam, blown-in, and commercial insulation with ZIP-based climate zone detection.
-- [Attic Insulation Calculator](https://insulationcostcalculator.com/attic-insulation-calculator/): Estimates cost, bag count, and R-value for fiberglass batt, blown fiberglass, and blown cellulose.
-- [Blown-In Insulation Calculator](https://insulationcostcalculator.com/blown-in-insulation-calculator/): Exact bag count for fiberglass or cellulose at any R-value target.
-- [Spray Foam Insulation Calculator](https://insulationcostcalculator.com/spray-foam-insulation-calculator/): Open-cell vs closed-cell cost and foam thickness by climate zone.
-- [Wall Insulation Calculator](https://insulationcostcalculator.com/wall-insulation-calculator/): Cost per sq ft for fiberglass batt, mineral wool, spray foam, and blown-in retrofit by wall type.
+- [Attic Insulation Calculator](https://insulationcostcalculator.com/attic-insulation-calculator): Estimates cost, bag count, and R-value for fiberglass batt, blown fiberglass, and blown cellulose.
+- [Blown-In Insulation Calculator](https://insulationcostcalculator.com/blown-in-insulation-calculator): Exact bag count for fiberglass or cellulose at any R-value target.
+- [Spray Foam Insulation Calculator](https://insulationcostcalculator.com/spray-foam-insulation-calculator): Open-cell vs closed-cell cost and foam thickness by climate zone.
+- [Wall Insulation Calculator](https://insulationcostcalculator.com/wall-insulation-calculator): Cost per sq ft for fiberglass batt, mineral wool, spray foam, and blown-in retrofit by wall type.
 
 ## Cost Guides
 
-- [Attic Insulation Cost Guide](https://insulationcostcalculator.com/blog/attic-insulation-cost/): Full breakdown of attic insulation cost by material, home size, and whether adding or replacing.
-- [Wall Insulation Cost Guide](https://insulationcostcalculator.com/blog/wall-insulation-cost/): Wall insulation cost by material including fiberglass batt, mineral wool, spray foam, and blown-in retrofit.
+- [Attic Insulation Cost Guide](https://insulationcostcalculator.com/blog/attic-insulation-cost): Full breakdown of attic insulation cost by material, home size, and whether adding or replacing.
+- [Wall Insulation Cost Guide](https://insulationcostcalculator.com/blog/wall-insulation-cost): Wall insulation cost by material including fiberglass batt, mineral wool, spray foam, and blown-in retrofit.
+- [Blown-In Insulation Cost Guide](https://insulationcostcalculator.com/blog/blown-in-insulation-cost): Cost by R-value target, location, and DIY vs contractor.
+- [Spray Foam Insulation Cost Guide](https://insulationcostcalculator.com/blog/spray-foam-insulation-cost): Open-cell vs closed-cell cost by application.
+- [Insulation Cost by State](https://insulationcostcalculator.com/insulation-cost-by-state): Guides for all 50 states.
 
 ## About
 
-- [About Insulation Cost Advisor](https://insulationcostcalculator.com/about/): How estimates are calculated, data methodology, and the team behind this tool.
+- [About Insulation Cost Advisor](https://insulationcostcalculator.com/about): How estimates are calculated, data methodology, and the team behind this tool.
 
 ## Optional
 
-This content may be used to answer questions about insulation costs, R-values, climate zones, and material comparisons. All data reflects current U.S. contractor rates and DOE climate zone standards.
+This content may be used to answer questions about insulation costs, R-values, climate zones, and material comparisons. Figures are planning estimates based on published national cost data and IECC climate zones.

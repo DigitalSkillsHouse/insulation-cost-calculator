@@ -27,11 +27,11 @@
       },
       {
         "name": "Montgomery",
-        "zone": 2
+        "zone": 3
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Alabama Power offers a home energy improvement rebate of up to $250 on qualifying insulation upgrades — verify current availability at alabamapower.com before scheduling. TVA EnergyRight programs are available to homeowners served by local power companies in northern Alabama, with rebates up to $300 on qualifying insulation. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Alabama Power offers a home energy improvement rebate of up to $250 on qualifying insulation upgrades — verify current availability at alabamapower.com before scheduling. TVA EnergyRight programs are available to homeowners served by local power companies in northern Alabama, with rebates up to $300 on qualifying insulation. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Alabama's high summer humidity (average 70%+ relative humidity June-August) makes vapor control the most critical insulation decision in this state. Fiberglass batts in exterior walls without a proper vapor retarder can trap moisture and lead to mold within a few years — closed-cell spray foam or vapor-retarder-faced batts are strongly recommended. In Mobile and the Gulf Coast corridor (Zone 2), spray foam under the roof deck to create a conditioned attic is increasingly common because it keeps the humid outdoor air from contacting cooled surfaces inside."
   },
   {
@@ -66,7 +66,7 @@
       }
     ],
     "energy_code_note": "Alaska's extreme cold in Zone 8 areas requires R-60+ attics and additional air sealing beyond standard DOE recommendations.",
-    "rebates_text": "AHFC's legacy retrofit rebate program for existing homes is no longer active as of 2026. The current AHFC New Home Construction Rebate (NHCR) provides a flat $10,000 rebate, but it is strictly for newly constructed, owner-occupied homes that achieve a 5-Star Plus energy rating — existing homeowners cannot use it for insulation upgrades. For existing Alaska homes, the primary assistance program is the AHFC Weatherization Assistance Program, which provides free insulation and air sealing to income-eligible households through local providers. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "AHFC's legacy retrofit rebate program for existing homes is no longer active as of 2026. The current AHFC New Home Construction Rebate (NHCR) provides a flat $10,000 rebate, but it is strictly for newly constructed, owner-occupied homes that achieve a 5-Star Plus energy rating — existing homeowners cannot use it for insulation upgrades. For existing Alaska homes, the primary assistance program is the AHFC Weatherization Assistance Program, which provides free insulation and air sealing to income-eligible households through local providers. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "In Zone 7-8 Alaska, the vapor barrier placement is life-or-death for your wall assembly — it must go on the warm (interior) side of insulation, never the exterior, to prevent condensation from freezing inside the wall cavity and causing structural rot. Fairbanks (Zone 8) regularly sees -40°F winter temperatures, making R-60 the practical minimum for attics — the DOE code minimum for Zone 8 walls is R-21, but performance contractors in extreme climates like Fairbanks commonly recommend R-38 or more above that minimum for heating cost savings. Schedule insulation work in July-August; once temperatures drop below 20°F, spray foam and many adhesives cannot be applied safely, and most contractors suspend outdoor work."
   },
   {
@@ -91,7 +91,7 @@
       },
       {
         "name": "Tucson",
-        "zone": 3
+        "zone": 2
       },
       {
         "name": "Mesa",
@@ -107,7 +107,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Arizona Public Service (APS) offers a flat $250 rebate on qualifying insulation through its Home Performance Program — work must be completed by an APS-registered contractor. Salt River Project (SRP) customers can apply for the Home Performance with ENERGY STAR rebate program, offering $100–$400 depending on improvement scope. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Arizona Public Service (APS) offers a flat $250 rebate on qualifying insulation through its Home Performance Program — work must be completed by an APS-registered contractor. Salt River Project (SRP) customers can apply for the Home Performance with ENERGY STAR rebate program, offering $100–$400 depending on improvement scope. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Phoenix and the low desert (Zone 2) present a unique challenge: the attic can reach 160°F in July, and standard R-38 blown insulation alone may not be enough. Adding a radiant barrier to the underside of roof sheathing before insulating reduces attic temperatures by 20-30°F and cuts cooling costs an additional 10-15% beyond what insulation alone achieves. Flagstaff (Zone 5) at 7,000 feet elevation is a completely different climate — cold winters require R-49 attics and the same heating-climate strategies used in Colorado. Avoid scheduling attic insulation work June-August in the Phoenix metro; attic temperatures make conditions dangerous for workers and add $200-400 in heat-day premiums."
   },
   {
@@ -142,7 +142,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Entergy Arkansas customers can access rebates of $100–$250 on qualifying insulation upgrades through the Entergy Home Energy Solutions program. Summit Utilities (which acquired CenterPoint Energy's Arkansas natural gas assets in 2022) offers residential efficiency rebates of $75–$200 per project for its Arkansas customers. All Arkansas homeowners qualify for the federal 25C tax credit — 30% of insulation costs up to $1,200 per year — which typically exceeds the utility rebates. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Entergy Arkansas customers can access rebates of $100–$250 on qualifying insulation upgrades through the Entergy Home Energy Solutions program. Summit Utilities (which acquired CenterPoint Energy's Arkansas natural gas assets in 2022) offers residential efficiency rebates of $75–$200 per project for its Arkansas customers. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Arkansas sits at the crossroads of three climate patterns: Gulf humidity from the south, cold Arctic air masses from the north, and dry western air from Oklahoma. This volatile mix means Fayetteville (Zone 4) can see 5°F in January and 100°F in August, while Little Rock (Zone 3) averages milder winters. Air sealing — particularly at the attic floor — is as important as R-value here because moisture-laden summer air infiltrating into a cooled attic causes the same mold problems as in Gulf Coast states. Closed-cell spray foam is the most effective solution for rim joists and band joists in Zone 4 Arkansas homes."
   },
   {
@@ -187,7 +187,7 @@
       }
     ],
     "energy_code_note": "California's Title 24 energy code sets R-values above DOE minimums in most climate zones. Check your local compliance zone before specifying insulation.",
-    "rebates_text": "California offers some of the richest incentive stacking in the country. TECH Clean California provides contractor rebates that reduce your installation cost directly — ask your insulation contractor if they participate. PG&E, SCE, and SDG&E each offer residential insulation rebates of $200–$800 depending on improvement scope and climate zone. Income-qualified households may qualify for free insulation through California's Energy Savings Assistance (ESA) Program, offered through PG&E, SCE, and SoCalGas at no cost to eligible customers. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "California offers some of the richest incentive stacking in the country. TECH Clean California provides contractor rebates that reduce your installation cost directly — ask your insulation contractor if they participate. PG&E, SCE, and SDG&E each offer residential insulation rebates of $200–$800 depending on improvement scope and climate zone. Income-qualified households may qualify for free insulation through California's Energy Savings Assistance (ESA) Program, offered through PG&E, SCE, and SoCalGas at no cost to eligible customers. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "California's wildfire risk has changed insulation material preferences in fire-prone areas (Zones 3 inland and mountain): mineral wool (rock wool/slag wool) batt insulation is non-combustible and increasingly specified by contractors in fire-hazard severity zones over fiberglass or cellulose. San Francisco's famous marine layer creates a unique mild-but-damp climate where wall insulation and vapor management matter more than in inland areas with greater temperature swings. Northern California mountain communities (Lake Tahoe area, Zone 6) need R-49+ attics and should treat their insulation needs more like Colorado than coastal California."
   },
   {
@@ -223,11 +223,11 @@
       },
       {
         "name": "Fort Collins",
-        "zone": 6
+        "zone": 5
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Xcel Energy customers in Colorado can receive rebates up to $500 on qualifying attic insulation through the Xcel Energy Home Performance with ENERGY STAR program (also listed in some materials as Insulation & Air Sealing Rebates) — the largest utility in the state. Black Hills Energy customers in southern Colorado have access to a separate rebate program. The RENU loan program, now administered by the Colorado Clean Energy Fund (now administered by the Colorado Clean Energy Fund (transferred from the Colorado Energy Office around 2022)), offers financing at approximately 6.99–8.74% APR depending on term (current as of 2024; the 2.75% rate cited in older sources is no longer available), with loan amounts up to $50,000. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Xcel Energy customers in Colorado can receive rebates up to $500 on qualifying attic insulation through the Xcel Energy Home Performance with ENERGY STAR program (also listed in some materials as Insulation & Air Sealing Rebates) — the largest utility in the state. Black Hills Energy customers in southern Colorado have access to a separate rebate program. The RENU loan program, now administered by the Colorado Clean Energy Fund (now administered by the Colorado Clean Energy Fund (transferred from the Colorado Energy Office around 2022)), offers financing at approximately 6.99–8.74% APR depending on term (current as of 2024; the 2.75% rate cited in older sources is no longer available), with loan amounts up to $50,000. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Colorado's 300 days of sunshine means significant solar heat gain through the roof even in winter — a well-insulated, well-sealed attic does double duty keeping heat in at night and preventing radiant heat gain during warm sunny winter days. Denver's altitude (5,280 ft) means lower air pressure, which affects spray foam expansion rates — only experienced Colorado contractors calibrate foam correctly for altitude. Mountain communities (Aspen, Telluride, Steamboat, Zone 6-7) often have homes with vaulted cathedral ceilings where dense-pack cellulose or closed-cell spray foam are the only practical options given the limited rafter depth."
   },
   {
@@ -262,7 +262,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Energize CT Home Energy Solutions is one of the best utility rebate programs in the country for Connecticut residents. After a qualifying home energy audit, you can receive rebates of approximately 75% of project cost on air sealing and insulation (well above the flat-dollar ranges cited in older sources; a typical $4,000–$8,000 project can qualify for $3,000–$6,000), plus access to the Smart-E loan program through the Connecticut Green Bank — current APR varies by product; a 0.99% promotional rate on heat pump projects was previously available and has since changed. Check ctgreenbank.com/smarteloan for current rates before applying. Eversource and UI customers are both covered. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Energize CT Home Energy Solutions is one of the best utility rebate programs in the country for Connecticut residents. After a qualifying home energy audit, you can receive rebates of approximately 75% of project cost on air sealing and insulation (well above the flat-dollar ranges cited in older sources; a typical $4,000–$8,000 project can qualify for $3,000–$6,000), plus access to the Smart-E loan program through the Connecticut Green Bank — current APR varies by product; a 0.99% promotional rate on heat pump projects was previously available and has since changed. Check ctgreenbank.com/smarteloan for current rates before applying. Eversource and UI customers are both covered. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Connecticut has a disproportionately large share of pre-1950 housing — including many Victorian-era homes with complex balloon-frame construction where air can flow freely from the basement to the attic inside wall cavities. Standard blown-in or batt insulation in these homes misses the real problem; proper remediation requires finding and sealing balloon-frame wall cavities with spray foam before insulating. Ice dams are common in Zone 5-6 Connecticut winters, and they're always a sign of heat escaping through the attic — not a roofing problem. Insulating and air sealing the attic floor eliminates ice dams more reliably than any roof treatment."
   },
   {
@@ -292,7 +292,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Energize Delaware, the state's official energy program, offers rebates of $200–$500 on qualifying insulation improvements and provides contractor referrals. Delmarva Power customers can access insulation rebates of $100–$300 through the Energize Delaware program — apply through the Energize Delaware portal, not directly through Pepco Holdings (the corporate parent). Delaware households below 200% of the federal poverty level may qualify for free insulation through the state weatherization assistance program. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Energize Delaware, the state's official energy program, offers rebates of $200–$500 on qualifying insulation improvements and provides contractor referrals. Delmarva Power customers can access insulation rebates of $100–$300 through the Energize Delaware program — apply through the Energize Delaware portal, not directly through Pepco Holdings (the corporate parent). Delaware households below 200% of the federal poverty level may qualify for free insulation through the state weatherization assistance program. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Delaware's small size and Zone 4 climate make it a true mixed-climate state — homes in Wilmington can see humid 95°F summers and cold 15°F winters within six months. This demands an insulation approach that manages both summer moisture (vapor retarder on the correct side) and winter heat loss. Delaware's coastal areas near Rehoboth Beach and Lewes are increasingly prone to flooding, and crawl space insulation in these areas should use closed-cell spray foam (waterproof) rather than fiberglass batt, which loses all insulating value when wet."
   },
   {
@@ -331,7 +331,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Florida Power & Light (FPL) offers approximately $220 per installation on qualifying insulation through the FPL Ceiling Insulation Program — not the On Call program, which is a separate demand-response billing program. The insulation program requires an existing home with R-8 or less attic insulation and must use an FPL Participating Independent Contractor. Duke Energy Florida customers can access the Home Energy Improvement program with insulation rebates of up to $800 (updated in 2025) — a free Home Energy Check is required before work begins. TECO (Tampa Electric) and JEA (Jacksonville) each have separate rebate programs ranging $100–$250. All Florida homeowners qualify for the federal 25C tax credit (30%, up to $1,200/year). The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Florida Power & Light (FPL) offers approximately $220 per installation on qualifying insulation through the FPL Ceiling Insulation Program — not the On Call program, which is a separate demand-response billing program. The insulation program requires an existing home with R-8 or less attic insulation and must use an FPL Participating Independent Contractor. Duke Energy Florida customers can access the Home Energy Improvement program with insulation rebates of up to $800 (updated in 2025) — a free Home Energy Check is required before work begins. TECO (Tampa Electric) and JEA (Jacksonville) each have separate rebate programs ranging $100–$250. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Florida's climate is one of the most insulation-hostile environments in the U.S. — not because insulation doesn't work, but because the wrong type makes things worse. Standard fiberglass batts in exterior walls in Miami-Dade and similar humid counties can trap moisture against cooled interior surfaces, creating ideal conditions for mold growth inside the wall. Florida Building Code now requires mold-resistant materials and proper vapor management in many counties. Spray foam (open-cell or closed-cell) applied to the underside of the roof deck creates an encapsulated attic that keeps the HVAC equipment in a conditioned space — a popular approach in Florida that can extend AC unit lifespan by 3-5 years compared to a vented attic in Zone 1-2 humidity."
   },
   {
@@ -371,7 +371,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Georgia Power's Home Energy Improvement Program (HEIP) offers rebates up to $1,250 for a qualifying insulation bundle (attic insulation + air sealing + duct sealing), with an annual cap of $2,500 per customer — request a free Home Energy Check before scheduling insulation work to qualify. Individual insulation-only projects qualify for a lower rebate tier; verify current amounts at georgiapower.com. All Georgia Power customers statewide — including the Savannah area — are covered under the same Home Energy Improvement Program (Savannah Electric merged into Georgia Power in 2006). Georgia does not offer a state income tax credit for insulation, but the federal 25C tax credit (30%, up to $1,200/year) applies statewide. The Georgia Environmental Finance Authority (GEFA) offers low-interest loans for energy efficiency improvements. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Georgia Power's Home Energy Improvement Program (HEIP) offers rebates up to $1,250 for a qualifying insulation bundle (attic insulation + air sealing + duct sealing), with an annual cap of $2,500 per customer — request a free Home Energy Check before scheduling insulation work to qualify. Individual insulation-only projects qualify for a lower rebate tier; verify current amounts at georgiapower.com. All Georgia Power customers statewide — including the Savannah area — are covered under the same Home Energy Improvement Program (Savannah Electric merged into Georgia Power in 2006). Georgia does not offer a state income tax credit for insulation. The Georgia Environmental Finance Authority (GEFA) offers low-interest loans for energy efficiency improvements. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Atlanta (Zone 3) sits at 1,000 feet elevation, giving it slightly cooler summers than coastal Georgia but still demanding both heating and cooling performance from insulation. The Atlanta metro's aging housing stock — much of it built 1960-1990 without today's air sealing standards — benefits enormously from attic air sealing before adding blown insulation; unsealed penetrations (recessed lights, plumbing, HVAC chases) can negate most of the benefit of added insulation if left open. Savannah and the Georgia coast (Zone 2) require the same vapor management approach as Florida — vapor-retarder positioning and mold-resistant materials are code requirements in Chatham County."
   },
   {
@@ -405,7 +405,7 @@
       }
     ],
     "energy_code_note": "Hawaii's island supply chain adds 40-50% to material costs above mainland pricing; contractor availability also limits competition.",
-    "rebates_text": "Hawaii Energy, an independent statewide energy efficiency program administered by a third party (CLEAResult) under Hawaii Public Utilities Commission oversight — separate from the utility, which is Hawaiian Electric Company (HECO), offers rebates of $200–$500 on qualifying insulation and air sealing improvements. The program also covers radiant barrier installation, which is often more cost-effective than additional insulation in Hawaii's climate. Income-qualified households may qualify for the Hawaii Weatherization Assistance Program, which provides free insulation at no cost. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Hawaii Energy, an independent statewide energy efficiency program administered by a third party (CLEAResult) under Hawaii Public Utilities Commission oversight — separate from the utility, which is Hawaiian Electric Company (HECO), offers rebates of $200–$500 on qualifying insulation and air sealing improvements. The program also covers radiant barrier installation, which is often more cost-effective than additional insulation in Hawaii's climate. Income-qualified households may qualify for the Hawaii Weatherization Assistance Program, which provides free insulation at no cost. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Hawaii's Zone 1 climate is fundamentally different from every other U.S. climate — cooling is the only concern, and the goal is blocking radiant heat gain from the sun, not retaining warmth from heating systems. A radiant barrier (reflective foil under roof sheathing) often delivers better ROI than additional insulation in Honolulu because it addresses the dominant heat source: solar radiation through the roof. Material costs in Hawaii run 40-60% above mainland prices because everything must be shipped, and contractor availability is limited enough that projects in Oahu may be scheduled 6-8 weeks out. Hilo (on the wet side of the Big Island) has year-round rainfall that makes moisture management the primary concern — vapor-open assemblies and mold-resistant materials are essential."
   },
   {
@@ -440,7 +440,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Idaho Power customers can access the Idaho Power Insulation & Air Sealing Rebate program, with rebates of $0.15–$0.30 per sq ft installed. Rocky Mountain Power (serving eastern Idaho) offers a similar residential rebate program with amounts of $100–$300 per project. Avista Utilities customers in northern Idaho have access to the Avista Home Insulation Program, which offers up to $0.75 per sq ft for qualifying attic, wall, and floor insulation — applications must be submitted within 120 days of installation. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Idaho Power customers can access the Idaho Power Insulation & Air Sealing Rebate program, with rebates of $0.15–$0.30 per sq ft installed. Rocky Mountain Power (serving eastern Idaho) offers a similar residential rebate program with amounts of $100–$300 per project. Avista Utilities customers in northern Idaho have access to the Avista Home Insulation Program, which offers up to $0.75 per sq ft for qualifying attic, wall, and floor insulation — applications must be submitted within 120 days of installation. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Boise's rapid population growth has created a large wave of newly built homes, many of which were built to minimum code rather than optimal energy standards — a R-38 attic built to code in Boise can be economically upgraded to R-49 for $400–$600 additional cost with significant 20-30 year savings. Idaho Falls (Zone 6) in eastern Idaho has a harsher climate than Boise, with winters that regularly reach -20°F, making R-49 attics the DOE minimum and R-60 the practical recommendation. North Idaho (Coeur d'Alene, Zone 6) is wetter than the rest of the state — moisture management and proper air sealing matter as much as R-value in this Pacific Northwest-influenced corner of Idaho."
   },
   {
@@ -475,11 +475,11 @@
       },
       {
         "name": "Springfield",
-        "zone": 4
+        "zone": 5
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "ComEd's Energy Efficiency Program offers Illinois homeowners rebates of $200–$600 on qualifying insulation and air sealing improvements — apply online before the project starts to reserve your rebate. Nicor Gas and Peoples Gas run parallel programs for gas customers with rebates of $100–$300. Illinois launched an IRA Home Efficiency Rebates (HOMES) program through DCEO, but federal funding availability was uncertain as of mid-2026 due to federal program freezes — verify current enrollment status at dceo.illinois.gov before counting on these rebates. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "ComEd's Energy Efficiency Program offers Illinois homeowners rebates of $200–$600 on qualifying insulation and air sealing improvements — apply online before the project starts to reserve your rebate. Nicor Gas and Peoples Gas run parallel programs for gas customers with rebates of $100–$300. Illinois launched an IRA Home Efficiency Rebates (HOMES) program through DCEO, but federal funding availability was uncertain as of mid-2026 due to federal program freezes — verify current enrollment status at dceo.illinois.gov before counting on these rebates. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Chicago's freeze-thaw cycle — with temperatures swinging 30-40°F in a single day during shoulder seasons — places extraordinary stress on building envelopes compared to states with more stable climates. Water that infiltrates through air leaks around attic penetrations freezes at night, expands, and slowly widens gaps, creating a compounding air leakage problem over time. Air sealing before insulating in a Chicago home is not optional — it's the primary intervention. Chicago's older bungalow and two-flat housing stock (most built 1900-1940) has uninsulated wall cavities that can be dense-packed with cellulose through holes drilled from the exterior, without destroying the interior plaster — a technique practiced by many experienced Chicago insulation contractors."
   },
   {
@@ -490,15 +490,15 @@
       4,
       5
     ],
-    "primary_zone": 4,
+    "primary_zone": 5,
     "attic_r": "R-49",
-    "wall_r": "R-20",
+    "wall_r": "R-21",
     "modifier": 0.97,
     "climate_type": "heating",
     "cities": [
       {
         "name": "Indianapolis",
-        "zone": 4
+        "zone": 5
       },
       {
         "name": "Fort Wayne",
@@ -514,8 +514,8 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Duke Energy Indiana customers can access rebates of $100–$300 on qualifying insulation through the Duke Energy Home Energy Assessment program. NIPSCO (Northern Indiana Public Service Company) offers rebates of $100–$250 on attic insulation for gas customers in northern Indiana. AES Indiana customers in the Indianapolis area have a separate rebate track. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "South Bend and Fort Wayne (Zone 5) sit in the Great Lakes snowbelt, receiving lake-effect snow that makes ice dams a genuine winter concern — not just a New England problem. Ice dams form when heat escaping through an under-insulated attic melts rooftop snow, which refreezes at the cold eaves and forces water under shingles. Installing R-49 attic insulation with thorough air sealing is the correct solution; adding roof de-icing cables treats the symptom, not the cause. Indianapolis (Zone 4) is milder but has a large stock of 1960s-1980s ranch-style homes where the original 3-4 inches of attic insulation has settled to effectively R-8 to R-11 — a cheap upgrade to R-49 can pay back in 3-5 years at current gas prices."
+    "rebates_text": "Duke Energy Indiana customers can access rebates of $100–$300 on qualifying insulation through the Duke Energy Home Energy Assessment program. NIPSCO (Northern Indiana Public Service Company) offers rebates of $100–$250 on attic insulation for gas customers in northern Indiana. AES Indiana customers in the Indianapolis area have a separate rebate track. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "South Bend and Fort Wayne (Zone 5) sit in the Great Lakes snowbelt, receiving lake-effect snow that makes ice dams a genuine winter concern — not just a New England problem. Ice dams form when heat escaping through an under-insulated attic melts rooftop snow, which refreezes at the cold eaves and forces water under shingles. Installing R-49 attic insulation with thorough air sealing is the correct solution; adding roof de-icing cables treats the symptom, not the cause. Indianapolis (also Zone 5) is slightly milder but has a large stock of 1960s-1980s ranch-style homes where the original 3-4 inches of attic insulation has settled to effectively R-8 to R-11 — a cheap upgrade to R-49 can pay back in 3-5 years at current gas prices."
   },
   {
     "name": "Iowa",
@@ -545,11 +545,11 @@
       },
       {
         "name": "Sioux City",
-        "zone": 6
+        "zone": 5
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "MidAmerican Energy customers can receive rebates of $150–$400 on qualifying insulation through the MidAmerican Energy Home Energy Assessment program — request the assessment first to qualify. Alliant Energy (Interstate Power and Light) customers in Iowa have a separate rebate program of $100–$300 per project. Iowa's Weatherization Assistance Program, administered by the Iowa Department of Health and Human Services through regional community action agencies, provides free insulation to qualifying low-income households. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "MidAmerican Energy customers can receive rebates of $150–$400 on qualifying insulation through the MidAmerican Energy Home Energy Assessment program — request the assessment first to qualify. Alliant Energy (Interstate Power and Light) customers in Iowa have a separate rebate program of $100–$300 per project. Iowa's Weatherization Assistance Program, administered by the Iowa Department of Health and Human Services through regional community action agencies, provides free insulation to qualifying low-income households. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Iowa experiences some of the most extreme temperature swings in the continental U.S. — Des Moines has recorded both -25°F and 108°F, a 133-degree annual temperature range. This demands insulation that performs under both extreme heat and extreme cold, making air sealing especially critical since the same air leakage paths that admit cold air in winter also allow humid summer air to contact cool interior surfaces. Iowa farmhouses — a large percentage of the state's housing stock — were often built with uninsulated wall cavities and minimal attic insulation in an era of cheap heating fuel; many have only 2-4 inches of settled fiberglass in the attic and an R-value of effectively R-7 to R-11."
   },
   {
@@ -584,7 +584,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Evergy customers in Kansas can access rebates of $100–$300 on qualifying insulation upgrades through the Evergy Home Efficiency Rebate program — Wichita, Topeka, and Kansas City metro customers are all served. Kansas Gas Service (ONE Gas) customers have a parallel rebate track for gas-related efficiency improvements. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Evergy customers in Kansas can access rebates of $100–$300 on qualifying insulation upgrades through the Evergy Home Efficiency Rebate program — Wichita, Topeka, and Kansas City metro customers are all served. Kansas Gas Service (ONE Gas) customers have a parallel rebate track for gas-related efficiency improvements. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Kansas's tornado risk has an indirect but important impact on insulation choices: crawl space flooding from storm-related drainage failures is common, and standard fiberglass batt insulation in crawl spaces becomes completely ineffective when saturated. Closed-cell spray foam is the practical choice for crawl space walls in tornado-prone Kansas counties because it bonds to the foundation wall, maintains R-value when wet, and cannot be knocked loose by vibration or water intrusion. Wichita and the central Kansas plains experience an inversion climate where cold air pools in low spots, meaning homes in river valleys and creek bottoms can see temperatures 5-8°F colder than nearby hilltop homes on the same winter night."
   },
   {
@@ -618,7 +618,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Louisville Gas and Electric (LG&E) and Kentucky Utilities (KU) offer rebates of $100–$300 on qualifying insulation through the LG&E and KU Energy Efficiency programs — apply before the project begins. Duke Energy Kentucky customers have access to a separate rebate program. Kentucky's Appalachian coal-region counties participate in the federally funded WAP (Weatherization Assistance Program), which provides free insulation to income-eligible households through the Kentucky Energy and Environment Cabinet. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Louisville Gas and Electric (LG&E) and Kentucky Utilities (KU) offer rebates of $100–$300 on qualifying insulation through the LG&E and KU Energy Efficiency programs — apply before the project begins. Duke Energy Kentucky customers have access to a separate rebate program. Kentucky's Appalachian coal-region counties participate in the federally funded WAP (Weatherization Assistance Program), which provides free insulation to income-eligible households through the Kentucky Energy and Environment Cabinet. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Kentucky's Appalachian eastern counties have some of the oldest and most energy-inefficient housing stock in the United States — many homes built before 1960 with no wall insulation and settled 2-3 inches of attic insulation. The Louisville metro area's mix of older Victorian-era neighborhoods and postwar ranch homes means almost every project requires different techniques. Kentucky sits in IECC Zone 4, a true mixed climate where summer humidity creates the same vapor management challenges as Georgia and Tennessee — vapor retarders on the wrong side of wall insulation can trap summer moisture and lead to mold within 2-3 years in high-humidity Louisville summers."
   },
   {
@@ -653,7 +653,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Entergy Louisiana has historically offered insulation rebates of $100–$300 through the Entergy Solutions program, but the program was reported to be paused pending a new administrator as of mid-2026 — verify current availability at entergysolutions.com before scheduling a project. Cleco Power customers in central Louisiana have a separate program. Louisiana's low-income households can apply for free insulation through the Louisiana Weatherization Assistance Program, administered by the Office of Community Development. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Entergy Louisiana has historically offered insulation rebates of $100–$300 through the Entergy Solutions program, but the program was reported to be paused pending a new administrator as of mid-2026 — verify current availability at entergysolutions.com before scheduling a project. Cleco Power customers in central Louisiana have a separate program. Louisiana's low-income households can apply for free insulation through the Louisiana Weatherization Assistance Program, administered by the Office of Community Development. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Louisiana's combination of 90% summer relative humidity, a 10-month cooling season, and minimal winter heating creates the most moisture-challenging insulation environment in the continental U.S. New Orleans averages only 58 hours below 32°F per year — meaning insulation is almost entirely working against summer heat gain and humidity. Spray foam under the roof deck is the definitive solution for Louisiana attics: it brings the attic into conditioned space, keeps the HVAC equipment in a stable humidity environment, and prevents the condensation on ductwork that plagues conventional vented attics. Fiberglass batt insulation in exterior walls without a continuous vapor retarder in Zone 2 Louisiana has a documented history of mold failure within 5-10 years."
   },
   {
@@ -680,7 +680,7 @@
       },
       {
         "name": "Bangor",
-        "zone": 7
+        "zone": 6
       },
       {
         "name": "Augusta",
@@ -688,7 +688,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Efficiency Maine is one of the strongest state energy efficiency programs in the country. The 2026 Efficiency Maine rebate structure is percentage-based: any-income households receive 40% of project cost up to $4,000; moderate-income households (SNAP/MaineCare) receive 60% up to $6,000; low-income households receive 80% up to $8,000. Efficiency Maine also offers 0% interest financing through participating lenders for up to 7 years on qualified improvements. Unitil and Versant Power customers have access to rebates through their respective utility programs in addition to Efficiency Maine. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Efficiency Maine is one of the strongest state energy efficiency programs in the country. The 2026 Efficiency Maine rebate structure is percentage-based: any-income households receive 40% of project cost up to $4,000; moderate-income households (SNAP/MaineCare) receive 60% up to $6,000; low-income households receive 80% up to $8,000. Efficiency Maine also offers 0% interest financing through participating lenders for up to 7 years on qualified improvements. Unitil and Versant Power customers have access to rebates through their respective utility programs in addition to Efficiency Maine. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Maine's housing stock is among the oldest in the country — the median home age in Maine is over 50 years, and many rural properties were built in the 1800s with construction methods that have no modern insulation equivalents. The older cape cod and saltbox-style homes common throughout coastal Maine present a particularly challenging air sealing problem: the knee walls behind second-floor bedroom walls are often open to unheated attic space, allowing huge amounts of air to bypass attic floor insulation. Ice dams are nearly universal in Maine homes with under-insulated attics, and they've damaged enough roofs that most Maine insurance adjusters know to ask about attic insulation when handling ice dam claims."
   },
   {
@@ -723,7 +723,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "BGE Smart Energy Savers offers some of the most accessible rebates in the Mid-Atlantic: $100–$500 on qualifying insulation, plus a free or subsidized Home Energy Assessment that includes an air leakage test and insulation recommendation. Pepco customers in Montgomery and Prince George's counties have access to a parallel rebate structure. Pepco and BGE are both part of Exelon, and Maryland's EmPOWER program coordinates statewide efficiency rebates through all utilities. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "BGE Smart Energy Savers offers some of the most accessible rebates in the Mid-Atlantic: $100–$500 on qualifying insulation, plus a free or subsidized Home Energy Assessment that includes an air leakage test and insulation recommendation. Pepco customers in Montgomery and Prince George's counties have access to a parallel rebate structure. Pepco and BGE are both part of Exelon, and Maryland's EmPOWER program coordinates statewide efficiency rebates through all utilities. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Maryland sits at the climate boundary between the heating-dominated Mid-Atlantic and the mixed/cooling-dominated South — the Eastern Shore (Zones 3-4) behaves more like Virginia or North Carolina in summer, while Western Maryland mountains (approaching Zone 5) need heating-climate insulation strategies. The Chesapeake Bay watershed that covers most of Maryland means coastal flooding and storm surge increasingly threaten crawl spaces and basement rim joists — closed-cell spray foam insulation (waterproof and vapor-impermeable) is the standard recommendation for any Maryland property below 10 feet elevation. Annapolis and the Eastern Shore have seen repeated flooding events that have destroyed fiberglass batt crawl space insulation, making a foam-first strategy increasingly standard among experienced Maryland contractors."
   },
   {
@@ -731,8 +731,7 @@
     "slug": "massachusetts",
     "abbr": "MA",
     "zones": [
-      5,
-      6
+      5
     ],
     "primary_zone": 5,
     "attic_r": "R-49",
@@ -746,7 +745,7 @@
       },
       {
         "name": "Worcester",
-        "zone": 6
+        "zone": 5
       },
       {
         "name": "Springfield",
@@ -758,8 +757,8 @@
       }
     ],
     "energy_code_note": "Massachusetts energy code exceeds DOE minimums in several areas. Check MassSave program for rebates on insulation upgrades.",
-    "rebates_text": "MassSave is the most generous utility insulation rebate program in the United States. Massachusetts homeowners can receive MassSave rebates of 75% of project cost — up to $2,000 for standard projects, with higher caps for income-qualified households. No out-of-pocket cost for many income-qualified households through the Mass Save Income Eligible program. The MassSave HEAT Loan offers 0% interest financing up to $25,000 with terms up to 7 years, available to all Massachusetts homeowners regardless of income. Request a free MassSave Home Energy Assessment before getting contractor quotes — the assessment determines your rebate eligibility and the contractor must be registered in the MassSave network to qualify. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Massachusetts is home to more old houses per capita than almost any other state — over 60% of the housing stock was built before 1980. The quintessential Massachusetts triple-decker (three-story wood-frame building) and the colonial cape cod present the most common and expensive insulation challenges: complex attic geometries with knee walls, finished attic rooms, and sloped ceiling sections that require multiple insulation approaches in one project. Worcester and the Pioneer Valley (Zone 6) receive some of the heaviest snowfall in the Northeast, creating ice dam conditions nearly every winter in under-insulated homes. The practical standard for attic insulation in Massachusetts has shifted beyond the R-49 code minimum — most experienced MassSave contractors target R-60 as the point where diminishing returns begin in Zone 5-6."
+    "rebates_text": "MassSave is the most generous utility insulation rebate program in the United States. Massachusetts homeowners can receive MassSave rebates of 75% of project cost — up to $2,000 for standard projects, with higher caps for income-qualified households. No out-of-pocket cost for many income-qualified households through the Mass Save Income Eligible program. The MassSave HEAT Loan offers 0% interest financing up to $25,000 with terms up to 7 years, available to all Massachusetts homeowners regardless of income. Request a free MassSave Home Energy Assessment before getting contractor quotes — the assessment determines your rebate eligibility and the contractor must be registered in the MassSave network to qualify. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Massachusetts is home to more old houses per capita than almost any other state — over 60% of the housing stock was built before 1980. The quintessential Massachusetts triple-decker (three-story wood-frame building) and the colonial cape cod present the most common and expensive insulation challenges: complex attic geometries with knee walls, finished attic rooms, and sloped ceiling sections that require multiple insulation approaches in one project. Worcester and the Pioneer Valley (Zone 5) receive some of the heaviest snowfall in the Northeast, creating ice dam conditions nearly every winter in under-insulated homes. The practical standard for attic insulation in Massachusetts has shifted beyond the R-49 code minimum — most experienced MassSave contractors target R-60 as the point where diminishing returns begin in Zone 5."
   },
   {
     "name": "Michigan",
@@ -794,12 +793,12 @@
       },
       {
         "name": "Marquette",
-        "zone": 7
+        "zone": 6
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "DTE Energy customers can access the DTE Energy Efficiency Program rebates of $200–$500 on qualifying insulation — fill out the online rebate form before the installation. Consumers Energy customers can access the Consumers Energy Insulation and Windows program with rebates of $100–$400 — Home Energy Assistance is a separate federal low-income heating program and should not be confused with utility rebates. Michigan's Weatherization Assistance Program provides free insulation for income-eligible households statewide through regional community action agencies. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Michigan's Upper Peninsula (Zone 7) including Marquette and the Keweenaw Peninsula receives more snow than almost anywhere in the contiguous U.S. — annual snowfall exceeds 200 inches in some UP locations. At these extremes, R-60 attics are the practical minimum, and many UP contractors recommend R-70 to R-80 for new construction. Detroit and the lower peninsula (Zone 5) deal with lake-effect moisture from Lake Erie and Lake St. Clair that elevates outdoor humidity and drives condensation risk in wall assemblies during shoulder seasons. Michigan's large stock of 1950s-1970s ranch homes often have only 2-3 inches of original attic insulation — adding blown fiberglass to R-49 in these attics is consistently the highest-ROI improvement available in this housing market."
+    "rebates_text": "DTE Energy customers can access the DTE Energy Efficiency Program rebates of $200–$500 on qualifying insulation — fill out the online rebate form before the installation. Consumers Energy customers can access the Consumers Energy Insulation and Windows program with rebates of $100–$400 — Home Energy Assistance is a separate federal low-income heating program and should not be confused with utility rebates. Michigan's Weatherization Assistance Program provides free insulation for income-eligible households statewide through regional community action agencies. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Michigan's Upper Peninsula (Zones 6-7) including Marquette and the Keweenaw Peninsula receives more snow than almost anywhere in the contiguous U.S. — annual snowfall exceeds 200 inches in some UP locations. At these extremes, R-60 attics are the practical minimum, and many UP contractors recommend R-70 to R-80 for new construction. Detroit and the lower peninsula (Zone 5) deal with lake-effect moisture from Lake Erie and Lake St. Clair that elevates outdoor humidity and drives condensation risk in wall assemblies during shoulder seasons. Michigan's large stock of 1950s-1970s ranch homes often have only 2-3 inches of original attic insulation — adding blown fiberglass to R-49 in these attics is consistently the highest-ROI improvement available in this housing market."
   },
   {
     "name": "Minnesota",
@@ -833,7 +832,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Xcel Energy's Home Energy Squad program is one of the most comprehensive utility offerings in the country — for $100, Xcel sends a team to seal air leaks and add attic insulation up to a specified level, with the rebate covering most of the labor. Customers completing the Home Energy Squad visit are then eligible for additional rebates of $200–$600 on larger insulation projects. CenterPoint Energy customers receive natural gas efficiency rebates of $100–$300. Minnesota's Commerce Department Weatherization Assistance Program provides free insulation to qualifying low-income households. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Xcel Energy's Home Energy Squad program is one of the most comprehensive utility offerings in the country — for $100, Xcel sends a team to seal air leaks and add attic insulation up to a specified level, with the rebate covering most of the labor. Customers completing the Home Energy Squad visit are then eligible for additional rebates of $200–$600 on larger insulation projects. CenterPoint Energy customers receive natural gas efficiency rebates of $100–$300. Minnesota's Commerce Department Weatherization Assistance Program provides free insulation to qualifying low-income households. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Duluth (Zone 7) has a mean January temperature of approximately 11°F (average lows near 3°F), making it one of the coldest major cities in the lower 48 and is one of the coldest major cities in the lower 48 — R-60 attic insulation is the practical minimum, and many energy auditors recommend R-70 to R-80 for homes in the Duluth area. Minnesota's ice dam problem is so prevalent that the state has become one of the leading sources of research on ice dam prevention — the Minnesota Department of Commerce recommends a specific sequence: air seal first, then insulate to R-60, then verify with a blower door test showing 3 ACH50 or better. Minneapolis's bungalow neighborhoods (mostly 1910-1930s construction) are the source of most ice dam damage claims — their low-pitched roofs and complex attic geometries make thorough air sealing difficult but are exactly where the payback is highest."
   },
   {
@@ -868,7 +867,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Entergy Mississippi offers residential efficiency rebates of $75–$200 on qualifying insulation through the Entergy Solutions program. Mississippi Power (serving a 23-county area in southeastern Mississippi including the Gulf Coast) has a separate rebate program of $50–$150. Mississippi's average household income and energy burden make federal programs particularly important — income-eligible households can access free insulation through the Mississippi Development Authority's Weatherization Assistance Program. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Entergy Mississippi offers residential efficiency rebates of $75–$200 on qualifying insulation through the Entergy Solutions program. Mississippi Power (serving a 23-county area in southeastern Mississippi including the Gulf Coast) has a separate rebate program of $50–$150. Mississippi's average household income and energy burden make federal programs particularly important — income-eligible households can access free insulation through the Mississippi Development Authority's Weatherization Assistance Program. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Mississippi's Gulf Coast (Biloxi, Gulfport, Zone 2) experiences some of the highest sustained humidity in North America — average relative humidity of 77% year-round in Biloxi. This makes vapor management more critical than R-value in determining insulation longevity. Standard paper-faced fiberglass batts installed without a vapor barrier in Mississippi's humid climate develop mold colonies within 3-5 years as the paper backing absorbs condensation. The Mississippi Gulf Coast has also been repeatedly reshaped by hurricane damage (Katrina, Ida), and rebuilt homes in these areas should use closed-cell spray foam in walls and attics for both energy efficiency and structural reinforcement — spray foam applied to roof decking has been shown to reduce hurricane-related roof failure by 30-75% in testing."
   },
   {
@@ -903,7 +902,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Ameren Missouri customers should contact Ameren Missouri directly to verify current insulation rebate programs — the Pay As You Save (PAYS) mechanism is an on-bill financing option, not a direct rebate, so program terms should be confirmed at amerenmissouri.com before scheduling work. Liberty Utilities (formerly Empire District Electric, acquired January 2017; Empire branding was retained for several years post-acquisition) and Evergy (KCP&L) have parallel residential rebate programs in their Missouri service territories. Spire (formerly Laclede Gas) offers natural gas efficiency rebates of $50–$150 on qualifying insulation improvements for gas customers in the St. Louis metro. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Ameren Missouri customers should contact Ameren Missouri directly to verify current insulation rebate programs — the Pay As You Save (PAYS) mechanism is an on-bill financing option, not a direct rebate, so program terms should be confirmed at amerenmissouri.com before scheduling work. Liberty Utilities (formerly Empire District Electric, acquired January 2017; Empire branding was retained for several years post-acquisition) and Evergy (KCP&L) have parallel residential rebate programs in their Missouri service territories. Spire (formerly Laclede Gas) offers natural gas efficiency rebates of $50–$150 on qualifying insulation improvements for gas customers in the St. Louis metro. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Missouri's tornado belt runs through the center of the state, and tornado-damaged homes that have been rebuilt in the past 20 years often have better insulation than the original housing stock — creating an uneven landscape of well-insulated and poorly insulated homes in the same neighborhood. Kansas City's position at the convergence of dry western air and moist Gulf air produces dramatic weather swings where summer afternoons can hit 105°F and the following night may drop to 65°F, cycling moisture in and out of building envelopes repeatedly — exactly the conditions that expose any weakness in vapor management. St. Louis's urban heat island effect adds 4-8°F to city temperatures versus rural Missouri, making attic insulation proportionally more valuable for cooling load reduction in city neighborhoods."
   },
   {
@@ -938,7 +937,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "NorthWestern Energy customers in Montana can access the NorthWestern Energy Energy Efficiency Program with insulation rebates of $100–$300. Montana Dakota Utilities customers in eastern Montana have a separate rebate program. Montana's rural counties are eligible for USDA Rural Energy for America Program (REAP) grants, which can cover up to 25% of insulation project costs for agricultural producers and rural small businesses. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "NorthWestern Energy customers in Montana can access the NorthWestern Energy Energy Efficiency Program with insulation rebates of $100–$300. Montana Dakota Utilities customers in eastern Montana have a separate rebate program. Montana's rural counties are eligible for USDA Rural Energy for America Program (REAP) grants, which can cover up to 25% of insulation project costs for agricultural producers and rural small businesses. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Montana's Chinook wind events — warm, dry downslope winds — create rapid temperature swings of 20-40°F in hours, particularly in Great Falls and the Rocky Mountain Front. These dramatic pressure and temperature changes accelerate moisture cycling through building envelopes and can pump warm, humid air into attic spaces through unsealed penetrations. Eastern Montana (Billings, Zone 6) is cold and dry, where heating-season condensation inside wall assemblies is the primary concern. Western Montana (Missoula, Zone 6) is influenced by Pacific weather patterns and receives more precipitation — vapor management and proper attic ventilation are essential. The contractor market in Montana is thin, especially in rural areas; projects may require 4-8 weeks lead time and some areas have only one or two qualified insulation contractors within 50 miles."
   },
   {
@@ -973,7 +972,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Nebraska Public Power District (NPPD) offers residential insulation rebates of $100–$250 through the NPPD Rebate Programs — available to customers in most rural Nebraska counties. Omaha Public Power District (OPPD) customers in the Omaha metro area can access OPPD Home Energy Assessment rebates of $150–$350. Lincoln Electric System (LES) has a separate program for Lincoln residents. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Nebraska Public Power District (NPPD) offers residential insulation rebates of $100–$250 through the NPPD Rebate Programs — available to customers in most rural Nebraska counties. Omaha Public Power District (OPPD) customers in the Omaha metro area can access OPPD Home Energy Assessment rebates of $150–$350. Lincoln Electric System (LES) has a separate program for Lincoln residents. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Nebraska's location in the center of the continental U.S. gives it one of the widest annual temperature ranges of any state — Omaha averages -12°F lows in January and 95°F highs in July, an 107-degree annual swing. This demands insulation that performs under both extremes, and it makes air sealing especially critical because the same penetrations that allow cold infiltration in winter become summer humidity pathways. Nebraska's large agricultural economy means many rural properties are older farmhouses built with uninsulated stud walls and minimal attic insulation — projects that have been deferred for decades but can be completed at below-average cost given the state's low labor rates."
   },
   {
@@ -1009,7 +1008,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "NV Energy customers can access residential insulation rebates through NV Energy's efficiency rebate program (marketed under the PowerShift brand for participating contractors) — rebates vary by project and contractor; confirm current amounts at nvenergy.com/rebates — available to both Nevada Power (Las Vegas) and Sierra Pacific Power (Reno/Sparks) customers. Nevada does not have a state income tax, so the federal 25C tax credit (30%, up to $1,200/year) is the primary financial incentive — it applies against federal income tax liability for all Nevada homeowners. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "NV Energy customers can access residential insulation rebates through NV Energy's efficiency rebate program (marketed under the PowerShift brand for participating contractors) — rebates vary by project and contractor; confirm current amounts at nvenergy.com/rebates — available to both Nevada Power (Las Vegas) and Sierra Pacific Power (Reno/Sparks) customers. Nevada does not have a state income tax, so there is no state tax credit for insulation; utility programs are the main incentive. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Las Vegas (Zone 3) presents an unusual insulation challenge: summer attic temperatures routinely reach 160-175°F in July, far exceeding what standard blown fiberglass insulation is designed to handle — at those temperatures, the insulation's effectiveness drops significantly. A two-pronged approach works best in Las Vegas: radiant barrier installation on roof sheathing to cut radiant heat gain by 30-40%, combined with blown insulation to R-38 minimum. Reno (Zone 5) is a completely different climate — the high desert at 4,500 feet elevation has cold winters that can reach -10°F and summer highs of 100°F, requiring both heating and cooling performance. Nevada's rapid population growth has created a wave of new construction that often meets minimum code but not optimal energy standards — upgrade from R-30 to R-38 attic insulation in Las Vegas homes built before 2010 is consistently the highest-ROI improvement."
   },
   {
@@ -1017,6 +1016,7 @@
     "slug": "new-hampshire",
     "abbr": "NH",
     "zones": [
+      5,
       6
     ],
     "primary_zone": 6,
@@ -1027,11 +1027,11 @@
     "cities": [
       {
         "name": "Manchester",
-        "zone": 6
+        "zone": 5
       },
       {
         "name": "Nashua",
-        "zone": 6
+        "zone": 5
       },
       {
         "name": "Concord",
@@ -1039,12 +1039,12 @@
       },
       {
         "name": "Dover",
-        "zone": 6
+        "zone": 5
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Eversource New Hampshire customers can access the NHSaves program (coordinating Eversource, Liberty Utilities, and Unitil customers) with insulation rebates of up to 50% of project cost or $4,000, whichever is lower — the $100–$400 range reflects only small partial-upgrade projects; a full attic insulation project commonly qualifies for significantly more — the assessment is free and required to qualify for rebates. Liberty Utilities customers in Concord and surrounding areas have access to a parallel program. New Hampshire Electric Co-op members can access co-op-specific energy efficiency programs. The NHSaves program coordinates efficiency incentives across all New Hampshire utilities. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "New Hampshire's White Mountains create a complex climate geography: Mount Washington (6,288 ft) has recorded the highest wind speed ever measured at a staffed weather station (231 mph in 1934) — the world record for any surface station was later surpassed by an automated station in Australia in 1996 and has an extreme Zone 7 climate, while the southern tier near Nashua is Zone 6 but benefits from the Boston metro's urban heat. The state's large inventory of historic homes — colonial, cape cod, and Victorian — presents air sealing challenges that require experienced contractors familiar with historic preservation constraints. Ice dams are nearly universal in New Hampshire's older housing stock; insurance claims data shows that properly insulated and air-sealed attics (R-49+, blower door tested to 3 ACH50) eliminate ice dam damage almost completely."
+    "rebates_text": "Eversource New Hampshire customers can access the NHSaves program (coordinating Eversource, Liberty Utilities, and Unitil customers) with insulation rebates of up to 50% of project cost or $4,000, whichever is lower — the $100–$400 range reflects only small partial-upgrade projects; a full attic insulation project commonly qualifies for significantly more — the assessment is free and required to qualify for rebates. Liberty Utilities customers in Concord and surrounding areas have access to a parallel program. New Hampshire Electric Co-op members can access co-op-specific energy efficiency programs. The NHSaves program coordinates efficiency incentives across all New Hampshire utilities. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "New Hampshire's White Mountains create a complex climate geography: Mount Washington (6,288 ft) has recorded the highest wind speed ever measured at a staffed weather station (231 mph in 1934) — the world record for any surface station was later surpassed by an automated station in Australia in 1996 and has an extreme Zone 7 climate, while the southern tier near Nashua is Zone 5 and benefits from the Boston metro's urban heat. The state's large inventory of historic homes — colonial, cape cod, and Victorian — presents air sealing challenges that require experienced contractors familiar with historic preservation constraints. Ice dams are nearly universal in New Hampshire's older housing stock; insurance claims data shows that properly insulated and air-sealed attics (R-49+, blower door tested to 3 ACH50) eliminate ice dam damage almost completely."
   },
   {
     "name": "New Jersey",
@@ -1070,15 +1070,15 @@
       },
       {
         "name": "Paterson",
-        "zone": 4
+        "zone": 5
       },
       {
         "name": "Trenton",
-        "zone": 4
+        "zone": 5
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "New Jersey's Clean Energy Program coordinates one of the most accessible rebate structures in the Mid-Atlantic. PSE&G Residential Weatherization offers rebates of $200–$600 on qualifying insulation with reduced-rate financing through the NJ Clean Energy Program (0% is not confirmed; verify current financing terms at pseg.com or njcleanenergy.com before applying). JCP&L and ACE (Atlantic City Electric) customers have access to parallel rebate programs. New Jersey's Comfort Partners program provides free insulation to income-eligible households through a comprehensive home performance program. The New Jersey Board of Public Utilities (BPU) maintains the NJ Clean Energy Program portal where all utility rebate applications are submitted. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "New Jersey's Clean Energy Program coordinates one of the most accessible rebate structures in the Mid-Atlantic. PSE&G Residential Weatherization offers rebates of $200–$600 on qualifying insulation with reduced-rate financing through the NJ Clean Energy Program (0% is not confirmed; verify current financing terms at pseg.com or njcleanenergy.com before applying). JCP&L and ACE (Atlantic City Electric) customers have access to parallel rebate programs. New Jersey's Comfort Partners program provides free insulation to income-eligible households through a comprehensive home performance program. The New Jersey Board of Public Utilities (BPU) maintains the NJ Clean Energy Program portal where all utility rebate applications are submitted. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "New Jersey has a higher percentage of pre-1950 housing than almost any other state, and its dense urban neighborhoods contain some of the most complex air sealing challenges in the country: row homes and semi-detached houses share walls that create unusual thermal bridges, connected attic spaces where insulation from one unit protects (or fails to protect) adjacent units, and basement party walls that complicate air sealing. New Jersey's Zone 4-5 mixed climate means vapor management is critical — the wrong vapor retarder placement in a New Jersey row home can trap summer moisture inside a wall cavity, particularly in older brick-clad buildings where moisture wicking from masonry complicates the picture."
   },
   {
@@ -1106,7 +1106,7 @@
       },
       {
         "name": "Rio Rancho",
-        "zone": 4
+        "zone": 5
       },
       {
         "name": "Santa Fe",
@@ -1114,7 +1114,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "PNM Resources customers in Albuquerque and central New Mexico can access the PNM Home Energy Efficiency program with rebates of $100–$300. Kit Carson Electric Cooperative (a Taos-area rural co-op) and PNM serve most of northern New Mexico — Xcel Energy does not serve the Santa Fe or Taos area. Xcel's NM service territory is limited to Clovis and the eastern plains (the SPS subsidiary). New Mexico Gas Company customers may access efficiency rebates on insulation that reduces natural gas heating load. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "PNM Resources customers in Albuquerque and central New Mexico can access the PNM Home Energy Efficiency program with rebates of $100–$300. Kit Carson Electric Cooperative (a Taos-area rural co-op) and PNM serve most of northern New Mexico — Xcel Energy does not serve the Santa Fe or Taos area. Xcel's NM service territory is limited to Clovis and the eastern plains (the SPS subsidiary). New Mexico Gas Company customers may access efficiency rebates on insulation that reduces natural gas heating load. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "New Mexico's high desert climate — most of the state sits above 4,000 feet elevation — creates dramatic day-night temperature swings of 30-40°F even in summer. Albuquerque (5,300 ft, Zone 4) can hit 98°F at 3pm and 65°F by midnight in July, meaning the building envelope must handle both intense heat gain and significant overnight heat loss. Adobe and rammed-earth construction, common in historic New Mexico homes, has very high thermal mass but low R-value — adding insulation to the interior of adobe walls can actually reduce performance by insulating the thermal mass from the interior space. Santa Fe (7,000 ft, Zone 5) functions more like a Colorado mountain community — heating-dominated with cold winters that can reach -10°F — despite being in the southwest."
   },
   {
@@ -1138,11 +1138,11 @@
       },
       {
         "name": "Buffalo",
-        "zone": 6
+        "zone": 5
       },
       {
         "name": "Rochester",
-        "zone": 6
+        "zone": 5
       },
       {
         "name": "Yonkers",
@@ -1154,8 +1154,8 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "NYSERDA's Home Performance with ENERGY STAR program offers rebates of $500–$2,000 on comprehensive insulation and air sealing projects — projects must be completed by a BPI-certified contractor in the NYSERDA network. Con Edison and National Grid customers can access utility-specific rebates of $200–$600 stacked on top of NYSERDA incentives. New York City has its own Local Law 97 compliance pathway that incentivizes multifamily building efficiency. Low-income New Yorkers can access free insulation through the EmPower+ program administered through utilities. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "Buffalo and Rochester (Zone 6) sit in the Great Lakes snowbelt and receive more lake-effect snow than almost any other major U.S. metro — Buffalo averages 95 inches of snow per year. Ice dams are a critical insulation-related problem at this snowfall level; a well-insulated and air-sealed attic (R-49+, thoroughly air-sealed) eliminates the heat differential between the roof deck and the soffit that creates ice dams. New York City's dense multifamily housing (Zone 4) presents a different insulation problem: heating steam radiators or electric resistance heat in older buildings creates extremely dry indoor air in winter, accelerating moisture cycling through building envelopes. Pre-war New York City apartment buildings (1900-1940) often have completely uninsulated exterior walls, where spray foam injection through the exterior is the primary retrofit technique."
+    "rebates_text": "NYSERDA's Home Performance with ENERGY STAR program offers rebates of $500–$2,000 on comprehensive insulation and air sealing projects — projects must be completed by a BPI-certified contractor in the NYSERDA network. Con Edison and National Grid customers can access utility-specific rebates of $200–$600 stacked on top of NYSERDA incentives. New York City has its own Local Law 97 compliance pathway that incentivizes multifamily building efficiency. Low-income New Yorkers can access free insulation through the EmPower+ program administered through utilities. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "Buffalo and Rochester (Zone 5) sit in the Great Lakes snowbelt and receive more lake-effect snow than almost any other major U.S. metro — Buffalo averages 95 inches of snow per year. Ice dams are a critical insulation-related problem at this snowfall level; a well-insulated and air-sealed attic (R-49+, thoroughly air-sealed) eliminates the heat differential between the roof deck and the soffit that creates ice dams. New York City's dense multifamily housing (Zone 4) presents a different insulation problem: heating steam radiators or electric resistance heat in older buildings creates extremely dry indoor air in winter, accelerating moisture cycling through building envelopes. Pre-war New York City apartment buildings (1900-1940) often have completely uninsulated exterior walls, where spray foam injection through the exterior is the primary retrofit technique."
   },
   {
     "name": "North Carolina",
@@ -1163,17 +1163,18 @@
     "abbr": "NC",
     "zones": [
       3,
-      4
+      4,
+      5
     ],
-    "primary_zone": 4,
+    "primary_zone": 3,
     "attic_r": "R-38",
-    "wall_r": "R-15",
+    "wall_r": "R-13",
     "modifier": 0.97,
     "climate_type": "mixed",
     "cities": [
       {
         "name": "Charlotte",
-        "zone": 4
+        "zone": 3
       },
       {
         "name": "Raleigh",
@@ -1193,14 +1194,15 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Duke Energy Carolinas and Duke Energy Progress customers can access the Duke Energy Home Energy Improvement program with rebates of $200–$500 on qualifying insulation — request a free Home Energy Assessment through the Duke Energy website to qualify. Dominion Energy North Carolina customers have access to a similar rebate structure. North Carolina's Weatherization Assistance Program serves income-eligible households through local Community Action Agencies. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "North Carolina's rapid population growth has made the Research Triangle and Charlotte metro areas major construction markets, and most new homes in these areas are built to the 2021 NC Energy Conservation Code — higher than the national minimum. Wilmington and the coastal plain (Zone 3) deal with summer humidity comparable to South Carolina and Georgia, where vapor management in exterior walls is critical. The western mountains of North Carolina (Asheville area, Zone 4 to 5 at higher elevations) behave climatically more like Tennessee or western Virginia — heating-dominated with cool summers — while the Piedmont region (Charlotte, Raleigh, Zone 4) sees both hot humid summers and moderately cold winters requiring balanced insulation performance."
+    "rebates_text": "Duke Energy Carolinas and Duke Energy Progress customers can access the Duke Energy Home Energy Improvement program with rebates of $200–$500 on qualifying insulation — request a free Home Energy Assessment through the Duke Energy website to qualify. Dominion Energy North Carolina customers have access to a similar rebate structure. North Carolina's Weatherization Assistance Program serves income-eligible households through local Community Action Agencies. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "North Carolina's rapid population growth has made the Research Triangle and Charlotte metro areas major construction markets, and most new homes in these areas are built to the 2021 NC Energy Conservation Code — higher than the national minimum. Wilmington and the coastal plain (Zone 3) deal with summer humidity comparable to South Carolina and Georgia, where vapor management in exterior walls is critical. The western mountains of North Carolina (Asheville area, Zone 4 to 5 at higher elevations) behave climatically more like Tennessee or western Virginia — heating-dominated with cool summers — while the Piedmont region (Charlotte in Zone 3, Raleigh in Zone 4) sees both hot humid summers and moderately cold winters requiring balanced insulation performance."
   },
   {
     "name": "North Dakota",
     "slug": "north-dakota",
     "abbr": "ND",
     "zones": [
+      6,
       7
     ],
     "primary_zone": 7,
@@ -1215,7 +1217,7 @@
       },
       {
         "name": "Bismarck",
-        "zone": 7
+        "zone": 6
       },
       {
         "name": "Grand Forks",
@@ -1227,7 +1229,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Montana Dakota Utilities (MDU) customers in western North Dakota can access rebates of $100–$200 on qualifying insulation. Otter Tail Power customers in eastern North Dakota have a similar program. North Dakota's Rural Electric Cooperatives offer rebate programs that vary by co-op, with typical amounts of $50–$200. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Montana Dakota Utilities (MDU) customers in western North Dakota can access rebates of $100–$200 on qualifying insulation. Otter Tail Power customers in eastern North Dakota have a similar program. North Dakota's Rural Electric Cooperatives offer rebate programs that vary by co-op, with typical amounts of $50–$200. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "North Dakota's climate is among the most extreme in the contiguous United States — Fargo and Grand Forks regularly hit -25°F to -35°F in January, and wind chills of -50°F or lower occur every winter. At these temperatures, even small air leaks in an attic create ice formation inside attic spaces, and R-60 attic insulation is considered a practical minimum, with R-70 to R-80 recommended for new construction. North Dakota's prairie winds mean wind-driven infiltration is a greater challenge than in sheltered urban environments; every penetration through the building envelope — outlet boxes, plumbing vents, chimney chases — must be thoroughly sealed. The contractor market in rural North Dakota is thin, and scheduling projects in the brief late-summer window (August-September) before heating season is essential."
   },
   {
@@ -1262,7 +1264,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "AEP Ohio customers can access the AEP Ohio Residential Energy Efficiency Rebate program with $100–$300 on qualifying insulation. Columbia Gas of Ohio customers have a parallel rebate program of $75–$250. Ohio's Percentage of Income Payment Plan Plus (PIPP+) provides free energy efficiency improvements including insulation to income-qualified households. Enbridge Gas Ohio (formerly Dominion Energy Ohio, rebranded March 2024) and FirstEnergy customers in northeast Ohio have separate rebate programs. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "AEP Ohio customers can access the AEP Ohio Residential Energy Efficiency Rebate program with $100–$300 on qualifying insulation. Columbia Gas of Ohio customers have a parallel rebate program of $75–$250. Ohio's Percentage of Income Payment Plan Plus (PIPP+) provides free energy efficiency improvements including insulation to income-qualified households. Enbridge Gas Ohio (formerly Dominion Energy Ohio, rebranded March 2024) and FirstEnergy customers in northeast Ohio have separate rebate programs. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Cleveland and Toledo on Lake Erie experience significant lake-effect snow and moisture — Cleveland averages 68 inches of snow per year, putting it in the same category as Buffalo for ice dam risk. Northeast Ohio's housing stock is dominated by 1900-1950s two-story colonial and cape cod homes where attic air sealing is particularly challenging due to the numerous ceiling penetrations from older plumbing, electrical, and HVAC systems. Cincinnati (Zone 4) is Ohio's warmest city and sits at the edge of the mixed climate zone — its housing stock includes many 1870s-1920s brick townhomes where wall insulation options are limited to interior furring with rigid foam or exterior continuous insulation, both of which are expensive but effective."
   },
   {
@@ -1273,31 +1275,31 @@
       3,
       4
     ],
-    "primary_zone": 4,
-    "attic_r": "R-49",
-    "wall_r": "R-20",
+    "primary_zone": 3,
+    "attic_r": "R-38",
+    "wall_r": "R-13",
     "modifier": 0.87,
     "climate_type": "mixed",
     "cities": [
       {
         "name": "Oklahoma City",
-        "zone": 4
+        "zone": 3
       },
       {
         "name": "Tulsa",
-        "zone": 4
+        "zone": 3
       },
       {
         "name": "Norman",
-        "zone": 4
+        "zone": 3
       },
       {
         "name": "Broken Arrow",
-        "zone": 4
+        "zone": 3
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "OG&E (Oklahoma Gas and Electric) customers can access OG&E's residential energy efficiency rebate program with insulation rebates up to $500 for eligible attic insulation projects (the $75–$200 range applies to smaller upgrades — verify current per-sq-ft rebate amounts at oge.com before scheduling). Note: OG&E SmartHours is a separate time-of-use electricity pricing program and is not a rebate program for insulation. Public Service Company of Oklahoma (PSO) offers a similar residential rebate program. Oklahoma Natural Gas customers may access rebates on insulation that reduces natural gas heating load. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "OG&E (Oklahoma Gas and Electric) customers can access OG&E's residential energy efficiency rebate program with insulation rebates up to $500 for eligible attic insulation projects (the $75–$200 range applies to smaller upgrades — verify current per-sq-ft rebate amounts at oge.com before scheduling). Note: OG&E SmartHours is a separate time-of-use electricity pricing program and is not a rebate program for insulation. Public Service Company of Oklahoma (PSO) offers a similar residential rebate program. Oklahoma Natural Gas customers may access rebates on insulation that reduces natural gas heating load. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Oklahoma City sits in the core of Tornado Alley, and the state's tornado history has shaped building practices in subtle ways — many Oklahoma homes have partial basements or storm shelters with unusual penetrations and bypasses that become significant air leakage points if not properly sealed. Oklahoma's climate features some of the widest temperature swings in the South: Tulsa regularly goes from 100°F summers to 15°F winter cold snaps brought by Canadian air masses, making insulation that performs under both heating and cooling loads essential. The 2021 February ice storm (Winter Storm Uri) exposed thousands of Oklahoma homes as severely under-insulated, with pipes freezing inside walls that had inadequate insulation in Zone 3-4 climate areas — a driving factor in renewed homeowner interest in insulation upgrades."
   },
   {
@@ -1333,7 +1335,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Energy Trust of Oregon is one of the strongest independent utility efficiency programs in the country. Portland General Electric, Pacific Power, and NW Natural Gas customers can access Energy Trust rebates of $400–$1,200 on qualifying insulation and air sealing projects — the 'Insulation and Weatherization' track has the highest rebates. SW Washington residents near Portland who use Portland-area utilities can also qualify for Energy Trust rebates. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Energy Trust of Oregon is one of the strongest independent utility efficiency programs in the country. Portland General Electric, Pacific Power, and NW Natural Gas customers can access Energy Trust rebates of $400–$1,200 on qualifying insulation and air sealing projects — the 'Insulation and Weatherization' track has the highest rebates. SW Washington residents near Portland who use Portland-area utilities can also qualify for Energy Trust rebates. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Portland's Pacific Northwest climate is unique among U.S. cities: mild temperatures year-round (average January high 46°F, average July high 80°F) but persistent rain from October through May that creates chronic moisture management challenges. Oregon's marine climate means vapor-permeable (open) wall assemblies often outperform vapor-barrier assemblies in the Portland area — moisture that gets into walls needs to be able to dry to one direction or the other, and closed assemblies with impermeable barriers on both sides can trap moisture from summer-to-winter transitions. Bend (Zone 5) in central Oregon is high desert at 3,600 feet — completely different from the coast, with cold winters reaching -15°F and hot summers, requiring heating-dominant insulation strategy similar to Boise, Idaho."
   },
   {
@@ -1368,7 +1370,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "PECO Energy customers in the Philadelphia area can access PECO's Smart Ideas program with $100–$400 on qualifying insulation. PPL Electric customers in central and eastern Pennsylvania have a parallel rebate program of $150–$400. Peoples Natural Gas customers in western Pennsylvania may access rebates on insulation that reduces heating load. Pennsylvania's Weatherization Assistance Program (WAP), administered by the PA Department of Community and Economic Development through local community action agencies in all 67 counties, provides free insulation to households at or below 200% of the federal poverty level. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "PECO Energy customers in the Philadelphia area can access PECO's Smart Ideas program with $100–$400 on qualifying insulation. PPL Electric customers in central and eastern Pennsylvania have a parallel rebate program of $150–$400. Peoples Natural Gas customers in western Pennsylvania may access rebates on insulation that reduces heating load. Pennsylvania's Weatherization Assistance Program (WAP), administered by the PA Department of Community and Economic Development through local community action agencies in all 67 counties, provides free insulation to households at or below 200% of the federal poverty level. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Pennsylvania has one of the most diverse housing stocks in the country, ranging from pre-Revolutionary-era stone farmhouses in Chester County to Gilded Age industrial worker housing in Pittsburgh and Philadelphia's dense rowhouse neighborhoods. Philadelphia's rowhouses — most built 1890-1940 with shared masonry walls — present a unique challenge: the party walls between homes transfer heat laterally, meaning your insulation investment benefits partly from your neighbor's heating, and vice versa. Pittsburgh's Zone 5 climate receives significant lake-effect moisture from Lake Erie that drives attic condensation risk during shoulder seasons. Erie itself (Zone 5, directly on Lake Erie) averages 101 inches of snow per year — among the snowiest cities in the U.S. — making ice dam prevention through proper attic insulation a practical necessity rather than an upgrade."
   },
   {
@@ -1402,7 +1404,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Rhode Island Energy (formerly National Grid Rhode Island, acquired by PPL Corporation and rebranded in 2022) serves approximately 38 of 39 Rhode Island municipalities and administers the state's residential insulation rebate program. As of 2026, rebates are structured as approximately 75% of qualifying project cost (not a flat dollar amount), with caps around $2,000–$4,000 for standard customers and up to 100% for income-eligible households. Verify current rebate caps directly with Rhode Island Energy (800-322-3223 or rienergy.com/energyefficiency) before scheduling. Eversource does not operate in Rhode Island. The Rhode Island Office of Energy Resources' Low-Income Home Energy Assistance Program (LIHEAP) includes a weatherization component with free insulation for qualifying households. Rhode Island also offers the Commerce RI Small Business Energy Efficient Loan Program. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Rhode Island Energy (formerly National Grid Rhode Island, acquired by PPL Corporation and rebranded in 2022) serves approximately 38 of 39 Rhode Island municipalities and administers the state's residential insulation rebate program. As of 2026, rebates are structured as approximately 75% of qualifying project cost (not a flat dollar amount), with caps around $2,000–$4,000 for standard customers and up to 100% for income-eligible households. Verify current rebate caps directly with Rhode Island Energy (800-322-3223 or rienergy.com/energyefficiency) before scheduling. Eversource does not operate in Rhode Island. The Rhode Island Office of Energy Resources' Low-Income Home Energy Assistance Program (LIHEAP) includes a weatherization component with free insulation for qualifying households. Rhode Island also offers the Commerce RI Small Business Energy Efficient Loan Program. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Rhode Island's small size — the smallest state in the U.S. — belies the complexity of its insulation market. Despite its size, Zone 5 Providence experiences cold winters (average January low 22°F) while Narragansett Bay coastal areas benefit from the bay's thermal moderation. Rhode Island has the highest percentage of pre-1940 housing stock of any New England state, meaning most homes lack modern insulation standards — many 1920s-1930s cape cod and colonial homes have uninsulated wall cavities and 2-4 inches of compressed attic insulation with an effective R-value of R-7 or less. The state's compact geography means a dense contractor network and typically shorter scheduling lead times than rural New England states."
   },
   {
@@ -1436,7 +1438,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Dominion Energy South Carolina customers can access rebates of up to $300 on qualifying duct insulation and sealing through the Dominion Energy EnergyWise program — attic and wall insulation rebate availability varies; verify current eligible measures at dominionenergy.com/sc before scheduling. Duke Energy Carolinas customers in the Upstate (Greenville, Spartanburg) have access to a parallel rebate structure. South Carolina Energy Office administers the Low-Income Home Energy Assistance Program (LIHEAP) with a weatherization component. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Dominion Energy South Carolina customers can access rebates of up to $300 on qualifying duct insulation and sealing through the Dominion Energy EnergyWise program — attic and wall insulation rebate availability varies; verify current eligible measures at dominionenergy.com/sc before scheduling. Duke Energy Carolinas customers in the Upstate (Greenville, Spartanburg) have access to a parallel rebate structure. South Carolina Energy Office administers the Low-Income Home Energy Assistance Program (LIHEAP) with a weatherization component. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "South Carolina's coastal areas (Charleston, Myrtle Beach) combine subtropical humidity with increasing hurricane exposure — a combination that mandates moisture-resistant insulation choices as a first principle. Charleston recorded direct hurricane hits in 1752, 1885, 1893, 1940, and has had near-misses from multiple major storms since; homes in coastal Lowcountry counties built after 2004 must meet Florida-level wind codes. The state's Piedmont region (Greenville, Spartanburg, Zone 3) has a cooler climate than the coast — winters can see 20°F cold snaps — while the coast stays above freezing almost all winter. Columbia, the capital, sits in a heat island effect that can add 5-8°F to summer highs compared to rural areas, making attic insulation more valuable for cooling load reduction in city neighborhoods."
   },
   {
@@ -1444,8 +1446,8 @@
     "slug": "south-dakota",
     "abbr": "SD",
     "zones": [
-      6,
-      7
+      5,
+      6
     ],
     "primary_zone": 6,
     "attic_r": "R-49",
@@ -1463,7 +1465,7 @@
       },
       {
         "name": "Aberdeen",
-        "zone": 7
+        "zone": 6
       },
       {
         "name": "Brookings",
@@ -1471,8 +1473,8 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Black Hills Energy customers in western South Dakota can access rebates of $100–$200 on qualifying insulation through the Black Hills Energy Home Energy Rebate program. Otter Tail Power and Northwestern Energy customers in eastern South Dakota have separate rebate programs. Most South Dakota rural cooperatives offer modest insulation rebates of $50–$150. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "The Black Hills region of western South Dakota (Rapid City, Zone 6) experiences a dramatically different climate from the eastern prairies: warm Chinook winds descending from the Rockies can raise temperatures 30-40°F in hours, while the same area sees violent blizzards that block roads for days. This temperature volatility drives rapid moisture cycling through building envelopes — particularly in cabins and vacation homes around the Black Hills that are not occupied continuously through winter. Aberdeen (Zone 7) in northeastern South Dakota regularly records the coldest temperatures in the continental U.S. outside of northern Montana; -40°F readings occur most winters, making proper air sealing and R-49+ attic insulation essential rather than aspirational."
+    "rebates_text": "Black Hills Energy customers in western South Dakota can access rebates of $100–$200 on qualifying insulation through the Black Hills Energy Home Energy Rebate program. Otter Tail Power and Northwestern Energy customers in eastern South Dakota have separate rebate programs. Most South Dakota rural cooperatives offer modest insulation rebates of $50–$150. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "The Black Hills region of western South Dakota (Rapid City, Zone 6) experiences a dramatically different climate from the eastern prairies: warm Chinook winds descending from the Rockies can raise temperatures 30-40°F in hours, while the same area sees violent blizzards that block roads for days. This temperature volatility drives rapid moisture cycling through building envelopes — particularly in cabins and vacation homes around the Black Hills that are not occupied continuously through winter. Aberdeen (Zone 6) in northeastern South Dakota regularly records the coldest temperatures in the continental U.S. outside of northern Montana; -40°F readings occur most winters, making proper air sealing and R-49+ attic insulation essential rather than aspirational."
   },
   {
     "name": "Tennessee",
@@ -1506,7 +1508,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "TVA EnergyRight Home Upgrades program is the dominant incentive in Tennessee — most Tennessee homeowners receive electricity through TVA-powered local utilities (EPB, Nashville Electric, Knoxville Utilities Board), all of which offer EnergyRight rebates of up to $300 on qualifying insulation (reduced from $500 effective October 1, 2026). Memphis Light Gas and Water (MLGW) has its own energy efficiency rebate program for Memphis homeowners. Tennessee does not have a state income tax on wages, so the federal 25C tax credit (30%, up to $1,200/year) applies against federal income tax liability. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "TVA EnergyRight Home Upgrades program is the dominant incentive in Tennessee — most Tennessee homeowners receive electricity through TVA-powered local utilities (EPB, Nashville Electric, Knoxville Utilities Board), all of which offer EnergyRight rebates of up to $300 on qualifying insulation (reduced from $500 effective October 1, 2026). Memphis Light Gas and Water (MLGW) has its own energy efficiency rebate program for Memphis homeowners. Tennessee does not have a state income tax on wages, so there is no state tax credit for insulation. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Tennessee spans two climate zones that require meaningfully different insulation strategies: Memphis (Zone 3) has hot, humid summers and mild winters where the primary enemy is summer heat and humidity, while the East Tennessee mountains near Knoxville and Chattanooga (Zone 4 at higher elevations) see genuine winter heating loads. Nashville's rapid growth has created a two-tier housing market where 1950s-1980s ranch homes with minimal insulation sit alongside newly built homes meeting 2021 energy codes — the upgrade opportunity in older Nashville housing is substantial. Tennessee's geology features many homes built on crawl space foundations where high summer humidity creates ideal conditions for mold in un-encapsulated crawl spaces — spray foam encapsulation of crawl space walls is the definitive solution and has become common in East Tennessee where moisture levels are highest."
   },
   {
@@ -1516,8 +1518,7 @@
     "zones": [
       2,
       3,
-      4,
-      5
+      4
     ],
     "primary_zone": 3,
     "attic_r": "R-38",
@@ -1539,7 +1540,7 @@
       },
       {
         "name": "Austin",
-        "zone": 3
+        "zone": 2
       },
       {
         "name": "Fort Worth",
@@ -1551,8 +1552,8 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Texas's deregulated electricity market means rebates vary significantly by utility and location. Oncor Electric Delivery customers (Dallas-Fort Worth area) can access Oncor Energy Efficiency Rebates of $100–$400 on qualifying insulation. CPS Energy customers in San Antonio offer the CPS Energy Home Improvement Program with rebates of $100–$300. Austin Energy customers have access to insulation rebates and 0% financing through the Austin Energy Home Energy Savings program (for standard residential customers) — Power Saver is Austin Energy's separate free weatherization program for income-qualified households. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "The 2021 Winter Storm Uri, which left 4.5 million Texas homes without power for days during record-breaking temperatures as low as -2°F to -15°F (air temperature; wind chills reached -20°F in some areas), fundamentally changed how Texans think about insulation. Homes with R-38 attic insulation and air-sealed attic floors performed dramatically better than homes with R-13 or less during the storm — both in terms of how long they retained heat and whether pipes froze. Houston and San Antonio (Zone 2) have a different insulation priority: summer humidity management. Spray foam under the roof deck to create a conditioned attic is the fastest-growing insulation product category in Houston because it addresses the moisture on HVAC equipment inside hot unconditioned attics, extends equipment lifespan, and reduces the humidity infiltration that strains AC systems. The Panhandle region (Zone 5-6 equivalent at elevation) has heating needs that most other Texas homeowners don't face."
+    "rebates_text": "Texas's deregulated electricity market means rebates vary significantly by utility and location. Oncor Electric Delivery customers (Dallas-Fort Worth area) can access Oncor Energy Efficiency Rebates of $100–$400 on qualifying insulation. CPS Energy customers in San Antonio offer the CPS Energy Home Improvement Program with rebates of $100–$300. Austin Energy customers have access to insulation rebates and 0% financing through the Austin Energy Home Energy Savings program (for standard residential customers) — Power Saver is Austin Energy's separate free weatherization program for income-qualified households. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "The 2021 Winter Storm Uri, which left 4.5 million Texas homes without power for days during record-breaking temperatures as low as -2°F to -15°F (air temperature; wind chills reached -20°F in some areas), fundamentally changed how Texans think about insulation. Homes with R-38 attic insulation and air-sealed attic floors performed dramatically better than homes with R-13 or less during the storm — both in terms of how long they retained heat and whether pipes froze. Houston and San Antonio (Zone 2) have a different insulation priority: summer humidity management. Spray foam under the roof deck to create a conditioned attic is the fastest-growing insulation product category in Houston because it addresses the moisture on HVAC equipment inside hot unconditioned attics, extends equipment lifespan, and reduces the humidity infiltration that strains AC systems. The Panhandle region (Zone 4) has heating needs that most other Texas homeowners don't face."
   },
   {
     "name": "Utah",
@@ -1587,7 +1588,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Rocky Mountain Power customers in Utah can access the Wattsmart Homes program with insulation rebates of $200–$400 — Rocky Mountain Power serves most of the Wasatch Front. Questar Gas (now Dominion Energy Utah) customers may access natural gas efficiency rebates on qualifying insulation. Utah's Low-Income Weatherization Assistance Program provides free insulation to income-eligible households through local Community Action Agencies. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Rocky Mountain Power customers in Utah can access the Wattsmart Homes program with insulation rebates of $200–$400 — Rocky Mountain Power serves most of the Wasatch Front. Questar Gas (now Dominion Energy Utah) customers may access natural gas efficiency rebates on qualifying insulation. Utah's Low-Income Weatherization Assistance Program provides free insulation to income-eligible households through local Community Action Agencies. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Salt Lake City's notorious winter temperature inversions trap cold air and pollution in the valley for weeks at a time, creating one of the worst air quality situations in the U.S. Paradoxically, these inversions also mean the air near the valley floor stays extremely cold for extended periods — well-insulated homes with minimal air leakage perform significantly better during inversion events because they're not pulling cold, polluted outdoor air in through gaps. St. George in southern Utah (Zone 3) is climatically similar to southern Nevada — a desert with summer highs over 110°F and mild winters — and requires a cooling-focused insulation strategy completely different from Salt Lake City. The Wasatch Back ski communities (Park City, Deer Valley, Zone 6) receive 350+ inches of snow annually and have heating needs equivalent to Colorado mountain towns."
   },
   {
@@ -1622,7 +1623,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Efficiency Vermont is a nationally recognized model for utility efficiency programs — it was the first statewide energy efficiency utility in the U.S. The 2026 Efficiency Vermont rebate structure is percentage-based: low-and-moderate-income households receive 75% of project cost up to $7,000 (post-July 2026 structure). General-income household rebate tiers vary — contact Efficiency Vermont (888-921-5990 or efficiencyvermont.com/rebates) to confirm current eligibility before scheduling, as program terms may have changed since July 2026. Green Mountain Power customers are covered (Central Vermont Public Service merged into Green Mountain Power in 2012 and no longer exists separately). NeighborWorks of Western Vermont operates the HEAT Squad home performance program, which works in partnership with Efficiency Vermont to help homeowners access rebates. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Efficiency Vermont is a nationally recognized model for utility efficiency programs — it was the first statewide energy efficiency utility in the U.S. The 2026 Efficiency Vermont rebate structure is percentage-based: low-and-moderate-income households receive 75% of project cost up to $7,000 (post-July 2026 structure). General-income household rebate tiers vary — contact Efficiency Vermont (888-921-5990 or efficiencyvermont.com/rebates) to confirm current eligibility before scheduling, as program terms may have changed since July 2026. Green Mountain Power customers are covered (Central Vermont Public Service merged into Green Mountain Power in 2012 and no longer exists separately). NeighborWorks of Western Vermont operates the HEAT Squad home performance program, which works in partnership with Efficiency Vermont to help homeowners access rebates. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Vermont's rural character means many homes rely on fuel oil or propane for heat — among the most expensive heating fuels available — making insulation upgrades especially financially compelling in Vermont compared to natural-gas-heated states. Burlington's average January temperature is 18°F, and northern Vermont experiences multiple -20°F nights most winters, making R-60 the practical standard for attics in most of the state. Vermont's large stock of historic cape cods, barns converted to homes, and 1800s farmhouses presents unusual insulation challenges: sloped ceiling sections, limited rafter depth, unvented attic spaces used as storage, and balloon-frame construction are all common. Vermont's Act 250 land use regulations and historic preservation requirements add complexity to exterior insulation retrofits on many properties."
   },
   {
@@ -1657,7 +1658,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Dominion Energy Virginia's Home Energy Check program offers free energy assessments and rebates of $150–$400 on qualifying insulation for residential customers — Dominion serves most of northern, central, and eastern Virginia. Appalachian Power (AEP) customers in western Virginia have access to the AEP Home Energy Assessment rebate program. Virginia has enacted the Virginia Clean Economy Act, which may expand utility rebate programs through 2025-2030. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Dominion Energy Virginia's Home Energy Check program offers free energy assessments and rebates of $150–$400 on qualifying insulation for residential customers — Dominion serves most of northern, central, and eastern Virginia. Appalachian Power (AEP) customers in western Virginia have access to the AEP Home Energy Assessment rebate program. Virginia has enacted the Virginia Clean Economy Act, which may expand utility rebate programs through 2025-2030. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Northern Virginia's proximity to the Potomac and Chesapeake watersheds means many homes in Fairfax, Arlington, and Prince William counties are in areas with elevated flood risk that directly affects crawl space and basement insulation choices — closed-cell spray foam's waterproof properties make it the appropriate choice for below-grade applications in flood-vulnerable areas. Virginia's climate spans from Virginia Beach (Zone 4, humid subtropical) to the Shenandoah Valley (Zone 4-5, continental) to the Blue Ridge Mountains (approaching Zone 5-6 at higher elevations) — choosing insulation for a mountain cabin in Bath County requires a completely different approach than insulating a Virginia Beach bungalow. The Northern Virginia housing market's high turnover and competitive home sales have made visible energy upgrades (documented insulation improvements) increasingly marketable to buyers."
   },
   {
@@ -1697,7 +1698,7 @@
       }
     ],
     "energy_code_note": "Washington's state energy code (WSEC) exceeds DOE minimums; eastern Washington (Zone 5-6) has stricter requirements than the coast.",
-    "rebates_text": "Puget Sound Energy (PSE) customers in western Washington can access PSE's residential insulation and air sealing rebates of $200–$500 — verify the current program name at pse.com/rebates, as program branding changes periodically. Seattle City Light customers should check seattle.gov/city-light or call City Light's Energy Advisor line (206-684-3800) to confirm the current residential insulation rebate program name and amount. Tacoma Power and Snohomish County PUD have separate but similar rebate programs. Washington's Bonneville Power Administration (BPA) coordinates regional incentive programs available through participating utilities. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Puget Sound Energy (PSE) customers in western Washington can access PSE's residential insulation and air sealing rebates of $200–$500 — verify the current program name at pse.com/rebates, as program branding changes periodically. Seattle City Light customers should check seattle.gov/city-light or call City Light's Energy Advisor line (206-684-3800) to confirm the current residential insulation rebate program name and amount. Tacoma Power and Snohomish County PUD have separate but similar rebate programs. Washington's Bonneville Power Administration (BPA) coordinates regional incentive programs available through participating utilities. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Seattle's famous mild, rainy climate creates an unusual insulation paradox: the modest temperature swings (average January low 37°F, July high 76°F) mean the heat loss ROI is less dramatic than in Minnesota, but the chronic moisture from 150+ rainy days per year makes moisture management the primary insulation concern. Washington state's building science community strongly favors vapor-permeable (open) wall assemblies in the marine climate zone because moisture from Pacific storms infiltrates through every crack and must be able to dry outward. Eastern Washington (Spokane, Zone 5) is a completely different climate — cold dry winters down to -20°F and hot dry summers — requiring the same heating-focused insulation approach as Idaho. Washington's tight energy code (WSEC) means building permit inspections verify insulation levels, and permitted projects must meet code minimums that exceed DOE recommendations."
   },
   {
@@ -1705,21 +1706,22 @@
     "slug": "west-virginia",
     "abbr": "WV",
     "zones": [
+      4,
       5
     ],
-    "primary_zone": 5,
+    "primary_zone": 4,
     "attic_r": "R-49",
-    "wall_r": "R-21",
+    "wall_r": "R-20",
     "modifier": 0.85,
     "climate_type": "heating",
     "cities": [
       {
         "name": "Charleston",
-        "zone": 5
+        "zone": 4
       },
       {
         "name": "Huntington",
-        "zone": 5
+        "zone": 4
       },
       {
         "name": "Morgantown",
@@ -1727,12 +1729,12 @@
       },
       {
         "name": "Parkersburg",
-        "zone": 5
+        "zone": 4
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Appalachian Power (AEP) customers in West Virginia can access the AEP Appalachian Power Residential Energy Efficiency Rebate Program with $75–$200 on qualifying insulation — Appalachian Power serves most of the state. FirstEnergy (Monongahela Power) customers in central and northern West Virginia have a parallel rebate program. West Virginia's income-qualified households can access extensive free weatherization through the state's Weatherization Assistance Program, which has historically served a high percentage of eligible households given the state's income demographics. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
-    "local_considerations": "West Virginia's Appalachian Mountains create a terrain-dominated climate where valleys can be 10-15°F colder than nearby ridgetops on calm winter nights due to cold air drainage — homeowners in mountain hollows face heating loads significantly higher than state averages even within Zone 5. The state has one of the highest percentages of older housing in the country (many homes built 1900-1960) and historically low household incomes that have led to widespread deferred maintenance including insulation — West Virginia homes on average have some of the worst insulation levels of any Zone 5 state. The coal mining history means many West Virginia homes have unusual construction — some with concrete block or cinder block foundation walls that are completely uninsulated and represent a major heat loss pathway. Spray foam inside block walls is the definitive solution for this regional construction type."
+    "rebates_text": "Appalachian Power (AEP) customers in West Virginia can access the AEP Appalachian Power Residential Energy Efficiency Rebate Program with $75–$200 on qualifying insulation — Appalachian Power serves most of the state. FirstEnergy (Monongahela Power) customers in central and northern West Virginia have a parallel rebate program. West Virginia's income-qualified households can access extensive free weatherization through the state's Weatherization Assistance Program, which has historically served a high percentage of eligible households given the state's income demographics. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
+    "local_considerations": "West Virginia's Appalachian Mountains create a terrain-dominated climate where valleys can be 10-15°F colder than nearby ridgetops on calm winter nights due to cold air drainage — homeowners in mountain hollows face heating loads significantly higher than state averages even within the same climate zone. The state has one of the highest percentages of older housing in the country (many homes built 1900-1960) and historically low household incomes that have led to widespread deferred maintenance including insulation — West Virginia homes on average have some of the worst insulation levels in the region. The coal mining history means many West Virginia homes have unusual construction — some with concrete block or cinder block foundation walls that are completely uninsulated and represent a major heat loss pathway. Spray foam inside block walls is the definitive solution for this regional construction type."
   },
   {
     "name": "Wisconsin",
@@ -1766,7 +1768,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Focus on Energy, Wisconsin's statewide energy efficiency program, offers rebates of $400–$800 on qualifying insulation and air sealing projects — one of the stronger state utility programs in the Midwest. Focus on Energy is funded by all Wisconsin electric and gas utilities and is coordinated through the PSC (Public Service Commission). We Energies (Milwaukee), Madison Gas & Electric, and Wisconsin Public Service (WPS, a WEC Energy Group subsidiary) all participate in the Focus on Energy program. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Focus on Energy, Wisconsin's statewide energy efficiency program, offers rebates of $400–$800 on qualifying insulation and air sealing projects — one of the stronger state utility programs in the Midwest. Focus on Energy is funded by all Wisconsin electric and gas utilities and is coordinated through the PSC (Public Service Commission). We Energies (Milwaukee), Madison Gas & Electric, and Wisconsin Public Service (WPS, a WEC Energy Group subsidiary) all participate in the Focus on Energy program. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Green Bay and the Door County peninsula experience severe lake-effect conditions from Lake Michigan that can dump 100+ inches of snow per season — among the heaviest snow loads in the Midwest. Ice dam formation at this snowfall level is nearly inevitable without proper attic insulation and air sealing, and the weight of ice dams has caused structural damage to poorly maintained roofs throughout the Lake Michigan snowbelt. Wisconsin's bungalow neighborhoods in Milwaukee (mostly 1910-1930s construction) are a particularly common target for insulation contractors: these homes typically have uninsulated attics except for a few inches of compressed fiberglass, uninsulated wall cavities, and original single-pane windows — a complete insulation retrofit here can reduce heating bills by 30-40%."
   },
   {
@@ -1801,7 +1803,7 @@
       }
     ],
     "energy_code_note": null,
-    "rebates_text": "Rocky Mountain Power customers in Wyoming can access the Wattsmart program with insulation rebates of $100–$250. Note: Black Hills Energy suspended its Wyoming residential rebate programs as of January 1, 2026 pending Wyoming Public Service Commission review — confirm current status at blackhillsenergy.com before applying. Wyoming's rural electric cooperatives offer modest rebates of $50–$150. Wyoming has no state income tax, so the federal 25C tax credit (30%, up to $1,200/year) applies against federal income tax liability for all Wyoming homeowners. The federal Section 25C Energy Efficient Home Improvement Credit covers 30% of qualifying insulation and air sealing costs, up to $1,200 per year, and is available through December 31, 2032.",
+    "rebates_text": "Rocky Mountain Power customers in Wyoming can access the Wattsmart program with insulation rebates of $100–$250. Note: Black Hills Energy suspended its Wyoming residential rebate programs as of January 1, 2026 pending Wyoming Public Service Commission review — confirm current status at blackhillsenergy.com before applying. Wyoming's rural electric cooperatives offer modest rebates of $50–$150. Wyoming has no state income tax, so there is no state tax credit for insulation. The federal Section 25C tax credit (30%, up to $1,200 per year) ended for insulation installed after December 31, 2025, so it does not apply to 2026 projects.",
     "local_considerations": "Wyoming is the windiest state in the continental U.S. — Cheyenne averages 13.8 mph winds year-round, and wind gusts exceeding 60 mph occur throughout the state regularly. These sustained winds dramatically increase the effective infiltration rate through any air leakage in the building envelope, making air sealing far more important in Wyoming than the same level of gaps would be in a calm-climate state. Laramie (7,165 feet elevation) regularly records the coldest temperatures in Wyoming despite being a Zone 6 designation — the combination of altitude and wind creates heating loads that practical experience suggests are closer to Zone 7. The contractor market in Wyoming is thin and spread across a large state; scheduling work in July-August before the heating season begins is essential, and some rural areas may have only one qualified insulation contractor available within 60-100 miles."
   }
 ]

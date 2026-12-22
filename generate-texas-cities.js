@@ -108,6 +108,7 @@ function generatePage(city, pr, allCities) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
+  <script src="/assets/js/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -574,9 +575,9 @@ function generatePage(city, pr, allCities) {
                   <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
                   <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
                   <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
-                  <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
-                  <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
-                  <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+                  <option value="6">Zone 6 — Cold (Minneapolis, Milwaukee)</option>
+                  <option value="7">Zone 7 — Very Cold (Duluth, Anchorage)</option>
+                  <option value="8">Zone 8 — Subarctic (Fairbanks, Northern Alaska)</option>
                 </select>
               </div>
               <div class="field" id="rvalueField" style="display:none;">
@@ -608,7 +609,7 @@ function generatePage(city, pr, allCities) {
             <!-- STEP 3: Advisor -->
             <div class="step" data-step="3">
               <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
-              <p class="step-sub">Connect directly with certified ${city.name} insulation experts for free guidance, or skip to view your estimate.</p>
+              <p class="step-sub">Call for free guidance on your project, or skip ahead to your estimate.</p>
               <div style="text-align: center; margin: 28px 0 20px;">
                 <div style="display: flex; justify-content: center; margin-bottom: 20px;">
                   <div style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37,99,235,0.3);">
@@ -638,17 +639,17 @@ function generatePage(city, pr, allCities) {
                   <div class="loader-ring"></div>
                   <svg class="loader-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                 </div>
-                <span class="step-title" style="font-size: 19px;">Formulating Your Savings Report...</span>
+                <span class="step-title" style="font-size: 19px;">Preparing Your Estimate...</span>
                 <div class="loading-bar-container"><div class="loading-bar-fill"></div></div>
-                <div class="loading-status-text" id="loadingStatusText">Analyzing local contractor databases...</div>
+                <div class="loading-status-text" id="loadingStatusText">Calculating your estimate...</div>
               </div>
             </div>
 
             <!-- STEP 4: Contact -->
             <div class="step" data-step="4">
               <div class="contact-form-wrap" id="contactFormWrap">
-                <span class="step-title" style="font-size:18px; margin-bottom:4px;">Fill in the form to get your estimate in your email</span>
-                <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">We'll send your detailed savings report — no spam, no obligation.</p>
+                <span class="step-title" style="font-size:18px; margin-bottom:4px;">Enter your details to see your estimate</span>
+                <p class="step-sub" style="color: var(--text-muted); margin-bottom: 20px; font-size: 13.5px;">Your estimate appears on the next screen. We may contact you about your project; see our <a href="/privacy">Privacy Policy</a>.</p>
                 <div class="contact-field">
                   <label for="leadName">Full name</label>
                   <input type="text" id="leadName" placeholder="Jane Smith">
@@ -687,8 +688,8 @@ function generatePage(city, pr, allCities) {
               </div>
               <div class="contractor-finder">
                 <div class="cf-header">
-                  <span class="step-title">Find Verified Contractors Near You</span>
-                  <p class="cf-sub">Enter your ZIP code to see insulation pros serving ${city.name}</p>
+                  <span class="step-title">Request Contractor Quotes</span>
+                  <p class="cf-sub">Enter your ZIP code to request quotes for your project</p>
                 </div>
                 <div class="cf-search-row">
                   <div class="cf-input-wrap">
@@ -704,23 +705,14 @@ function generatePage(city, pr, allCities) {
 
             <!-- STEP 6: Contractors -->
             <div class="step" data-step="6">
-              <div id="contractorServedView" style="display: none;">
-                <div class="cf-step-header">
-                  <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                  <span class="cf-live-badge">&#10003; Live Contractor Database</span>
-                </div>
-                <span class="cf-results-title step-title">Verified Insulation Contractors Serving <span id="cfCityName">your area</span> (<span id="cfZipCode"></span>)</span>
-                <p class="cf-results-sub">Connect directly with certified local installers or request instant bids for your insulation project.</p>
-                <div class="business-grid" id="step6BusinessGrid"></div>
-              </div>
               <div id="unservedZipLeadCard" style="display: none;">
                 <div class="unserved-card">
                   <div class="cf-step-header">
                     <button type="button" class="cf-back-btn" onclick="goToStep(5)">&#8592; Back to Estimate</button>
-                    <span class="cf-custom-badge">Custom Direct Matching</span>
+                    <span class="cf-custom-badge">Quote Request</span>
                   </div>
-                  <span class="unserved-headline step-title">Please Fill Out Your Details Below - Our Verified Contractors in Your Area Will Contact You Directly</span>
-                  <p class="unserved-sub">We don't have instant online listings for ZIP <strong id="unservedZipSpan"></strong> yet, but our local partner network will review your estimate details and send you free custom bids.</p>
+                  <span class="unserved-headline step-title">Request Insulation Quotes</span>
+                  <p class="unserved-sub">Send us your project details for ZIP <strong id="unservedZipSpan"></strong>. If an insulation contractor is available in your area, we will share your details with them so they can contact you. We may receive a referral fee. See our <a href="/privacy">Privacy Policy</a>.</p>
                   <form id="unservedLeadForm" class="unserved-form">
                     <div class="unserved-form-row">
                       <div class="unserved-field">
@@ -746,8 +738,8 @@ function generatePage(city, pr, allCities) {
                       <div>Attic Area: <strong id="unservedSqftText">0 sq ft</strong></div>
                       <div>Service: <strong id="unservedServiceText">Attic Insulation</strong></div>
                     </div>
-                    <button type="submit" class="btn btn-primary unserved-submit">Request Free Custom Contractor Quotes &rarr;</button>
-                    <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. Verified contractors serving your area will reach out to you shortly.</div>
+                    <button type="submit" class="btn btn-primary unserved-submit">Request Quotes &rarr;</button>
+                    <div id="unservedSuccessMsg" class="unserved-success" style="display: none;">&#10003; Thank you! Your request has been submitted. We will be in touch if a contractor is available in your area.</div>
                   </form>
                 </div>
               </div>

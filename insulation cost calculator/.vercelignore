@@ -16,3 +16,8 @@ audit-output/
 .chrome_temp/
 *.md
 supabase_schema.sql
+.env*
+docs/
+database/
+templates/
+*.sql

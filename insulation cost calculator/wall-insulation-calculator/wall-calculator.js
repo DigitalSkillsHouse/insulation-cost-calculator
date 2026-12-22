@@ -60,40 +60,7 @@
   };
 
   // ── ZIP → Climate zone ─────────────────────────────────────────────────────
-  const zipToZone = (zip) => {
-    const z = parseInt(zip, 10);
-    if (z >= 99500 && z <= 99999) return { zone: 7, city: 'Alaska' };
-    if (z >= 96700 && z <= 96999) return { zone: 1, city: 'Hawaii' };
-    if ((z >= 32000 && z <= 34999) || (z >= 75000 && z <= 79999) || (z >= 77000 && z <= 77999)) {
-      if (z >= 77000 && z <= 77999) return { zone: 2, city: 'Houston area' };
-      return { zone: 2, city: 'Gulf Coast' };
-    }
-    if ((z >= 30000 && z <= 31999) || (z >= 27000 && z <= 28999)) return { zone: 3, city: '' };
-    if ((z >= 20000 && z <= 26999) || (z >= 37000 && z <= 38999) || (z >= 40000 && z <= 42999)) return { zone: 4, city: '' };
-    if ((z >= 43000 && z <= 49999) || (z >= 50000 && z <= 52999) || (z >= 60000 && z <= 62999)) return { zone: 5, city: '' };
-    if ((z >= 53000 && z <= 54999) || (z >= 55000 && z <= 56999)) return { zone: 6, city: '' };
-    if ((z >= 57000 && z <= 57999) || (z >= 58000 && z <= 58999) || (z >= 59000 && z <= 59999)) return { zone: 6, city: '' };
-    if (z >= 80000 && z <= 81999) return { zone: 5, city: '' };
-    if (z >= 82000 && z <= 83999) return { zone: 6, city: '' };
-    if (z >= 84000 && z <= 84999) return { zone: 5, city: '' };
-    if (z >= 85000 && z <= 86999) return { zone: 2, city: 'Arizona' };
-    if (z >= 87000 && z <= 88999) return { zone: 3, city: 'New Mexico' };
-    if (z >= 89000 && z <= 89999) return { zone: 3, city: 'Nevada' };
-    if (z >= 90000 && z <= 91999) return { zone: 3, city: 'LA area' };
-    if (z >= 92000 && z <= 96699) return { zone: 3, city: 'California' };
-    if (z >= 97000 && z <= 97999) return { zone: 4, city: 'Oregon' };
-    if (z >= 98000 && z <= 98599) return { zone: 4, city: 'Washington' };
-    if (z >= 98600 && z <= 99499) return { zone: 5, city: 'Washington' };
-    // Northeast
-    if ((z >= 1000 && z <= 2999) || (z >= 3000 && z <= 3999)) return { zone: 6, city: '' };
-    if (z >= 4000 && z <= 4999) return { zone: 6, city: 'Maine' };
-    if (z >= 5000 && z <= 5999) return { zone: 6, city: 'Vermont' };
-    if (z >= 6000 && z <= 6999) return { zone: 5, city: 'Connecticut' };
-    if (z >= 7000 && z <= 8999) return { zone: 4, city: 'New Jersey' };
-    if (z >= 10000 && z <= 14999) return { zone: 5, city: 'New York' };
-    if (z >= 15000 && z <= 19999) return { zone: 5, city: 'Pennsylvania' };
-    return { zone: 4, city: '' };
-  };
+  const zipToZone = (zip) => ({ zone: window.icaZoneForZip(zip) || 4, city: '' });
 
   // ── Zone recommendation ────────────────────────────────────────────────────
   const ZONE_INFO = {

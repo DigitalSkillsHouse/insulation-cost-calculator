@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
+  <script src="/assets/js/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PR0V0GSL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -253,7 +254,7 @@
             </div>
           </div>
           <div class="sidebar-advisor-headline">Need Help Understanding Your Estimate?</div>
-          <p class="sidebar-advisor-sub">Our certified advisors can walk you through your options and help you save — completely free.</p>
+          <p class="sidebar-advisor-sub">Our team can walk you through your options and help you save — completely free.</p>
           <a href="tel:+18777209104" onclick="trackPhoneClick('+18777209104', window.location.pathname, 'Sidebar Advisor CTA')" class="sidebar-advisor-cta">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Talk to an Advisor - It's Free
@@ -406,9 +407,9 @@
               <option value="3">Zone 3 — Warm (Atlanta, Dallas, Los Angeles)</option>
               <option value="4">Zone 4 — Mixed (Seattle, Nashville, Baltimore)</option>
               <option value="5">Zone 5 — Cool (Chicago, Detroit, Denver)</option>
-              <option value="6">Zone 6 — Cold (Minneapolis, Salt Lake City)</option>
-              <option value="7">Zone 7 — Very Cold (Fairbanks, International Falls)</option>
-              <option value="8">Zone 8 — Subarctic (Northern Alaska)</option>
+              <option value="6">Zone 6 — Cold (Minneapolis, Milwaukee)</option>
+              <option value="7">Zone 7 — Very Cold (Duluth, Anchorage)</option>
+              <option value="8">Zone 8 — Subarctic (Fairbanks, Northern Alaska)</option>
             </select>
           </div>
 
@@ -451,7 +452,7 @@
         <!-- STEP 3: Advisor Consultation -->
         <div class="step" data-step="3">
           <span class="step-title">Speak with Our Qualified &amp; Knowledgeable Advisors</span>
-          <p class="step-sub">Connect directly with certified insulation experts for free guidance, or skip to view your estimate.</p>
+          <p class="step-sub">Call for free guidance on your project, or skip ahead to your estimate.</p>
 
           <div style="text-align: center; margin: 28px 0 20px;">
             <div style="display: flex; justify-content: center; margin-bottom: 20px;">
@@ -494,8 +495,8 @@
         <!-- STEP 4: Contact Form -->
         <div class="step" data-step="4">
           <div class="contact-form-wrap">
-            <span class="step-title">Where should we send your estimate?</span>
-            <p class="step-sub">Enter your details below to view your personalized attic insulation estimate.</p>
+            <span class="step-title">Enter your details to see your estimate</span>
+            <p class="step-sub">Your estimate appears on the next screen. We may contact you about your project; see our <a href="/privacy">Privacy Policy</a>.</p>
 
             <div class="contact-field">
               <label for="leadName">Full Name</label>
@@ -538,8 +539,8 @@
           <!-- Inline Contractor Finder Search Box -->
           <div class="contractor-finder">
             <div class="cf-header">
-              <h3 class="cf-title">Find Local Verified Contractors Near You</h3>
-              <p class="cf-sub">Enter your ZIP code to get matched with pre-screened insulation contractors in your area.</p>
+              <h3 class="cf-title">Request Contractor Quotes</h3>
+              <p class="cf-sub">Enter your ZIP code to request quotes for your project.</p>
             </div>
             <div class="cf-search-row">
               <div class="cf-input-wrap">
@@ -556,27 +557,16 @@
 
         <!-- STEP 6: Full-width contractor directory / unserved ZIP lead card -->
         <div class="step" data-step="6">
-          <div id="contractorServedView" style="display: none;">
-            <div class="cf-step-header">
-              <button type="button" onclick="goToStep(5)" class="cf-back-btn">&larr; Back to My Estimate</button>
-              <span class="cf-live-badge">&bull; Live Local Partners</span>
-            </div>
-
-            <h2 class="cf-results-title">Insulation Contractors Serving <span id="cfCityName">Your Area</span> (<span id="cfZipCode">77001</span>)</h2>
-            <p class="cf-results-sub">Comparing 5 local insulation pros near you. Request a free on-site bid or call directly.</p>
-
-            <div class="business-grid" id="step6BusinessGrid"></div>
-          </div>
 
           <div id="unservedZipLeadCard" style="display: none;">
             <div class="cf-step-header">
               <button type="button" onclick="goToStep(5)" class="cf-back-btn">&larr; Back to My Estimate</button>
-              <span class="cf-custom-badge">&bull; Custom Estimate Dispatch</span>
+              <span class="cf-custom-badge">&bull; Quote Request</span>
             </div>
 
             <div class="unserved-card">
-              <h2 class="unserved-headline">We're Expanding Coverage to ZIP <span id="unservedZipSpan"></span></h2>
-              <p class="unserved-sub">We don't have instant directory listings for your exact ZIP code yet, but our network can match you with verified regional installers for a custom quote.</p>
+              <h2 class="unserved-headline">Request Quotes for ZIP <span id="unservedZipSpan"></span></h2>
+              <p class="unserved-sub">If an insulation contractor is available in your area, we will share your details with them so they can contact you. We may receive a referral fee. See our <a href="/privacy">Privacy Policy</a>.</p>
 
               <form id="unservedLeadForm" class="unserved-form">
                 <input type="hidden" id="unservedZip" name="zip">
@@ -607,7 +597,7 @@
               </form>
 
               <div id="unservedSuccessMsg" class="unserved-success" style="display: none; margin-top: 16px;">
-                ✓ Request submitted! A regional insulation coordinator will contact you shortly with custom quotes.
+                ✓ Request submitted. We will be in touch if a contractor is available in your area.
               </div>
             </div>
           </div>

@@ -20,58 +20,6 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     hasAutoPromptedRemoval: false
   };
 
-  const zipMap = {
-    // Galveston County
-    "77550": "Galveston", "77551": "Galveston", "77552": "Galveston", "77553": "Galveston", "77554": "Galveston", "77555": "Galveston", "77556": "Galveston",
-    "77568": "La Marque", "77539": "Dickinson", "77546": "Friendswood", "77510": "Santa Fe", "77573": "League City", "77590": "Texas City", "77591": "Texas City",
-    // Central Houston / Harris County
-    "77001": "Houston", "77002": "Houston", "77003": "Houston", "77004": "Houston", "77005": "Houston", "77006": "Houston", "77007": "Houston", "77008": "Houston",
-    "77009": "Houston", "77010": "Houston", "77011": "Houston", "77012": "Houston", "77013": "Houston", "77014": "Houston", "77015": "Houston", "77016": "Houston",
-    "77017": "Houston", "77018": "Houston", "77019": "Houston", "77020": "Houston", "77021": "Houston", "77022": "Houston", "77023": "Houston", "77024": "Houston",
-    "77025": "Houston", "77026": "Houston", "77027": "Houston", "77028": "Houston", "77029": "Houston", "77030": "Houston", "77031": "Houston", "77032": "Houston",
-    "77033": "Houston", "77034": "Houston", "77035": "Houston", "77036": "Houston", "77037": "Houston", "77038": "Houston", "77039": "Houston", "77040": "Houston",
-    "77041": "Houston", "77042": "Houston", "77043": "Houston", "77044": "Houston", "77045": "Houston", "77046": "Houston", "77047": "Houston", "77048": "Houston",
-    "77049": "Houston", "77050": "Houston", "77051": "Houston", "77053": "Houston", "77054": "Houston", "77055": "Houston", "77056": "Houston", "77057": "Houston",
-    "77058": "Houston", "77059": "Houston", "77060": "Houston", "77061": "Houston", "77062": "Houston", "77063": "Houston", "77064": "Houston", "77065": "Houston",
-    "77066": "Houston", "77067": "Houston", "77068": "Houston", "77069": "Houston", "77070": "Houston", "77071": "Houston", "77072": "Houston", "77073": "Houston",
-    "77074": "Houston", "77075": "Houston", "77076": "Houston", "77077": "Houston", "77078": "Houston", "77079": "Houston", "77080": "Houston", "77081": "Houston",
-    "77082": "Houston", "77083": "Houston", "77084": "Houston", "77085": "Houston", "77086": "Houston", "77087": "Houston", "77088": "Houston", "77089": "Houston",
-    "77090": "Houston", "77091": "Houston", "77092": "Houston", "77093": "Houston", "77094": "Houston", "77095": "Houston", "77096": "Houston", "77098": "Houston",
-    "77099": "Houston",
-    // Pasadena / Baytown / East Harris
-    "77502": "Pasadena", "77503": "Pasadena", "77504": "Pasadena", "77505": "Pasadena", "77506": "Pasadena",
-    "77520": "Baytown", "77521": "Baytown", "77522": "Baytown", "77523": "Baytown",
-    "77530": "Channelview", "77532": "Crosby", "77536": "Deer Park", "77571": "La Porte", "77507": "Pasadena",
-    // Katy / Fort Bend
-    "77449": "Katy", "77450": "Katy", "77493": "Katy", "77494": "Katy",
-    "77441": "Fulshear", "77406": "Richmond", "77407": "Richmond", "77469": "Richmond",
-    "77471": "Rosenberg", "77459": "Missouri City", "77461": "Needville", "77462": "Orchard",
-    "77478": "Sugar Land", "77479": "Sugar Land", "77498": "Sugar Land",
-    "77545": "Fresno", "77485": "Wallis", "77474": "Sealy",
-    // Spring / Woodlands / Montgomery County
-    "77373": "Spring", "77379": "Spring", "77380": "The Woodlands", "77381": "The Woodlands", "77382": "The Woodlands",
-    "77383": "The Woodlands", "77384": "The Woodlands", "77385": "The Woodlands", "77386": "Spring", "77388": "Spring", "77389": "The Woodlands",
-    "77301": "Conroe", "77302": "Conroe", "77303": "Conroe", "77304": "Conroe", "77306": "Conroe",
-    "77354": "Magnolia", "77355": "Magnolia", "77356": "Montgomery", "77316": "Montgomery",
-    "77318": "Willis", "77378": "Willis",
-    // Humble / Kingwood / Atascocita
-    "77325": "Kingwood", "77339": "Kingwood", "77345": "Kingwood",
-    "77338": "Humble", "77346": "Humble", "77396": "Humble",
-    // Cypress / Tomball
-    "77429": "Cypress", "77433": "Cypress", "77375": "Tomball", "77377": "Tomball",
-    // Pearland / Brazoria County
-    "77581": "Pearland", "77584": "Pearland", "77588": "Pearland",
-    "77511": "Alvin", "77512": "Alvin", "77515": "Angleton", "77566": "Lake Jackson", "77541": "Freeport",
-    "77480": "Sweeny", "77486": "West Columbia", "77414": "Bay City", "77455": "Markham",
-    // Liberty / Chambers County
-    "77575": "Liberty", "77580": "Mont Belvieu", "77523": "Baytown",
-    // Waller / Grimes / Washington County
-    "77445": "Hempstead", "77418": "Bellville", "77833": "Brenham",
-    "77879": "Somerville", "77868": "Navasota", "77327": "Cleveland",
-    // Other metro area
-    "77650": "Port Bolivar", "77434": "Eagle Lake", "77435": "East Bernard", "77442": "Garwood",
-    "77488": "Wharton", "77437": "El Campo", "78934": "Columbus"
-  };
 
   // ---------- Climate Zone Data ----------
   const climateZoneData = {
@@ -121,6 +69,8 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   let zipAbortController = null;
 
   async function lookupZoneByZip(prefix, signal) {
+    const known = window.icaZoneForZip(prefix);
+    if (known) return known;
     try {
       const res = await fetch(
         `${SUPABASE_URL}/rest/v1/zip_zones?zip_prefix=eq.${prefix}&select=zone`,
@@ -130,11 +80,11 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
         }
       );
       const data = await res.json();
-      return (Array.isArray(data) && data.length) ? data[0].zone : null;
+      if (Array.isArray(data) && data.length && data[0].zone) return data[0].zone;
     } catch (e) {
       if (e.name === 'AbortError') throw e;
-      return null;
     }
+    return null;
   }
 
   // ---------- Zone color theme helper ----------
@@ -380,12 +330,6 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
         checkStepValid();
       }
     });
-  }
-
-  function resolveCity(zip) {
-    if (zipMap[zip]) return zipMap[zip];
-    if (zip.startsWith('77')) return 'Greater Houston';
-    return null;
   }
 
   const labels = [
@@ -715,7 +659,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
         "Analyzing project area & foam thickness...",
         "Calculating board-foot yield & foam density...",
         "Formulating target R-value efficiency...",
-        "Matching qualified spray foam pros..."
+        "Preparing your estimate..."
       ];
       let idx = 0;
       if (statusText) statusText.textContent = messages[0];
@@ -901,189 +845,30 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   // ---------- Contractor Finder ----------
   window.goToStep = goToStep;
 
-  function toTelHref(phone) {
-    const raw = String(phone || '').trim();
-    if (!raw) return 'tel:+18777209104';
-    if (raw.startsWith('+')) {
-      const cleaned = raw.replace(/[^\d+]/g, '');
-      return cleaned.length >= 8 ? 'tel:' + cleaned : 'tel:+18777209104';
-    }
-    const digits = raw.replace(/\D/g, '');
-    return digits.length >= 7 ? 'tel:+1' + digits : 'tel:+18777209104';
-  }
-
-  function renderContractorCards(container, contractors) {
-    if (!container) return;
-    container.textContent = '';
-    const frag = document.createDocumentFragment();
-    (contractors || []).forEach((c) => {
-      const name = String(c.name || 'Local Contractor');
-      const badge = String(c.badge || '✓ Verified Partner');
-      const desc = String(c.desc || '');
-      const stars = Number(c.stars) || 4.8;
-      const reviews = parseInt(c.reviews, 10) || 80;
-      const tel = toTelHref(c.phone);
-
-      const card = document.createElement('div');
-      card.className = 'business-card';
-
-      const header = document.createElement('div');
-      header.className = 'business-header';
-      const nameEl = document.createElement('div');
-      nameEl.className = 'business-name';
-      nameEl.textContent = name;
-      const badgeEl = document.createElement('span');
-      badgeEl.className = 'verified-badge';
-      badgeEl.textContent = badge;
-      header.appendChild(nameEl);
-      header.appendChild(badgeEl);
-
-      const rating = document.createElement('div');
-      rating.className = 'business-rating';
-      const starEl = document.createElement('span');
-      starEl.className = 'business-stars';
-      starEl.textContent = '★★★★★';
-      const meta = document.createElement('span');
-      meta.textContent = stars + ' (' + reviews + ' reviews)';
-      rating.appendChild(starEl);
-      rating.appendChild(meta);
-
-      const descEl = document.createElement('p');
-      descEl.className = 'business-desc';
-      descEl.textContent = desc;
-
-      const cta = document.createElement('div');
-      cta.className = 'business-cta-row';
-
-      const callLink = document.createElement('a');
-      callLink.href = tel;
-      callLink.className = 'btn btn-ghost';
-      callLink.style.border = '1px solid var(--border)';
-      callLink.textContent = 'Call Contractor';
-      callLink.addEventListener('click', () => {
-        if (typeof trackPhoneClick === 'function') {
-          trackPhoneClick(tel.replace(/^tel:/, ''), window.location.pathname, 'Call Contractor (' + name + ')');
-        }
-      });
-
-      const bidBtn = document.createElement('button');
-      bidBtn.type = 'button';
-      bidBtn.className = 'btn btn-primary';
-      bidBtn.style.textAlign = 'center';
-      bidBtn.textContent = 'Request Free Bid';
-      bidBtn.addEventListener('click', () => {
-        if (typeof window.openContractorSite === 'function') {
-          window.openContractorSite(bidBtn, name);
-        }
-      });
-
-      cta.appendChild(callLink);
-      cta.appendChild(bidBtn);
-      card.appendChild(header);
-      card.appendChild(rating);
-      card.appendChild(descEl);
-      card.appendChild(cta);
-      frag.appendChild(card);
-    });
-    container.appendChild(frag);
-  }
   function showContractorsByZip(zip) {
-    const servedView = document.getElementById('contractorServedView');
     const unservedView = document.getElementById('unservedZipLeadCard');
-    const bizGrid = document.getElementById('step6BusinessGrid');
-    if (!servedView || !unservedView || !bizGrid) return;
+    if (!unservedView) return;
+    unservedView.style.display = 'block';
 
-    const cityName = resolveCity(zip);
+    const unservedZipSpan = document.getElementById('unservedZipSpan');
+    if (unservedZipSpan) unservedZipSpan.textContent = zip;
 
-    if (!cityName) {
-      servedView.style.display = 'none';
-      unservedView.style.display = 'block';
+    const unservedZipInput = document.getElementById('unservedZip');
+    if (unservedZipInput) unservedZipInput.value = zip;
 
-      const unservedZipSpan = document.getElementById('unservedZipSpan');
-      if (unservedZipSpan) unservedZipSpan.textContent = zip;
+    const unservedName = document.getElementById('unservedName');
+    const unservedPhone = document.getElementById('unservedPhone');
+    const unservedEmail = document.getElementById('unservedEmail');
+    if (unservedName && state.name) unservedName.value = state.name;
+    if (unservedPhone && state.phone) unservedPhone.value = state.phone;
+    if (unservedEmail && state.email) unservedEmail.value = state.email;
 
-      const unservedZipInput = document.getElementById('unservedZip');
-      if (unservedZipInput) unservedZipInput.value = zip;
-
-      const unservedName = document.getElementById('unservedName');
-      const unservedPhone = document.getElementById('unservedPhone');
-      const unservedEmail = document.getElementById('unservedEmail');
-      if (unservedName && state.name) unservedName.value = state.name;
-      if (unservedPhone && state.phone) unservedPhone.value = state.phone;
-      if (unservedEmail && state.email) unservedEmail.value = state.email;
-
-      const sqftText = document.getElementById('unservedSqftText');
-      const serviceText = document.getElementById('unservedServiceText');
-      if (sqftText) sqftText.textContent = (state.sqft || 0).toLocaleString() + ' sq ft';
-      if (serviceText) serviceText.textContent = 'Spray Foam Insulation';
-
-      goToStep(6);
-      return;
-    }
-
-    unservedView.style.display = 'none';
-    servedView.style.display = 'block';
-
-    const cfCityEl = document.getElementById('cfCityName');
-    const cfZipEl = document.getElementById('cfZipCode');
-    if (cfCityEl) cfCityEl.textContent = cityName;
-    if (cfZipEl) cfZipEl.textContent = zip;
-
-    bizGrid.textContent = '';
-    const loadingWrap = document.createElement('div');
-    loadingWrap.style.cssText = 'grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted);';
-    const spinner = document.createElement('div');
-    spinner.style.cssText = 'display: inline-block; width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 12px;';
-    const loadingText = document.createElement('p');
-    loadingText.style.cssText = 'margin: 0; font-weight: 500;';
-    loadingText.textContent = 'Searching verified spray foam pros in ' + cityName + ' (' + zip + ')...';
-    loadingWrap.appendChild(spinner);
-    loadingWrap.appendChild(loadingText);
-    bizGrid.appendChild(loadingWrap);
+    const sqftText = document.getElementById('unservedSqftText');
+    const serviceText = document.getElementById('unservedServiceText');
+    if (sqftText) sqftText.textContent = (state.sqft || 0).toLocaleString() + ' sq ft';
+    if (serviceText) serviceText.textContent = 'Spray Foam Insulation';
 
     goToStep(6);
-
-    fetch(`/api/leads?action=get_contractors&zip=${zip}&city=${encodeURIComponent(cityName)}`)
-      .then(res => res.json())
-      .then(data => {
-        let contractors = (data && data.contractors && data.contractors.length > 0) ? data.contractors : null;
-
-        if (!contractors) {
-          contractors = [
-            {
-              name: `${cityName} Spray Foam Pros`,
-              badge: '✓ Top Rated 2026',
-              stars: 4.9, reviews: 142,
-              desc: `Specializing in open-cell and closed-cell spray foam insulation for ${cityName} homes and commercial buildings. Active in ZIP ${zip}.`,
-              phone: '(877) 720-9104'
-            },
-            {
-              name: `USA Spray Foam Insulation ${cityName}`,
-              badge: '✓ Verified Partner',
-              stars: 4.8, reviews: 118,
-              desc: `Certified spray foam application specialists. Air sealing, roof decks, crawl spaces, and exterior walls. Serving ZIP ${zip}.`,
-              phone: '(877) 720-9104'
-            },
-            {
-              name: `Lone Star Thermal - ${cityName}`,
-              badge: '✓ Rebate Specialist',
-              stars: 4.9, reviews: 96,
-              desc: `Utility rebate and energy efficiency specialist. High-density spray foam thermal barrier installations across ${cityName}.`,
-              phone: '(877) 720-9104'
-            }
-          ];
-        }
-        renderContractorCards(bizGrid, contractors);
-      })
-      .catch(err => {
-        console.warn('[Contractors Fetch Error]', err);
-        const contractors = [
-          { name: `${cityName} Spray Foam Pros`, badge: '✓ Top Rated 2026', stars: 4.9, reviews: 142, desc: `Specializing in open-cell and closed-cell spray foam in ${cityName}.` },
-          { name: `USA Spray Foam Insulation ${cityName}`, badge: '✓ Verified Partner', stars: 4.8, reviews: 118, desc: `Certified spray foam insulation experts serving ${cityName}.` },
-          { name: `Lone Star Thermal - ${cityName}`, badge: '✓ Rebate Specialist', stars: 4.9, reviews: 96, desc: `High R-value spray foam insulation partner in ${cityName}.` }
-        ];
-        renderContractorCards(bizGrid, contractors);
-      });
   }
 
   const cfSearchBtn = document.getElementById('contractorSearchBtn');
@@ -1205,31 +990,6 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     backBtn.style.visibility = 'hidden';
   }
 
-  window.openContractorSite = function(btn, contractorName) {
-    if (btn) {
-      btn.textContent = '✓ Bid Requested';
-      btn.disabled = true;
-      btn.style.background = '#166534';
-      btn.style.borderColor = '#166534';
-    }
-    const name = String(contractorName || 'the contractor');
-    if (typeof showToast === 'function') {
-      showToast('Estimate request sent to ' + name + '. A representative will contact you shortly.', 'success');
-    }
-    // Record bid request telemetry
-    fetch('/api/leads?action=save_phone_click', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        phone: '+18777209104',
-        dialed: '+18777209104',
-        button: 'Request Free Bid: ' + name,
-        source_page: window.location.pathname,
-        source_url: window.location.href,
-        timestamp: new Date().toISOString()
-      })
-    }).catch(err => console.warn('[Request Bid Tracking]', err));
-  };
 })();
 
 // Static FAQ Cards (Accordion Removed)

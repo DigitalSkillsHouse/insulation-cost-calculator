@@ -29,38 +29,6 @@
   ],
   "rewrites": [
     {
-      "source": "/.env(.*)",
-      "destination": "/404.html"
-    },
-    {
-      "source": "/data/(.*)",
-      "destination": "/404.html"
-    },
-    {
-      "source": "/docs/(.*)",
-      "destination": "/404.html"
-    },
-    {
-      "source": "/database/(.*)",
-      "destination": "/404.html"
-    },
-    {
-      "source": "/templates/(.*)",
-      "destination": "/404.html"
-    },
-    {
-      "source": "/state-template.html",
-      "destination": "/404.html"
-    },
-    {
-      "source": "/(.*)\\.sql",
-      "destination": "/404.html"
-    },
-    {
-      "source": "/(.*)\\.md",
-      "destination": "/404.html"
-    },
-    {
       "source": "/",
       "destination": "/index.html"
     },
